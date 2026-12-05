@@ -18,6 +18,7 @@ package com.yanncebron.m68kplugin.assembler;
 
 import com.intellij.execution.filters.ConsoleFilterProvider;
 import com.intellij.execution.filters.Filter;
+import com.intellij.openapi.application.ReadAction;
 import com.intellij.openapi.project.Project;
 import com.intellij.psi.search.FileTypeIndex;
 import com.intellij.psi.search.GlobalSearchScope;
@@ -29,7 +30,8 @@ final class M68kAssemblerConsoleFilterProvider implements ConsoleFilterProvider 
   @NotNull
   @Override
   public Filter @NotNull [] getDefaultFilters(@NotNull Project project) {
-    if (!FileTypeIndex.containsFileOfType(M68kFileType.INSTANCE, GlobalSearchScope.allScope(project))) {
+    if (!ReadAction.compute(() ->
+      FileTypeIndex.containsFileOfType(M68kFileType.INSTANCE, GlobalSearchScope.allScope(project)))) {
       return Filter.EMPTY_ARRAY;
     }
 
