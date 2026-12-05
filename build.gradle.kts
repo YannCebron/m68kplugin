@@ -32,6 +32,7 @@ kotlin {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains:jetCheck:0.3.0")
 
     intellijPlatform {
         intellijIdea(properties("platformVersion"))

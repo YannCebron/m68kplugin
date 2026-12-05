@@ -24,6 +24,7 @@ import com.intellij.testFramework.LightPlatformTestCase;
 import com.yanncebron.m68kplugin.lang.M68kFile;
 import com.yanncebron.m68kplugin.lang.M68kFileElementType;
 
+@SuppressWarnings("deprecation")
 public class M68kStubBuilderTest extends LightPlatformTestCase {
 
   public void testLabel() {

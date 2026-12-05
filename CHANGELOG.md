@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Raise the minimum IDE version to 2026.1 (from 2025.3)
+
 ## 0.2.6 - 2026-11-01
 
 ### Changed

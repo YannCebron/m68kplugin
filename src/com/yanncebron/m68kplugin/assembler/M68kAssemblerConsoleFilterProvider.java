@@ -30,7 +30,7 @@ final class M68kAssemblerConsoleFilterProvider implements ConsoleFilterProvider 
   @NotNull
   @Override
   public Filter @NotNull [] getDefaultFilters(@NotNull Project project) {
-    if (!ReadAction.compute(() ->
+    if (!ReadAction.computeBlocking(() ->
       FileTypeIndex.containsFileOfType(M68kFileType.INSTANCE, GlobalSearchScope.allScope(project)))) {
       return Filter.EMPTY_ARRAY;
     }

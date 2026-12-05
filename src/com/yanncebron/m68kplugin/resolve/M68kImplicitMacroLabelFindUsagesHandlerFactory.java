@@ -81,7 +81,7 @@ final class M68kImplicitMacroLabelFindUsagesHandlerFactory extends FindUsagesHan
       }
 
       private boolean processLabels(Processor<? super TextOccurrence> processor, SearchScope searchScope, String label) {
-        return ReadAction.compute(() -> SearchService.getInstance().searchWord(getProject(), label)
+        return ReadAction.computeBlocking(() -> SearchService.getInstance().searchWord(getProject(), label)
           .inContexts(SearchContext.inCode())
           .caseSensitive(true)
           .inScope(searchScope)
