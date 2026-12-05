@@ -17,9 +17,9 @@
 package com.yanncebron.m68kplugin.lang.psi;
 
 import com.intellij.openapi.util.text.StringUtil;
-import com.intellij.util.Function;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 public enum M68kLocalLabelMode {
@@ -41,7 +41,7 @@ public enum M68kLocalLabelMode {
   }
 
   public String getPatchedName(String labelText) {
-    return nameFunction.fun(labelText);
+    return nameFunction.apply(labelText);
   }
 
   public boolean matches(String labelText) {
