@@ -41,7 +41,6 @@ import com.intellij.ui.navigation.ForwardAction;
 import com.intellij.ui.navigation.History;
 import com.intellij.ui.navigation.Place;
 import com.intellij.ui.speedSearch.SpeedSearchUtil;
-import com.intellij.util.containers.Convertor;
 import com.intellij.util.ui.JBUI;
 import com.intellij.util.ui.components.BorderLayoutPanel;
 import com.yanncebron.m68kplugin.M68kApiBundle;
@@ -161,7 +160,7 @@ public abstract class M68kBrowserPaneBase<T> extends SimpleToolWindowPanel imple
    */
   protected abstract void initList();
 
-  protected abstract Convertor<? super T, String> getListItemNamer();
+  protected abstract Function<? super T, String> getListItemNamer();
 
   protected String getListItemNameForLink(String link) {
     return StringUtil.toUpperCase(link);
@@ -174,7 +173,7 @@ public abstract class M68kBrowserPaneBase<T> extends SimpleToolWindowPanel imple
     return new ColoredListCellRenderer<>() {
       @Override
       protected void customizeCellRenderer(@NotNull JList<? extends T> list, T value, int index, boolean selected, boolean hasFocus) {
-        append(getListItemNamer().convert(value));
+        append(getListItemNamer().apply(value));
 
         SpeedSearchUtil.applySpeedSearchHighlighting(list, this, true, selected);
       }
@@ -238,7 +237,7 @@ public abstract class M68kBrowserPaneBase<T> extends SimpleToolWindowPanel imple
       updateDoc();
     });
     ScrollingUtil.installActions(list);
-    TreeUIHelper.getInstance().installListSpeedSearch(list, getListItemNamer());
+    TreeUIHelper.getInstance().installListSpeedSearch(list, getListItemNamer()::apply);
 
     JBScrollPane scrollPane = new JBScrollPane(list);
     scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -298,7 +297,7 @@ public abstract class M68kBrowserPaneBase<T> extends SimpleToolWindowPanel imple
       String elementName = getListItemNameForLink(item);
       for (int i = 0; i < list.getItemsCount(); i++) {
         T element = list.getModel().getElementAt(i);
-        if (StringUtil.equals(elementName, getListItemNamer().convert(element))) {
+        if (StringUtil.equals(elementName, getListItemNamer().apply(element))) {
           selectItem(element);
           return;
         }

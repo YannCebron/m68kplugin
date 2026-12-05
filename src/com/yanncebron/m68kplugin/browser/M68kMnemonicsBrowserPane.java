@@ -34,7 +34,6 @@ import com.intellij.ui.SimpleTextAttributes;
 import com.intellij.ui.speedSearch.SpeedSearchUtil;
 import com.intellij.util.IconUtil;
 import com.intellij.util.containers.ContainerUtil;
-import com.intellij.util.containers.Convertor;
 import com.yanncebron.m68kplugin.M68kApiBundle;
 import com.yanncebron.m68kplugin.M68kBundle;
 import com.yanncebron.m68kplugin.documentation.M68kInstructionDocsUtil;
@@ -43,6 +42,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.util.*;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 final class M68kMnemonicsBrowserPane extends M68kBrowserPaneBase<M68kMnemonic> {
@@ -139,8 +139,8 @@ final class M68kMnemonicsBrowserPane extends M68kBrowserPaneBase<M68kMnemonic> {
   }
 
   @Override
-  protected Convertor<? super M68kMnemonic, String> getListItemNamer() {
-    return (Convertor<M68kMnemonic, String>) M68kMnemonic::getExternalName;
+  protected Function<? super M68kMnemonic, String> getListItemNamer() {
+    return M68kMnemonic::getExternalName;
   }
 
   protected @NotNull String getDocFor(@NotNull M68kMnemonic mnemonic) {
@@ -162,7 +162,7 @@ final class M68kMnemonicsBrowserPane extends M68kBrowserPaneBase<M68kMnemonic> {
     return new ColoredListCellRenderer<>() {
       @Override
       protected void customizeCellRenderer(@NotNull JList<? extends M68kMnemonic> list, M68kMnemonic value, int index, boolean selected, boolean hasFocus) {
-        append(getListItemNamer().convert(value));
+        append(getListItemNamer().apply(value));
 
         if (isShowMc68010.get() && value.cpus().equals(M68kCpu.GROUP_68010_UP)) {
           append(" (" + M68kCpu.M_68010.getCpuName() + ")", SimpleTextAttributes.GRAY_ATTRIBUTES);

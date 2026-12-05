@@ -29,7 +29,6 @@ import com.intellij.ui.ColoredListCellRenderer;
 import com.intellij.ui.SimpleTextAttributes;
 import com.intellij.ui.speedSearch.SpeedSearchUtil;
 import com.intellij.util.IconUtil;
-import com.intellij.util.containers.Convertor;
 import com.yanncebron.m68kplugin.M68kBundle;
 import com.yanncebron.m68kplugin.documentation.M68kRegisterDocsGenerator;
 import com.yanncebron.m68kplugin.lang.psi.M68kAdmWithRegister;
@@ -42,6 +41,7 @@ import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
 
 final class M68kRegistersBrowserPane extends M68kBrowserPaneBase<M68kRegister> {
 
@@ -84,7 +84,7 @@ final class M68kRegistersBrowserPane extends M68kBrowserPaneBase<M68kRegister> {
   }
 
   @Override
-  protected Convertor<? super M68kRegister, String> getListItemNamer() {
+  protected Function<? super M68kRegister, String> getListItemNamer() {
     return Enum::name;
   }
 
@@ -98,7 +98,7 @@ final class M68kRegistersBrowserPane extends M68kBrowserPaneBase<M68kRegister> {
     return new ColoredListCellRenderer<>() {
       @Override
       protected void customizeCellRenderer(@NotNull JList<? extends M68kRegister> list, M68kRegister value, int index, boolean selected, boolean hasFocus) {
-        append(getListItemNamer().convert(value));
+        append(getListItemNamer().apply(value));
 
         if (isShowMc68010.get() && !value.getCpus().contains(M68kCpu.M_68000)) {
           append(" (" + M68kCpu.M_68010.getCpuName() + ")", SimpleTextAttributes.GRAY_ATTRIBUTES);

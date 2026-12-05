@@ -29,7 +29,6 @@ import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.util.PsiUtilCore;
 import com.intellij.ui.ColoredListCellRenderer;
 import com.intellij.ui.speedSearch.SpeedSearchUtil;
-import com.intellij.util.containers.Convertor;
 import com.yanncebron.m68kplugin.M68kBundle;
 import com.yanncebron.m68kplugin.documentation.M68kDirectiveDocumentationProvider;
 import com.yanncebron.m68kplugin.lang.psi.M68kTokenGroups;
@@ -42,6 +41,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
 
 final class M68kDirectivesBrowserPane extends M68kBrowserPaneBase<IElementType> {
 
@@ -86,8 +86,8 @@ final class M68kDirectivesBrowserPane extends M68kBrowserPaneBase<IElementType> 
   }
 
   @Override
-  protected Convertor<? super IElementType, String> getListItemNamer() {
-    return (Convertor<IElementType, String>) elementType -> StringUtil.toUpperCase(elementType.toString());
+  protected Function<? super IElementType, String> getListItemNamer() {
+    return elementType -> StringUtil.toUpperCase(elementType.toString());
   }
 
   @Override
@@ -104,7 +104,7 @@ final class M68kDirectivesBrowserPane extends M68kBrowserPaneBase<IElementType> 
           setIcon(AllIcons.Debugger.EvaluateExpression);
         }
 
-        append(getListItemNamer().convert(value));
+        append(getListItemNamer().apply(value));
         SpeedSearchUtil.applySpeedSearchHighlighting(list, this, true, selected);
       }
     };
