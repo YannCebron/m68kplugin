@@ -55,27 +55,27 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // add_instruction |
+  //                                  addq_instruction |
+  //                                  sub_instruction |
+  //                                  subq_instruction |
   //                                  adda_instruction |
   //                                  addi_instruction |
-  //                                  addq_instruction |
-  //                                  addx_instruction |
-  //                                  sub_instruction |
   //                                  suba_instruction |
   //                                  subi_instruction |
-  //                                  subq_instruction |
+  //                                  addx_instruction |
   //                                  subx_instruction
   static boolean add_sub_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "add_sub_instructions")) return false;
     boolean r;
     r = add_instruction(b, l + 1);
+    if (!r) r = addq_instruction(b, l + 1);
+    if (!r) r = sub_instruction(b, l + 1);
+    if (!r) r = subq_instruction(b, l + 1);
     if (!r) r = adda_instruction(b, l + 1);
     if (!r) r = addi_instruction(b, l + 1);
-    if (!r) r = addq_instruction(b, l + 1);
-    if (!r) r = addx_instruction(b, l + 1);
-    if (!r) r = sub_instruction(b, l + 1);
     if (!r) r = suba_instruction(b, l + 1);
     if (!r) r = subi_instruction(b, l + 1);
-    if (!r) r = subq_instruction(b, l + 1);
+    if (!r) r = addx_instruction(b, l + 1);
     if (!r) r = subx_instruction(b, l + 1);
     return r;
   }
@@ -409,43 +409,43 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // bra_instruction |
-  //                              bcs_instruction |
-  //                              blo_instruction |
-  //                              bls_instruction |
-  //                              beq_instruction |
+  // beq_instruction |
+  //                              bra_instruction |
   //                              bne_instruction |
+  //                              bmi_instruction |
+  //                              bpl_instruction |
+  //                              ble_instruction |
+  //                              blt_instruction |
+  //                              bge_instruction |
+  //                              bgt_instruction |
+  //                              blo_instruction |
+  //                              bhs_instruction |
+  //                              bls_instruction |
   //                              bhi_instruction |
   //                              bcc_instruction |
-  //                              bhs_instruction |
-  //                              bpl_instruction |
-  //                              bvc_instruction |
-  //                              blt_instruction |
-  //                              ble_instruction |
-  //                              bgt_instruction |
-  //                              bge_instruction |
-  //                              bmi_instruction |
-  //                              bvs_instruction
+  //                              bcs_instruction |
+  //                              bvs_instruction |
+  //                              bvc_instruction
   static boolean bCC_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "bCC_instructions")) return false;
     boolean r;
-    r = bra_instruction(b, l + 1);
-    if (!r) r = bcs_instruction(b, l + 1);
-    if (!r) r = blo_instruction(b, l + 1);
-    if (!r) r = bls_instruction(b, l + 1);
-    if (!r) r = beq_instruction(b, l + 1);
+    r = beq_instruction(b, l + 1);
+    if (!r) r = bra_instruction(b, l + 1);
     if (!r) r = bne_instruction(b, l + 1);
+    if (!r) r = bmi_instruction(b, l + 1);
+    if (!r) r = bpl_instruction(b, l + 1);
+    if (!r) r = ble_instruction(b, l + 1);
+    if (!r) r = blt_instruction(b, l + 1);
+    if (!r) r = bge_instruction(b, l + 1);
+    if (!r) r = bgt_instruction(b, l + 1);
+    if (!r) r = blo_instruction(b, l + 1);
+    if (!r) r = bhs_instruction(b, l + 1);
+    if (!r) r = bls_instruction(b, l + 1);
     if (!r) r = bhi_instruction(b, l + 1);
     if (!r) r = bcc_instruction(b, l + 1);
-    if (!r) r = bhs_instruction(b, l + 1);
-    if (!r) r = bpl_instruction(b, l + 1);
-    if (!r) r = bvc_instruction(b, l + 1);
-    if (!r) r = blt_instruction(b, l + 1);
-    if (!r) r = ble_instruction(b, l + 1);
-    if (!r) r = bgt_instruction(b, l + 1);
-    if (!r) r = bge_instruction(b, l + 1);
-    if (!r) r = bmi_instruction(b, l + 1);
+    if (!r) r = bcs_instruction(b, l + 1);
     if (!r) r = bvs_instruction(b, l + 1);
+    if (!r) r = bvc_instruction(b, l + 1);
     return r;
   }
 
@@ -483,14 +483,14 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // abcd_instruction |
-  //                              nbcd_instruction |
+  // nbcd_instruction |
+  //                              abcd_instruction |
   //                              sbcd_instruction
   static boolean bcd_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "bcd_instructions")) return false;
     boolean r;
-    r = abcd_instruction(b, l + 1);
-    if (!r) r = nbcd_instruction(b, l + 1);
+    r = nbcd_instruction(b, l + 1);
+    if (!r) r = abcd_instruction(b, l + 1);
     if (!r) r = sbcd_instruction(b, l + 1);
     return r;
   }
@@ -681,17 +681,17 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // bchg_instruction |
-  //                                           bclr_instruction |
+  // btst_instruction |
   //                                           bset_instruction |
-  //                                           btst_instruction
+  //                                           bclr_instruction |
+  //                                           bchg_instruction
   static boolean bit_manipulation_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "bit_manipulation_instructions")) return false;
     boolean r;
-    r = bchg_instruction(b, l + 1);
-    if (!r) r = bclr_instruction(b, l + 1);
+    r = btst_instruction(b, l + 1);
     if (!r) r = bset_instruction(b, l + 1);
-    if (!r) r = btst_instruction(b, l + 1);
+    if (!r) r = bclr_instruction(b, l + 1);
+    if (!r) r = bchg_instruction(b, l + 1);
     return r;
   }
 
@@ -1265,15 +1265,15 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // cmp_instruction |
-  //                              cmpa_instruction |
   //                              cmpi_instruction |
+  //                              cmpa_instruction |
   //                              cmpm_instruction
   static boolean cmp_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "cmp_instructions")) return false;
     boolean r;
     r = cmp_instruction(b, l + 1);
-    if (!r) r = cmpa_instruction(b, l + 1);
     if (!r) r = cmpi_instruction(b, l + 1);
+    if (!r) r = cmpa_instruction(b, l + 1);
     if (!r) r = cmpm_instruction(b, l + 1);
     return r;
   }
@@ -1446,21 +1446,21 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // bgnd_instruction |
-  //                                lpstop_instruction |
-  //                                tbls_instruction |
+  // tbls_instruction |
   //                                tblsn_instruction |
   //                                tblu_instruction |
-  //                                tblun_instruction
+  //                                tblun_instruction |
+  //                                lpstop_instruction |
+  //                                bgnd_instruction
   static boolean cpu32_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "cpu32_instructions")) return false;
     boolean r;
-    r = bgnd_instruction(b, l + 1);
-    if (!r) r = lpstop_instruction(b, l + 1);
-    if (!r) r = tbls_instruction(b, l + 1);
+    r = tbls_instruction(b, l + 1);
     if (!r) r = tblsn_instruction(b, l + 1);
     if (!r) r = tblu_instruction(b, l + 1);
     if (!r) r = tblun_instruction(b, l + 1);
+    if (!r) r = lpstop_instruction(b, l + 1);
+    if (!r) r = bgnd_instruction(b, l + 1);
     return r;
   }
 
@@ -1483,46 +1483,46 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // dbra_instruction |
-  //                               dbcs_instruction |
-  //                               dblo_instruction |
-  //                               dbls_instruction |
+  //                               dbf_instruction |
   //                               dbeq_instruction |
   //                               dbne_instruction |
+  //                               dbmi_instruction |
+  //                               dble_instruction |
+  //                               dbcs_instruction |
+  //                               dbvs_instruction |
   //                               dbhi_instruction |
   //                               dbcc_instruction |
-  //                               dbhs_instruction |
-  //                               dbpl_instruction |
-  //                               dbvc_instruction |
-  //                               dblt_instruction |
-  //                               dble_instruction |
-  //                               dbgt_instruction |
   //                               dbge_instruction |
-  //                               dbmi_instruction |
-  //                               dbvs_instruction |
-  //                               dbf_instruction |
-  //                               dbt_instruction
+  //                               dbgt_instruction |
+  //                               dbhs_instruction |
+  //                               dblo_instruction |
+  //                               dbls_instruction |
+  //                               dblt_instruction |
+  //                               dbpl_instruction |
+  //                               dbt_instruction |
+  //                               dbvc_instruction
   static boolean dbCC_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "dbCC_instructions")) return false;
     boolean r;
     r = dbra_instruction(b, l + 1);
-    if (!r) r = dbcs_instruction(b, l + 1);
-    if (!r) r = dblo_instruction(b, l + 1);
-    if (!r) r = dbls_instruction(b, l + 1);
+    if (!r) r = dbf_instruction(b, l + 1);
     if (!r) r = dbeq_instruction(b, l + 1);
     if (!r) r = dbne_instruction(b, l + 1);
+    if (!r) r = dbmi_instruction(b, l + 1);
+    if (!r) r = dble_instruction(b, l + 1);
+    if (!r) r = dbcs_instruction(b, l + 1);
+    if (!r) r = dbvs_instruction(b, l + 1);
     if (!r) r = dbhi_instruction(b, l + 1);
     if (!r) r = dbcc_instruction(b, l + 1);
-    if (!r) r = dbhs_instruction(b, l + 1);
-    if (!r) r = dbpl_instruction(b, l + 1);
-    if (!r) r = dbvc_instruction(b, l + 1);
-    if (!r) r = dblt_instruction(b, l + 1);
-    if (!r) r = dble_instruction(b, l + 1);
-    if (!r) r = dbgt_instruction(b, l + 1);
     if (!r) r = dbge_instruction(b, l + 1);
-    if (!r) r = dbmi_instruction(b, l + 1);
-    if (!r) r = dbvs_instruction(b, l + 1);
-    if (!r) r = dbf_instruction(b, l + 1);
+    if (!r) r = dbgt_instruction(b, l + 1);
+    if (!r) r = dbhs_instruction(b, l + 1);
+    if (!r) r = dblo_instruction(b, l + 1);
+    if (!r) r = dbls_instruction(b, l + 1);
+    if (!r) r = dblt_instruction(b, l + 1);
+    if (!r) r = dbpl_instruction(b, l + 1);
     if (!r) r = dbt_instruction(b, l + 1);
+    if (!r) r = dbvc_instruction(b, l + 1);
     return r;
   }
 
@@ -1997,22 +1997,22 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // bsr_instruction |
-  //                               rts_instruction |
   //                               jsr_instruction |
+  //                               rts_instruction |
   //                               jmp_instruction |
-  //                               rtd_instruction |
   //                               rte_instruction |
-  //                               rtr_instruction
+  //                               rtr_instruction |
+  //                               rtd_instruction
   static boolean jump_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "jump_instructions")) return false;
     boolean r;
     r = bsr_instruction(b, l + 1);
-    if (!r) r = rts_instruction(b, l + 1);
     if (!r) r = jsr_instruction(b, l + 1);
+    if (!r) r = rts_instruction(b, l + 1);
     if (!r) r = jmp_instruction(b, l + 1);
-    if (!r) r = rtd_instruction(b, l + 1);
     if (!r) r = rte_instruction(b, l + 1);
     if (!r) r = rtr_instruction(b, l + 1);
+    if (!r) r = rtd_instruction(b, l + 1);
     return r;
   }
 
@@ -2066,22 +2066,22 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // and_instruction |
-  //                                            andi_instruction |
   //                                            or_instruction |
-  //                                            ori_instruction |
   //                                            eor_instruction |
-  //                                            eori_instruction |
-  //                                            not_instruction
+  //                                            andi_instruction |
+  //                                            not_instruction |
+  //                                            ori_instruction |
+  //                                            eori_instruction
   static boolean logical_operation_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "logical_operation_instructions")) return false;
     boolean r;
     r = and_instruction(b, l + 1);
-    if (!r) r = andi_instruction(b, l + 1);
     if (!r) r = or_instruction(b, l + 1);
-    if (!r) r = ori_instruction(b, l + 1);
     if (!r) r = eor_instruction(b, l + 1);
-    if (!r) r = eori_instruction(b, l + 1);
+    if (!r) r = andi_instruction(b, l + 1);
     if (!r) r = not_instruction(b, l + 1);
+    if (!r) r = ori_instruction(b, l + 1);
+    if (!r) r = eori_instruction(b, l + 1);
     return r;
   }
 
@@ -2137,16 +2137,16 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // move_instructions |
-  //                          data_movement_instructions |
   //                          jump_instructions |
-  //                          add_sub_instructions |
-  //                          mul_div_instructions |
   //                          bCC_instructions |
+  //                          add_sub_instructions |
+  //                          data_movement_instructions |
   //                          misc_instructions |
   //                          cmp_instructions |
   //                          logical_operation_instructions |
-  //                          bit_manipulation_instructions |
   //                          shift_rotate_instructions |
+  //                          bit_manipulation_instructions |
+  //                          mul_div_instructions |
   //                          dbCC_instructions |
   //                          sCC_instructions |
   //                          bcd_instructions
@@ -2154,16 +2154,16 @@ public class M68kMnemonicsParser {
     if (!recursion_guard_(b, l, "m68000_instructions")) return false;
     boolean r;
     r = move_instructions(b, l + 1);
-    if (!r) r = data_movement_instructions(b, l + 1);
     if (!r) r = jump_instructions(b, l + 1);
-    if (!r) r = add_sub_instructions(b, l + 1);
-    if (!r) r = mul_div_instructions(b, l + 1);
     if (!r) r = bCC_instructions(b, l + 1);
+    if (!r) r = add_sub_instructions(b, l + 1);
+    if (!r) r = data_movement_instructions(b, l + 1);
     if (!r) r = misc_instructions(b, l + 1);
     if (!r) r = cmp_instructions(b, l + 1);
     if (!r) r = logical_operation_instructions(b, l + 1);
-    if (!r) r = bit_manipulation_instructions(b, l + 1);
     if (!r) r = shift_rotate_instructions(b, l + 1);
+    if (!r) r = bit_manipulation_instructions(b, l + 1);
+    if (!r) r = mul_div_instructions(b, l + 1);
     if (!r) r = dbCC_instructions(b, l + 1);
     if (!r) r = sCC_instructions(b, l + 1);
     if (!r) r = bcd_instructions(b, l + 1);
@@ -2172,38 +2172,38 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // tst_instruction |
-  //                               tas_instruction |
   //                               clr_instruction |
+  //                               swap_instruction |
+  //                               neg_instruction |
+  //                               ext_instruction |
+  //                               chk_instruction |
+  //                               negx_instruction |
   //                               nop_instruction |
+  //                               tas_instruction |
+  //                               trap_instruction |
   //                               illegal_instruction |
   //                               reset_instruction |
   //                               stop_instruction |
-  //                               trap_instruction |
   //                               trapv_instruction |
-  //                               bkpt_instruction |
-  //                               ext_instruction |
-  //                               neg_instruction |
-  //                               negx_instruction |
-  //                               swap_instruction |
-  //                               chk_instruction
+  //                               bkpt_instruction
   static boolean misc_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "misc_instructions")) return false;
     boolean r;
     r = tst_instruction(b, l + 1);
-    if (!r) r = tas_instruction(b, l + 1);
     if (!r) r = clr_instruction(b, l + 1);
+    if (!r) r = swap_instruction(b, l + 1);
+    if (!r) r = neg_instruction(b, l + 1);
+    if (!r) r = ext_instruction(b, l + 1);
+    if (!r) r = chk_instruction(b, l + 1);
+    if (!r) r = negx_instruction(b, l + 1);
     if (!r) r = nop_instruction(b, l + 1);
+    if (!r) r = tas_instruction(b, l + 1);
+    if (!r) r = trap_instruction(b, l + 1);
     if (!r) r = illegal_instruction(b, l + 1);
     if (!r) r = reset_instruction(b, l + 1);
     if (!r) r = stop_instruction(b, l + 1);
-    if (!r) r = trap_instruction(b, l + 1);
     if (!r) r = trapv_instruction(b, l + 1);
     if (!r) r = bkpt_instruction(b, l + 1);
-    if (!r) r = ext_instruction(b, l + 1);
-    if (!r) r = neg_instruction(b, l + 1);
-    if (!r) r = negx_instruction(b, l + 1);
-    if (!r) r = swap_instruction(b, l + 1);
-    if (!r) r = chk_instruction(b, l + 1);
     return r;
   }
 
@@ -2259,21 +2259,21 @@ public class M68kMnemonicsParser {
   /* ********************************************************** */
   // move_instruction |
   //                               moveq_instruction |
-  //                               movea_instruction |
   //                               movem_instruction |
-  //                               movep_instruction |
+  //                               movea_instruction |
+  //                               moves_instruction |
   //                               movec_instruction |
-  //                               moves_instruction
+  //                               movep_instruction
   static boolean move_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "move_instructions")) return false;
     boolean r;
     r = move_instruction(b, l + 1);
     if (!r) r = moveq_instruction(b, l + 1);
-    if (!r) r = movea_instruction(b, l + 1);
     if (!r) r = movem_instruction(b, l + 1);
-    if (!r) r = movep_instruction(b, l + 1);
-    if (!r) r = movec_instruction(b, l + 1);
+    if (!r) r = movea_instruction(b, l + 1);
     if (!r) r = moves_instruction(b, l + 1);
+    if (!r) r = movec_instruction(b, l + 1);
+    if (!r) r = movep_instruction(b, l + 1);
     return r;
   }
 
@@ -2826,17 +2826,17 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // muls_instruction |
-  //                                  mulu_instruction |
-  //                                  divs_instruction |
-  //                                  divu_instruction
+  // mulu_instruction |
+  //                                  muls_instruction |
+  //                                  divu_instruction |
+  //                                  divs_instruction
   static boolean mul_div_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "mul_div_instructions")) return false;
     boolean r;
-    r = muls_instruction(b, l + 1);
-    if (!r) r = mulu_instruction(b, l + 1);
-    if (!r) r = divs_instruction(b, l + 1);
+    r = mulu_instruction(b, l + 1);
+    if (!r) r = muls_instruction(b, l + 1);
     if (!r) r = divu_instruction(b, l + 1);
+    if (!r) r = divs_instruction(b, l + 1);
     return r;
   }
 
@@ -3177,45 +3177,45 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // seq_instruction |
+  // st_instruction  |
   //                              sne_instruction |
-  //                              spl_instruction |
-  //                              smi_instruction |
-  //                              svc_instruction |
-  //                              svs_instruction |
-  //                              st_instruction  |
   //                              sf_instruction  |
-  //                              sge_instruction |
-  //                              sgt_instruction |
-  //                              sle_instruction |
-  //                              slt_instruction |
-  //                              scc_instruction |
-  //                              shi_instruction |
-  //                              sls_instruction |
+  //                              seq_instruction |
+  //                              smi_instruction |
   //                              scs_instruction |
+  //                              shi_instruction |
+  //                              spl_instruction |
+  //                              svs_instruction |
+  //                              sge_instruction |
+  //                              slo_instruction |
+  //                              svc_instruction |
+  //                              sgt_instruction |
+  //                              scc_instruction |
+  //                              sls_instruction |
   //                              shs_instruction |
-  //                              slo_instruction
+  //                              sle_instruction |
+  //                              slt_instruction
   static boolean sCC_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "sCC_instructions")) return false;
     boolean r;
-    r = seq_instruction(b, l + 1);
+    r = st_instruction(b, l + 1);
     if (!r) r = sne_instruction(b, l + 1);
-    if (!r) r = spl_instruction(b, l + 1);
-    if (!r) r = smi_instruction(b, l + 1);
-    if (!r) r = svc_instruction(b, l + 1);
-    if (!r) r = svs_instruction(b, l + 1);
-    if (!r) r = st_instruction(b, l + 1);
     if (!r) r = sf_instruction(b, l + 1);
+    if (!r) r = seq_instruction(b, l + 1);
+    if (!r) r = smi_instruction(b, l + 1);
+    if (!r) r = scs_instruction(b, l + 1);
+    if (!r) r = shi_instruction(b, l + 1);
+    if (!r) r = spl_instruction(b, l + 1);
+    if (!r) r = svs_instruction(b, l + 1);
     if (!r) r = sge_instruction(b, l + 1);
+    if (!r) r = slo_instruction(b, l + 1);
+    if (!r) r = svc_instruction(b, l + 1);
     if (!r) r = sgt_instruction(b, l + 1);
+    if (!r) r = scc_instruction(b, l + 1);
+    if (!r) r = sls_instruction(b, l + 1);
+    if (!r) r = shs_instruction(b, l + 1);
     if (!r) r = sle_instruction(b, l + 1);
     if (!r) r = slt_instruction(b, l + 1);
-    if (!r) r = scc_instruction(b, l + 1);
-    if (!r) r = shi_instruction(b, l + 1);
-    if (!r) r = sls_instruction(b, l + 1);
-    if (!r) r = scs_instruction(b, l + 1);
-    if (!r) r = shs_instruction(b, l + 1);
-    if (!r) r = slo_instruction(b, l + 1);
     return r;
   }
 
@@ -3351,22 +3351,22 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // asl_instruction |
-  //                                       asr_instruction |
-  //                                       lsl_instruction |
+  // lsl_instruction |
   //                                       lsr_instruction |
+  //                                       asr_instruction |
   //                                       rol_instruction |
+  //                                       asl_instruction |
   //                                       ror_instruction |
   //                                       roxl_instruction |
   //                                       roxr_instruction
   static boolean shift_rotate_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "shift_rotate_instructions")) return false;
     boolean r;
-    r = asl_instruction(b, l + 1);
-    if (!r) r = asr_instruction(b, l + 1);
-    if (!r) r = lsl_instruction(b, l + 1);
+    r = lsl_instruction(b, l + 1);
     if (!r) r = lsr_instruction(b, l + 1);
+    if (!r) r = asr_instruction(b, l + 1);
     if (!r) r = rol_instruction(b, l + 1);
+    if (!r) r = asl_instruction(b, l + 1);
     if (!r) r = ror_instruction(b, l + 1);
     if (!r) r = roxl_instruction(b, l + 1);
     if (!r) r = roxr_instruction(b, l + 1);

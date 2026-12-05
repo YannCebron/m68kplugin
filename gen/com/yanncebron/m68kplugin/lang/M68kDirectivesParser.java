@@ -450,69 +450,84 @@ public class M68kDirectivesParser {
 
   /* ********************************************************** */
   // dc_directive |
+  //                        macro_call_directive |
   //                        equ_directive |
   //                        equals_directive |
-  //                        macro_call_directive |
-  //                        macro_directive |
-  //                        endm_directive |
-  //                        include_directive |
-  //                        rs_directive |
-  //                        blk_directive |
   //                        set_directive |
+  //                        macro_parameter_directive |
+  //                        include_directive |
+  //                        ds_directive |
+  //                        even_directive |
+  //                        endm_directive |
+  //                        macro_directive |
+  //                        xref_directive |
+  //                        xdef_directive |
+  //                        cnop_directive |
+  //                        section_directive |
+  //                        rs_directive |
+  //                        incbin_directive |
+  //                        dcb_directive |
+  //                        endr_directive |
+  //                        rept_directive |
+  //                        align_directive |
+  //                        blk_directive |
+  //                        printt_directive |
+  //                        fail_directive |
+  //                        mexit_directive |
+  //                        rsreset_directive |
+  //                        end_directive |
+  //                        printv_directive |
+  //                        incdir_directive |
   //                        equr_directive |
   //                        reg_directive |
-  //                        even_directive |
-  //                        dcb_directive |
-  //                        dr_directive |
-  //                        ds_directive |
-  //                        dx_directive |
-  //                        align_directive |
-  //                        cnop_directive |
-  //                        incbin_directive |
-  //                        incdir_directive |
-  //                        rsset_directive |
-  //                        rseven_directive |
-  //                        rsreset_directive |
   //                        opt_directive |
+  //                        machine_directive |
   //                        org_directive |
-  //                        mexit_directive |
-  //                        macro_parameter_directive |
-  //                        end_directive |
-  //                        section_directive |
-  //                        text_directive |
-  //                        cseg_directive |
+  //                        so_directive |
+  //                        bss_c_directive |
+  //                        bss_directive |
+  //                        fo_directive |
+  //                        jumperr_directive |
+  //                        list_directive |
   //                        code_directive |
+  //                        addwatch_directive |
+  //                        basereg_directive |
+  //                        cpu32_directive |
+  //                        data_c_directive |
+  //                        data_directive |
+  //                        endb_directive |
+  //                        load_directive |
+  //                        mc68010_directive |
+  //                        mc68020_directive |
+  //                        rem_directive |
+  //                        erem_directive |
+  //                        ac68080_directive |
+  //                        clrfo_directive |
   //                        code_c_directive |
   //                        code_f_directive |
-  //                        dseg_directive |
-  //                        data_directive |
-  //                        data_c_directive |
-  //                        data_f_directive |
-  //                        bss_directive |
-  //                        bss_c_directive |
-  //                        bss_f_directive |
-  //                        addwatch_directive |
-  //                        jumperr_directive |
-  //                        jumpptr_directive |
-  //                        list_directive |
+  //                        einline_directive |
+  //                        inline_directive |
+  //                        mc68000_directive |
+  //                        mc68030_directive |
+  //                        mc68040_directive |
+  //                        mc68060_directive |
   //                        nolist_directive |
+  //                        rseven_directive |
+  //                        setfo_directive |
+  //                        dr_directive |
+  //                        dx_directive |
+  //                        rsset_directive |
+  //                        text_directive |
+  //                        cseg_directive |
+  //                        dseg_directive |
+  //                        data_f_directive |
+  //                        bss_f_directive |
+  //                        jumpptr_directive |
   //                        page_directive |
   //                        nopage_directive |
   //                        plen_directive |
   //                        llen_directive |
   //                        spc_directive |
-  //                        inline_directive |
-  //                        einline_directive |
-  //                        rem_directive |
-  //                        erem_directive |
-  //                        xdef_directive |
-  //                        xref_directive |
-  //                        rept_directive |
-  //                        endr_directive |
-  //                        printt_directive |
-  //                        printv_directive |
-  //                        load_directive |
-  //                        fail_directive |
   //                        ttl_directive |
   //                        idnt_directive |
   //                        far_directive |
@@ -524,19 +539,6 @@ public class M68kDirectivesParser {
   //                        odd_directive |
   //                        echo_directive |
   //                        fpu_directive |
-  //                        cpu32_directive |
-  //                        mc68000_directive |
-  //                        mc68010_directive |
-  //                        mc68020_directive |
-  //                        mc68030_directive |
-  //                        mc68040_directive |
-  //                        mc68060_directive |
-  //                        ac68080_directive |
-  //                        machine_directive |
-  //                        fo_directive |
-  //                        clrfo_directive |
-  //                        setfo_directive |
-  //                        so_directive |
   //                        clrso_directive |
   //                        setso_directive |
   //                        auto_directive |
@@ -544,76 +546,89 @@ public class M68kDirectivesParser {
   //                        offset_directive |
   //                        mask2_directive |
   //                        output_directive |
-  //                        assert_directive |
-  //                        basereg_directive |
-  //                        endb_directive
+  //                        assert_directive
   static boolean directives(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "directives")) return false;
     boolean r;
     r = dc_directive(b, l + 1);
+    if (!r) r = macro_call_directive(b, l + 1);
     if (!r) r = equ_directive(b, l + 1);
     if (!r) r = equals_directive(b, l + 1);
-    if (!r) r = macro_call_directive(b, l + 1);
-    if (!r) r = macro_directive(b, l + 1);
-    if (!r) r = endm_directive(b, l + 1);
-    if (!r) r = include_directive(b, l + 1);
-    if (!r) r = rs_directive(b, l + 1);
-    if (!r) r = blk_directive(b, l + 1);
     if (!r) r = set_directive(b, l + 1);
+    if (!r) r = macro_parameter_directive(b, l + 1);
+    if (!r) r = include_directive(b, l + 1);
+    if (!r) r = ds_directive(b, l + 1);
+    if (!r) r = even_directive(b, l + 1);
+    if (!r) r = endm_directive(b, l + 1);
+    if (!r) r = macro_directive(b, l + 1);
+    if (!r) r = xref_directive(b, l + 1);
+    if (!r) r = xdef_directive(b, l + 1);
+    if (!r) r = cnop_directive(b, l + 1);
+    if (!r) r = section_directive(b, l + 1);
+    if (!r) r = rs_directive(b, l + 1);
+    if (!r) r = incbin_directive(b, l + 1);
+    if (!r) r = dcb_directive(b, l + 1);
+    if (!r) r = endr_directive(b, l + 1);
+    if (!r) r = rept_directive(b, l + 1);
+    if (!r) r = align_directive(b, l + 1);
+    if (!r) r = blk_directive(b, l + 1);
+    if (!r) r = printt_directive(b, l + 1);
+    if (!r) r = fail_directive(b, l + 1);
+    if (!r) r = mexit_directive(b, l + 1);
+    if (!r) r = rsreset_directive(b, l + 1);
+    if (!r) r = end_directive(b, l + 1);
+    if (!r) r = printv_directive(b, l + 1);
+    if (!r) r = incdir_directive(b, l + 1);
     if (!r) r = equr_directive(b, l + 1);
     if (!r) r = reg_directive(b, l + 1);
-    if (!r) r = even_directive(b, l + 1);
-    if (!r) r = dcb_directive(b, l + 1);
-    if (!r) r = dr_directive(b, l + 1);
-    if (!r) r = ds_directive(b, l + 1);
-    if (!r) r = dx_directive(b, l + 1);
-    if (!r) r = align_directive(b, l + 1);
-    if (!r) r = cnop_directive(b, l + 1);
-    if (!r) r = incbin_directive(b, l + 1);
-    if (!r) r = incdir_directive(b, l + 1);
-    if (!r) r = rsset_directive(b, l + 1);
-    if (!r) r = rseven_directive(b, l + 1);
-    if (!r) r = rsreset_directive(b, l + 1);
     if (!r) r = opt_directive(b, l + 1);
+    if (!r) r = machine_directive(b, l + 1);
     if (!r) r = org_directive(b, l + 1);
-    if (!r) r = mexit_directive(b, l + 1);
-    if (!r) r = macro_parameter_directive(b, l + 1);
-    if (!r) r = end_directive(b, l + 1);
-    if (!r) r = section_directive(b, l + 1);
-    if (!r) r = text_directive(b, l + 1);
-    if (!r) r = cseg_directive(b, l + 1);
+    if (!r) r = so_directive(b, l + 1);
+    if (!r) r = bss_c_directive(b, l + 1);
+    if (!r) r = bss_directive(b, l + 1);
+    if (!r) r = fo_directive(b, l + 1);
+    if (!r) r = jumperr_directive(b, l + 1);
+    if (!r) r = list_directive(b, l + 1);
     if (!r) r = code_directive(b, l + 1);
+    if (!r) r = addwatch_directive(b, l + 1);
+    if (!r) r = basereg_directive(b, l + 1);
+    if (!r) r = cpu32_directive(b, l + 1);
+    if (!r) r = data_c_directive(b, l + 1);
+    if (!r) r = data_directive(b, l + 1);
+    if (!r) r = endb_directive(b, l + 1);
+    if (!r) r = load_directive(b, l + 1);
+    if (!r) r = mc68010_directive(b, l + 1);
+    if (!r) r = mc68020_directive(b, l + 1);
+    if (!r) r = rem_directive(b, l + 1);
+    if (!r) r = erem_directive(b, l + 1);
+    if (!r) r = ac68080_directive(b, l + 1);
+    if (!r) r = clrfo_directive(b, l + 1);
     if (!r) r = code_c_directive(b, l + 1);
     if (!r) r = code_f_directive(b, l + 1);
-    if (!r) r = dseg_directive(b, l + 1);
-    if (!r) r = data_directive(b, l + 1);
-    if (!r) r = data_c_directive(b, l + 1);
-    if (!r) r = data_f_directive(b, l + 1);
-    if (!r) r = bss_directive(b, l + 1);
-    if (!r) r = bss_c_directive(b, l + 1);
-    if (!r) r = bss_f_directive(b, l + 1);
-    if (!r) r = addwatch_directive(b, l + 1);
-    if (!r) r = jumperr_directive(b, l + 1);
-    if (!r) r = jumpptr_directive(b, l + 1);
-    if (!r) r = list_directive(b, l + 1);
+    if (!r) r = einline_directive(b, l + 1);
+    if (!r) r = inline_directive(b, l + 1);
+    if (!r) r = mc68000_directive(b, l + 1);
+    if (!r) r = mc68030_directive(b, l + 1);
+    if (!r) r = mc68040_directive(b, l + 1);
+    if (!r) r = mc68060_directive(b, l + 1);
     if (!r) r = nolist_directive(b, l + 1);
+    if (!r) r = rseven_directive(b, l + 1);
+    if (!r) r = setfo_directive(b, l + 1);
+    if (!r) r = dr_directive(b, l + 1);
+    if (!r) r = dx_directive(b, l + 1);
+    if (!r) r = rsset_directive(b, l + 1);
+    if (!r) r = text_directive(b, l + 1);
+    if (!r) r = cseg_directive(b, l + 1);
+    if (!r) r = dseg_directive(b, l + 1);
+    if (!r) r = data_f_directive(b, l + 1);
+    if (!r) r = bss_f_directive(b, l + 1);
+    if (!r) r = jumpptr_directive(b, l + 1);
     if (!r) r = page_directive(b, l + 1);
     if (!r) r = nopage_directive(b, l + 1);
     if (!r) r = plen_directive(b, l + 1);
     if (!r) r = llen_directive(b, l + 1);
     if (!r) r = spc_directive(b, l + 1);
-    if (!r) r = inline_directive(b, l + 1);
-    if (!r) r = einline_directive(b, l + 1);
-    if (!r) r = rem_directive(b, l + 1);
-    if (!r) r = erem_directive(b, l + 1);
-    if (!r) r = xdef_directive(b, l + 1);
-    if (!r) r = xref_directive(b, l + 1);
-    if (!r) r = rept_directive(b, l + 1);
-    if (!r) r = endr_directive(b, l + 1);
-    if (!r) r = printt_directive(b, l + 1);
-    if (!r) r = printv_directive(b, l + 1);
-    if (!r) r = load_directive(b, l + 1);
-    if (!r) r = fail_directive(b, l + 1);
     if (!r) r = ttl_directive(b, l + 1);
     if (!r) r = idnt_directive(b, l + 1);
     if (!r) r = far_directive(b, l + 1);
@@ -625,19 +640,6 @@ public class M68kDirectivesParser {
     if (!r) r = odd_directive(b, l + 1);
     if (!r) r = echo_directive(b, l + 1);
     if (!r) r = fpu_directive(b, l + 1);
-    if (!r) r = cpu32_directive(b, l + 1);
-    if (!r) r = mc68000_directive(b, l + 1);
-    if (!r) r = mc68010_directive(b, l + 1);
-    if (!r) r = mc68020_directive(b, l + 1);
-    if (!r) r = mc68030_directive(b, l + 1);
-    if (!r) r = mc68040_directive(b, l + 1);
-    if (!r) r = mc68060_directive(b, l + 1);
-    if (!r) r = ac68080_directive(b, l + 1);
-    if (!r) r = machine_directive(b, l + 1);
-    if (!r) r = fo_directive(b, l + 1);
-    if (!r) r = clrfo_directive(b, l + 1);
-    if (!r) r = setfo_directive(b, l + 1);
-    if (!r) r = so_directive(b, l + 1);
     if (!r) r = clrso_directive(b, l + 1);
     if (!r) r = setso_directive(b, l + 1);
     if (!r) r = auto_directive(b, l + 1);
@@ -646,8 +648,6 @@ public class M68kDirectivesParser {
     if (!r) r = mask2_directive(b, l + 1);
     if (!r) r = output_directive(b, l + 1);
     if (!r) r = assert_directive(b, l + 1);
-    if (!r) r = basereg_directive(b, l + 1);
-    if (!r) r = endb_directive(b, l + 1);
     return r;
   }
 
