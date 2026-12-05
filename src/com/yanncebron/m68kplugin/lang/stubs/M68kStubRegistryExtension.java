@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 The Authors
+ * Copyright 2026 The Authors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,19 +16,19 @@
 
 package com.yanncebron.m68kplugin.lang.stubs;
 
-import com.intellij.psi.stubs.IStubElementType;
-import com.intellij.psi.stubs.StubElement;
-import com.yanncebron.m68kplugin.lang.psi.M68kPsiElement;
+import com.intellij.psi.stubs.StubRegistry;
+import com.intellij.psi.stubs.StubRegistryExtension;
+import com.yanncebron.m68kplugin.lang.M68kFileElementType;
+import com.yanncebron.m68kplugin.lang.psi.M68kTypes;
 import org.jetbrains.annotations.NotNull;
 
-public final class M68kStubElementTypeFactory {
+final class M68kStubRegistryExtension implements StubRegistryExtension {
 
-  public static IStubElementType<? extends StubElement<? extends M68kPsiElement>, ? extends M68kPsiElement> stubFactory(@NotNull String name) {
-    if ("LABEL".equals(name)) {
-      return M68kStubElementTypesHolder.LABEL;
-    }
+  @Override
+  public void register(@NotNull StubRegistry registry) {
+    registry.registerStubSerializer(M68kFileElementType.INSTANCE, new M68kFileStubSerializer());
 
-    throw new RuntimeException("Unknown element type '" + name + "'");
+    registry.registerLightStubFactory(M68kTypes.LABEL, M68kLabelStubElementFactory.INSTANCE);
+    registry.registerStubSerializer(M68kTypes.LABEL, M68kLabelStubSerializer.INSTANCE);
   }
-
 }

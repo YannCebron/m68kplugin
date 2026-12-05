@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 The Authors
+ * Copyright 2026 The Authors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,34 +16,22 @@
 
 package com.yanncebron.m68kplugin.lang;
 
-import com.intellij.psi.stubs.PsiFileStub;
-import com.intellij.psi.tree.ILightStubFileElementType;
+import com.intellij.psi.tree.IFileElementType;
 import org.jetbrains.annotations.NonNls;
-import org.jetbrains.annotations.NotNull;
 
-public class M68kFileElementType extends ILightStubFileElementType<PsiFileStub<M68kFile>> {
+public class M68kFileElementType extends IFileElementType {
 
   public static final M68kFileElementType INSTANCE = new M68kFileElementType();
 
   @NonNls
   public static final String STUB_EXTERNAL_ID_PREFIX = "M68k.";
 
-  public static final int STUB_VERSION = 21;
+  public static final int STUB_VERSION = 22;
 
   @NonNls
-  private static final String EXTERNAL_ID = STUB_EXTERNAL_ID_PREFIX + "FILE";
+  public static final String EXTERNAL_ID = STUB_EXTERNAL_ID_PREFIX + "FILE";
 
   private M68kFileElementType() {
     super(EXTERNAL_ID, M68kLanguage.INSTANCE);
-  }
-
-  @Override
-  public int getStubVersion() {
-    return STUB_VERSION;
-  }
-
-  @Override
-  public @NotNull String getExternalId() {
-    return EXTERNAL_ID;
   }
 }

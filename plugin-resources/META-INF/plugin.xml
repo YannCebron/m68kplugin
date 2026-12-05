@@ -79,10 +79,12 @@
     <lang.parserDefinition
         language="M68k"
         implementationClass="com.yanncebron.m68kplugin.lang.M68kParserDefinition"/>
+    <languageStubDefinition
+        language="M68k"
+        implementationClass="com.yanncebron.m68kplugin.lang.stubs.M68kStubDefinition"/>
+    <stubElementRegistryExtension
+        implementation="com.yanncebron.m68kplugin.lang.stubs.M68kStubRegistryExtension"/>
 
-    <stubElementTypeHolder
-        externalIdPrefix="M68k."
-        class="com.yanncebron.m68kplugin.lang.stubs.M68kStubElementTypesHolder"/>
     <stubIndex implementation="com.yanncebron.m68kplugin.lang.stubs.index.M68kLabelStubIndex"/>
     <stubIndex implementation="com.yanncebron.m68kplugin.lang.stubs.index.M68kMacroStubIndex"/>
 

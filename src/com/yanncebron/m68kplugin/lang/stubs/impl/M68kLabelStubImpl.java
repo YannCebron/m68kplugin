@@ -16,9 +16,10 @@
 
 package com.yanncebron.m68kplugin.lang.stubs.impl;
 
-import com.intellij.psi.stubs.IStubElementType;
 import com.intellij.psi.stubs.NamedStubBase;
 import com.intellij.psi.stubs.StubElement;
+import com.intellij.psi.tree.IElementType;
+import com.intellij.util.io.StringRef;
 import com.yanncebron.m68kplugin.lang.psi.M68kLabel;
 import com.yanncebron.m68kplugin.lang.psi.M68kLabelBase;
 import com.yanncebron.m68kplugin.lang.stubs.M68kLabelStub;
@@ -31,11 +32,11 @@ public class M68kLabelStubImpl extends NamedStubBase<M68kLabel> implements M68kL
   private final String value;
 
   public M68kLabelStubImpl(StubElement parent,
-                           @NotNull IStubElementType elementType,
+                           @NotNull IElementType elementType,
                            @Nullable String name,
                            M68kLabelBase.LabelKind labelKind,
                            @Nullable String value) {
-    super(parent, elementType, name);
+    super(parent, elementType, StringRef.fromString(name));
     this.labelKind = labelKind;
     this.value = value;
   }

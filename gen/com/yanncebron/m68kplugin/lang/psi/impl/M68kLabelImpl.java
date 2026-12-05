@@ -24,7 +24,7 @@ import com.intellij.psi.util.PsiTreeUtil;
 import static com.yanncebron.m68kplugin.lang.psi.M68kTypes.*;
 import com.yanncebron.m68kplugin.lang.psi.*;
 import com.yanncebron.m68kplugin.lang.stubs.M68kLabelStub;
-import com.intellij.psi.stubs.IStubElementType;
+import com.intellij.psi.tree.IElementType;
 import static com.yanncebron.m68kplugin.lang.psi.M68kTokenTypes.*;
 
 public class M68kLabelImpl extends M68kLabelMixIn implements M68kLabel {
@@ -33,7 +33,7 @@ public class M68kLabelImpl extends M68kLabelMixIn implements M68kLabel {
     super(node);
   }
 
-  public M68kLabelImpl(@NotNull M68kLabelStub stub, @NotNull IStubElementType type) {
+  public M68kLabelImpl(@NotNull M68kLabelStub stub, @NotNull IElementType type) {
     super(stub, type);
   }
 

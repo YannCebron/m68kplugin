@@ -17,15 +17,34 @@
 package com.yanncebron.m68kplugin.lang.stubs;
 
 import com.intellij.lang.FileASTNode;
+import com.intellij.psi.StubBuilder;
 import com.intellij.psi.impl.DebugUtil;
-import com.intellij.psi.stubs.LightStubBuilder;
-import com.intellij.psi.stubs.StubElement;
+import com.intellij.psi.stubs.*;
 import com.intellij.testFramework.LightPlatformTestCase;
 import com.yanncebron.m68kplugin.lang.M68kFile;
 import com.yanncebron.m68kplugin.lang.M68kFileElementType;
+import com.yanncebron.m68kplugin.lang.M68kLanguage;
+import com.yanncebron.m68kplugin.lang.psi.M68kTypes;
 
 @SuppressWarnings("deprecation")
 public class M68kStubBuilderTest extends LightPlatformTestCase {
+
+  public void testStubDescriptorRegistered() {
+    LanguageStubDescriptor descriptor = StubElementRegistryService.getInstance().getStubDescriptor(M68kLanguage.INSTANCE);
+    assertNotNull(descriptor);
+    assertSame(M68kFileElementType.INSTANCE, descriptor.getFileElementType());
+    assertInstanceOf(descriptor.getStubDefinition(), M68kStubDefinition.class);
+    assertEquals("M68k.FILE", descriptor.getFileElementSerializer().getExternalId());
+  }
+
+  public void testLabelFactoryAndSerializerRegistered() {
+    StubElementRegistryService registry = StubElementRegistryService.getInstance();
+    assertSame(M68kLabelStubElementFactory.INSTANCE, registry.getStubFactory(M68kTypes.LABEL));
+    assertSame(M68kLabelStubElementFactory.INSTANCE, registry.getLightStubFactory(M68kTypes.LABEL));
+    ObjectStubSerializer<?, Stub> labelStubSerializer = registry.getStubSerializer(M68kTypes.LABEL);
+    assertNotNull(labelStubSerializer);
+    assertEquals(M68kLabelStubSerializer.INSTANCE.getExternalId(), labelStubSerializer.getExternalId());
+  }
 
   public void testLabel() {
     doTest("label",
@@ -199,7 +218,9 @@ public class M68kStubBuilderTest extends LightPlatformTestCase {
     assertNotNull(fileNode);
     assertFalse(fileNode.isParsed());
 
-    LightStubBuilder stubBuilder = M68kFileElementType.INSTANCE.getBuilder();
+    LanguageStubDescriptor descriptor = StubElementRegistryService.getInstance().getStubDescriptor(M68kLanguage.INSTANCE);
+    assertNotNull(descriptor);
+    StubBuilder stubBuilder = descriptor.getStubDefinition().getBuilder();
     StubElement<?> lightTree = stubBuilder.buildStubTree(file);
     assertFalse(fileNode.isParsed());
 

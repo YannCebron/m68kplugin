@@ -16,7 +16,6 @@
 
 package com.yanncebron.m68kplugin.lang.psi;
 
-import com.intellij.psi.stubs.IStubElementType;
 import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.tree.TokenSet;
 import com.yanncebron.m68kplugin.lang.M68kFileElementType;
@@ -74,8 +73,7 @@ public class M68kTokenTest extends TestCase {
   public void testAllTokenTypesRegisteredInOneGroup() {
     for (IElementType type : IElementType.enumerate(type ->
       type.getLanguage() == M68kLanguage.INSTANCE &&
-        !(type instanceof M68kCompositeElementType) &&
-        !(type instanceof IStubElementType))) {
+        !(type instanceof M68kCompositeElementType))) {
       if (ALL_IGNORES.contains(type)) continue;
 
       int groupMatch = 0;
@@ -91,8 +89,7 @@ public class M68kTokenTest extends TestCase {
     Map<String, IElementType> names = new HashMap<>();
     for (IElementType type : IElementType.enumerate(type ->
       type.getLanguage() == M68kLanguage.INSTANCE &&
-        !(type instanceof M68kCompositeElementType) &&
-        !(type instanceof IStubElementType))) {
+        !(type instanceof M68kCompositeElementType))) {
 
       String debugName = type.toString();
       assertFalse("Duplicate debugName " + debugName, names.containsKey(debugName));

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 The Authors
+ * Copyright 2026 The Authors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import com.intellij.lang.ASTNode;
 import com.intellij.navigation.ItemPresentation;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.presentation.java.SymbolPresentationUtil;
-import com.intellij.psi.stubs.IStubElementType;
+import com.intellij.psi.tree.IElementType;
 import com.intellij.util.IncorrectOperationException;
 import com.intellij.util.SmartList;
 import com.yanncebron.m68kplugin.lang.M68kFile;
@@ -43,8 +43,13 @@ abstract class M68kLabelMixIn extends StubBasedPsiElementBase<M68kLabelStub> imp
     super(node);
   }
 
-  protected M68kLabelMixIn(@NotNull M68kLabelStub stub, @NotNull IStubElementType nodeType) {
+  protected M68kLabelMixIn(@NotNull M68kLabelStub stub, @NotNull IElementType nodeType) {
     super(stub, nodeType);
+  }
+
+  @Override
+  public @NotNull IElementType getIElementType() {
+    return getElementTypeImpl();
   }
 
   @Override

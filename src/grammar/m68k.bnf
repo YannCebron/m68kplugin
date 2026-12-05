@@ -37,6 +37,7 @@
 
   elementTypeHolderClass = "com.yanncebron.m68kplugin.lang.psi.M68kTypes"
   elementTypeClass = "com.yanncebron.m68kplugin.lang.psi.M68kCompositeElementType"
+  fallbackStubElementType = "com.intellij.psi.tree.IElementType"
 
   psiImplUtilClass="com.yanncebron.m68kplugin.lang.psi.impl.M68kPsiImplUtil"
 
@@ -80,7 +81,6 @@ label ::= labelIdentifier COLON?
 {
   implements = "com.yanncebron.m68kplugin.lang.psi.M68kLabelBase"
   mixin = "com.yanncebron.m68kplugin.lang.psi.impl.M68kLabelMixIn"
-  elementTypeFactory = "com.yanncebron.m68kplugin.lang.stubs.M68kStubElementTypeFactory.stubFactory"
   stubClass = "com.yanncebron.m68kplugin.lang.stubs.M68kLabelStub"
   methods = [
     getLocalLabels
