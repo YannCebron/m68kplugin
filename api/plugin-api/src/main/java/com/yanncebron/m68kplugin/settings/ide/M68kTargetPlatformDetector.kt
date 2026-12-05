@@ -39,7 +39,7 @@ abstract class M68kTargetPlatformDetector {
                 .caseSensitive(false)
                 .inScope(GlobalSearchScope.allScope(project))
                 .restrictFileTypes(M68kFileType.INSTANCE)
-                .inContexts(SearchContext.IN_CODE)
+                .inContexts(SearchContext.inCode())
                 .buildLeafOccurrenceQuery()
 
             if (query.findFirst() != null) {
