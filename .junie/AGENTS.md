@@ -156,6 +156,14 @@ After completing a change, check if `docs/known_issues.md` or `docs/plan.md` req
 
 Review both files before submitting the final result to ensure the documentation reflects the current state.
 
+## Git commits
+
+If an agent contributes to the changes or prepares a commit message, add this trailer to the commit message:
+
+```text
+Co-authored-by: Junie <junie@jetbrains.com>
+```
+
 ## Language — ASD-STE100 Simplified Technical English
 
 Apply the rules in [ASD-STE100 Simplified Technical English](ASD-STE100.md) to all output, generated code, generated documentation, and artifacts.
