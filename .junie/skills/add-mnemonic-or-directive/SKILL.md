@@ -8,6 +8,14 @@ params:
 
 # Adding a new M68k mnemonic or directive
 
+## Required final verification gate
+
+After all implementation steps, run relevant focused tests for registry, token, lexer, parser, and PSI behavior. Do not limit this round to only the new or changed test methods.
+
+Then run all required test tasks. Follow `.junie/AGENTS.md` for the module-specific Gradle commands.
+
+Do not report that all steps succeeded until all required test tasks pass. If a test fails, investigate and fix the cause, rerun the affected focused tests, and run all required test tasks again.
+
 ## Check first: no modified related files
 
 Check for uncommitted modified files. The files relevant to this task are described in the steps below. If modified files exist, stop and ask the user to commit or discard them first.
@@ -113,6 +121,8 @@ The generator produces the `M68kMnemonicRegistry` constructor — do not edit it
 
 5. Update the hardcoded expected values in `M68kMnemonicRegistryTest`.
 
+For new mnemonics, do not add a per-mnemonic case to `M68kMnemonicRegistryTest` when the registry entry is straightforward. Add one only when the registry data is complex or non-obvious.
+
 ### Step 7: Regenerate the parser
 
 Follow `.junie/AGENTS.md` — manual IDE step, then remove duplicates.
@@ -178,11 +188,13 @@ Create `plugin-resources/docs/mnemonic/{{name}}.md`. Consult the authoritative s
 
 **Mark missing information.** You must mark any missing or unclear information with `<!-- TODO: verify ... -->`.
 
-**Cross-link related docs:** Search `plugin-resources/docs/mnemonic/` for related instructions — similar operation, shared operands, or alternative forms. Add bi-directional cross-links: a link in the new document to the related document, and a reverse link back. Use short explanations, e.g., `[MOVE](move.md)` with a note on how they differ.
+**Format the "Operation" section:** Use the symbolic notation and formatting from the closest existing mnemonic page. Keep prose explanations in `Description`. Avoid title-case placeholder phrases; follow the established notation used by existing mnemonic pages.
+
+**Cross-link related docs:** Search `plugin-resources/docs/mnemonic/` for related instructions — similar operation, shared operands, or alternative forms. Add bi-directional cross-links in the `Description` section. Do not add a separate `Related Instructions` section. Use short explanations, e.g., `[MOVE](move.md)` with a note on how they differ.
 
 ### Step 15: Verify all changes and update changelog
 
-Run a fact-check against all authoritative sources. Verify the lexer token, BNF grammar rule, mnemonic registry entries, runtime data, all-instructions parsing data, parsing tests, reference documentation, and any new enum values match the authoritative sources. Check each file modified in the previous steps. If any expected entry is missing or incorrect, STOP and alert the user.
+Run a fact-check against all authoritative sources. Verify the lexer token, BNF grammar rule, mnemonic registry entries, runtime data, all-instructions parsing data, parsing tests, reference documentation, and any new enum values match the authoritative sources. Check each file modified in the previous steps. If any expected entry is missing or incorrect, STOP and alert the user. When you use the vasm executable, follow `.junie/AGENTS.md`: run it with a temporary directory outside the project as its working directory, and keep all generated files in that directory. Complete the required final verification gate above before reporting success.
 
 Add a succinct note to `CHANGELOG.md` under `## Unreleased`. If the 68000 does not support the instruction, mention the minimum CPU.
 
@@ -286,7 +298,7 @@ Create `plugin-resources/docs/directives/{{name}}.md`. Consult the authoritative
 
 ### Step 14: Verify all changes and update changelog
 
-Run a fact-check against all authoritative sources. Verify the lexer token, BNF grammar rule, parsing tests, reference documentation, and any new enum values match the authoritative sources. Check each file modified in the previous steps. If any expected entry is missing or incorrect, STOP and alert the user.
+Run a fact-check against all authoritative sources. Verify the lexer token, BNF grammar rule, parsing tests, reference documentation, and any new enum values match the authoritative sources. Check each file modified in the previous steps. If any expected entry is missing or incorrect, STOP and alert the user. Complete the required final verification gate above before reporting success.
 
 Add a succinct note to `CHANGELOG.md` under `## Unreleased`.
 
