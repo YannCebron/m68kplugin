@@ -1,5 +1,5 @@
 /*
- * Copyright 2020 The Authors
+ * Copyright 2026 The Authors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -125,6 +125,22 @@ public class MulDivInstructionsParsingTest extends M68kParsingTestCase {
 
   public void testDivuInstructionPcd() throws IOException {
     doCodeTest(" divu 42(pc),d1");
+  }
+
+  public void testDivslInstructionDataSizeDoubleDrd() throws IOException {
+    doCodeTest(" divsl.l label,d1:d2");
+  }
+
+  public void testDivulInstructionDataSizeDoubleDrd() throws IOException {
+    doCodeTest(" divul.l label,d3:d4");
+  }
+
+  public void testDivslInstructionDeprecatedSingleDrd() throws IOException {
+    doCodeTest(" divsl.l label,d1");
+  }
+
+  public void testDivulInstructionDeprecatedSingleDrd() throws IOException {
+    doCodeTest(" divul.l label,d3");
   }
 
 }

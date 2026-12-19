@@ -1203,7 +1203,9 @@ fake trap_condition_instruction_base ::= {
   extends = data_sized
 }
 
-private m68020_instructions ::= rtm_instruction |
+private m68020_instructions ::= divsl_instruction |
+                                divul_instruction |
+                                rtm_instruction |
                                 trapcc_instruction |
                                 trapcs_instruction |
                                 trapeq_instruction |
@@ -1222,6 +1224,11 @@ private m68020_instructions ::= rtm_instruction |
                                 trapt_instruction |
                                 trapvc_instruction |
                                 trapvs_instruction
+
+private divsl_divul_tail ::= data_size_long? operand_data COMMA (adm_double_drd | adm_drd)
+
+divsl_instruction ::= DIVSL divsl_divul_tail
+divul_instruction ::= DIVUL divsl_divul_tail
 
 rtm_instruction ::= RTM adm_rrd
 

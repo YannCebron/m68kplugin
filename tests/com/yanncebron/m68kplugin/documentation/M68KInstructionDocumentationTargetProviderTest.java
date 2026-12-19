@@ -58,6 +58,10 @@ public class M68KInstructionDocumentationTargetProviderTest extends BasePlatform
     doTestMappedReferenceDoc(TokenSet.create(M68kTokenTypes.DIVS, M68kTokenTypes.DIVU), "<h2>DIVS, DIVU - Signed divide, unsigned divide</h2>");
   }
 
+  public void testDivslDivulInstructionReferenceDoc() {
+    doTestMappedReferenceDoc(TokenSet.create(M68kTokenTypes.DIVSL, M68kTokenTypes.DIVUL), "<h2>DIVSL, DIVUL - Signed long divide, unsigned long divide</h2>");
+  }
+
   public void testMulsMuluInstructionReferenceDoc() {
     doTestMappedReferenceDoc(TokenSet.create(M68kTokenTypes.MULS, M68kTokenTypes.MULU), "<h2>MULS, MULU - Signed multiply, unsigned multiply</h2>");
   }

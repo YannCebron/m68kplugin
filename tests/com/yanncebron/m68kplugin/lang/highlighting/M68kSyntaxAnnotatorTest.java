@@ -26,6 +26,10 @@ public class M68kSyntaxAnnotatorTest extends BasePlatformTestCase {
           movea a0,a0
           <warning descr="Deprecated mnemonic" textAttributesKey="DEPRECATED_ATTRIBUTES">movea a0,d0</warning>
           <warning descr="Deprecated mnemonic" textAttributesKey="DEPRECATED_ATTRIBUTES">movea d0,d0</warning>
+          <warning descr="Deprecated mnemonic" textAttributesKey="DEPRECATED_ATTRIBUTES">divsl.l d0,d1</warning>
+          <warning descr="Deprecated mnemonic" textAttributesKey="DEPRECATED_ATTRIBUTES">divsl d0,d1</warning>
+          <warning descr="Deprecated mnemonic" textAttributesKey="DEPRECATED_ATTRIBUTES">divul.l d0,d2</warning>
+          <warning descr="Deprecated mnemonic" textAttributesKey="DEPRECATED_ATTRIBUTES">divul d0,d2</warning>
         """);
     myFixture.testHighlighting();
   }

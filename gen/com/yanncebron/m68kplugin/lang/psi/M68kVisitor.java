@@ -514,7 +514,17 @@ public class M68kVisitor extends PsiElementVisitor {
     // visitInstruction(o);
   }
 
+  public void visitDivslInstruction(@NotNull M68kDivslInstruction o) {
+    visitDataSized(o);
+    // visitInstruction(o);
+  }
+
   public void visitDivuInstruction(@NotNull M68kDivuInstruction o) {
+    visitDataSized(o);
+    // visitInstruction(o);
+  }
+
+  public void visitDivulInstruction(@NotNull M68kDivulInstruction o) {
     visitDataSized(o);
     // visitInstruction(o);
   }

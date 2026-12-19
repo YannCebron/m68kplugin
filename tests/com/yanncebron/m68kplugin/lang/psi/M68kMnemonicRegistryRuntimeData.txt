@@ -263,11 +263,21 @@ PRIVILEGED, TRAP,       AAAAA,  ?????
 "divs",     {DA,DD},    L,      m68020up|cpu32
 -,          TRAP,       -***0
 
+"divsl",    {DA,DD},    L,      m68020up|cpu32
+-,          TRAP,       -***0
+"divsl",    {DA,D_},    L,      m68020up|cpu32
+-,          TRAP,       -***0
+
 "divu",     {DA,D_},    W,      m68000up
 -,          TRAP,       -***0
 "divu",     {DA,D_},    L,      m68020up|cpu32
 -,          TRAP,       -***0
 "divu",     {DA,DD},    L,      m68020up|cpu32
+-,          TRAP,       -***0
+
+"divul",    {DA,DD},    L,      m68020up|cpu32
+-,          TRAP,       -***0
+"divul",    {DA,D_},    L,      m68020up|cpu32
 -,          TRAP,       -***0
 
 "eor",      {D_,AD},    BWL,    m68000up

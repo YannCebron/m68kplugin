@@ -130,7 +130,9 @@ public interface M68kTypes {
   IElementType DBVS_INSTRUCTION = new M68kCompositeElementType("DBVS_INSTRUCTION");
   IElementType DCB_DIRECTIVE = new M68kCompositeElementType("DCB_DIRECTIVE");
   IElementType DC_DIRECTIVE = new M68kCompositeElementType("DC_DIRECTIVE");
+  IElementType DIVSL_INSTRUCTION = new M68kCompositeElementType("DIVSL_INSTRUCTION");
   IElementType DIVS_INSTRUCTION = new M68kCompositeElementType("DIVS_INSTRUCTION");
+  IElementType DIVUL_INSTRUCTION = new M68kCompositeElementType("DIVUL_INSTRUCTION");
   IElementType DIVU_INSTRUCTION = new M68kCompositeElementType("DIVU_INSTRUCTION");
   IElementType DIV_EXPRESSION = new M68kCompositeElementType("DIV_EXPRESSION");
   IElementType DR_DIRECTIVE = new M68kCompositeElementType("DR_DIRECTIVE");
@@ -674,8 +676,14 @@ public interface M68kTypes {
       else if (type == DC_DIRECTIVE) {
         return new M68kDcDirectiveImpl(node);
       }
+      else if (type == DIVSL_INSTRUCTION) {
+        return new M68kDivslInstructionImpl(node);
+      }
       else if (type == DIVS_INSTRUCTION) {
         return new M68kDivsInstructionImpl(node);
+      }
+      else if (type == DIVUL_INSTRUCTION) {
+        return new M68kDivulInstructionImpl(node);
       }
       else if (type == DIVU_INSTRUCTION) {
         return new M68kDivuInstructionImpl(node);

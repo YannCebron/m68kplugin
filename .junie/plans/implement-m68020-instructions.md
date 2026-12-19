@@ -46,8 +46,8 @@ The following instructions are unique to MC68020 and later (not in MC68000/MC680
 | `cas2` | Compare swap 2 | `cas2 Dn, Dn, (An)` (two Dn, address register indirect) | Moderate |
 | `chk2` | Check 2 | `chk2 CT, Rn` (control operand, any register) | Moderate |
 | `cmp2` | Compare 2 | `cmp2 CT, Rn` (control operand, any register) | Moderate |
-| `divsl` | Divide signed long | `divsl operand_data, Dn` | Simple |
-| `divul` | Divide unsigned long | `divul operand_data, Dn` | Simple |
+| `divsl` | Divide signed long | `divsl.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Simple |
+| `divul` | Divide unsigned long | `divul.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Simple |
 | `extb` | Extend byte | `extb Dn` | Trivial |
 | `pack` | Pack | `pack Dn, Dn, #quick` | Simple |
 | `unpk` | Unpack | `unpk Dn, Dn, #quick` | Simple |
@@ -177,7 +177,7 @@ Each variant accepts no operand, an explicitly sized word immediate (for example
 
 #### Group 2 — Simple Instructions (existing operand types)
 
-**`divsl`/`divul`**: `divsl_instruction ::= DIVSL operand_data COMMA adm_drd` — mirrors `divs_instruction` (no data size needed, always long)
+**`divsl`/`divul`**: `divsl_instruction ::= DIVSL data_size_long? operand_data COMMA (adm_double_drd | adm_drd)`; `divul` uses the same rule with `DIVUL` — optional `.L`, canonical `Dr:Dq`, and deprecated `Dn` alias forms
 
 **`pack`/`unpk`**: `pack_instruction ::= PACK adm_drd COMMA adm_drd COMMA adm_quick` — three operands, all existing types
 
@@ -244,12 +244,12 @@ Completed: lexer tokens, BNF rules, and parser tests cover `extb`, `rtm`, and al
 - Add test files in `testData/parser/miscInstructions/`
 
 ###   Step 2: Group 2: Simple instructions (existing operand types)
-Add `divsl`, `divul`, `pack`, `unpk`, `jra`, `jbsr`, and `callm`. These use only existing operand types.
+Implemented `divsl` and `divul` with optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. Add `pack`, `unpk`, `jra`, `jbsr`, and `callm` next.
 
-- Add `DIVSL`, `DIVUL`, `PACK`, `UNPK`, `JRA`, `JBSR`, `CALLM` tokens to `M68kTokenTypes.java`
+- Add `PACK`, `UNPK`, `JRA`, `JBSR`, `CALLM` tokens to `M68kTokenTypes.java`
 - Add lexer rules in `_M68kLexer.flex`
 - Add BNF rules using existing operand types (`operand_data`, `operand_control`, `adm_drd`, `adm_quick`)
-- Add to appropriate instruction groups in BNF (`mul_div_instructions`, `jump_instructions`, `misc_instructions`)
+- Add to appropriate instruction groups in BNF (`m68020_instructions`, `jump_instructions`, `misc_instructions`)
 - Add test files
 
 ###   Step 3: Group 3: Moderate instructions (multiple operands)

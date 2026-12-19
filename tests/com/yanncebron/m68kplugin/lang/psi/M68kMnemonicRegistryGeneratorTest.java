@@ -173,13 +173,13 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
 
     M68kMnemonicRegistryRuntimeParser.assertAllUsed();
 
-    assertEquals("total parsed mnemonic count", 378, parsedMnemonics.size());
+    assertEquals("total parsed mnemonic count", 386, parsedMnemonics.size());
 
     List<M68kMnemonic> normalizedMnemonics = splitLongBranchVariants(parsedMnemonics);
-    assertEquals("total normalized mnemonic count", 396, normalizedMnemonics.size());
+    assertEquals("total normalized mnemonic count", 404, normalizedMnemonics.size());
 
     List<M68kMnemonic> cleanupMnemonics = cleanupMnemonics(normalizedMnemonics);
-    assertEquals("total cleanup mnemonic count", 356, cleanupMnemonics.size());
+    assertEquals("total cleanup mnemonic count", 364, cleanupMnemonics.size());
 
     dumpCode(cleanupMnemonics, missingRuntimeInfo);
   }
@@ -328,7 +328,7 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
 
   private void dumpCode(List<M68kMnemonic> mnemonics, Map<M68kMnemonic, String> missingRuntimeInfo) {
     int supportedMnemonics = ContainerUtil.filter(mnemonics, m68kMnemonic -> isSupportedCpu(m68kMnemonic.cpus())).size();
-    assertEquals("supported mnemonic count", 300, supportedMnemonics);
+    assertEquals("supported mnemonic count", 304, supportedMnemonics);
 
     if (LOG_NO_RUNTIME_INFO) {
       printDivider();

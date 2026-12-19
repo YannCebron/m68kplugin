@@ -125,7 +125,9 @@ public final class M68kTokenTypes {
   public static final IElementType DFC = new M68kTokenType("dfc");
   public static final IElementType DIV = new M68kTokenType("/");
   public static final IElementType DIVS = new M68kTokenType("divs");
+  public static final IElementType DIVSL = new M68kTokenType("divsl");
   public static final IElementType DIVU = new M68kTokenType("divu");
+  public static final IElementType DIVUL = new M68kTokenType("divul");
   public static final IElementType DOLLAR = new M68kTokenType("$");
   public static final IElementType DOT = new M68kTokenType(".");
   public static final IElementType DOT_B = new M68kTokenType(".b");

@@ -1826,6 +1826,80 @@ label36: dbvs        d0,label36
 
 ********************************************************************************
 
+* M68kMnemonic{divsl, DATA, DOUBLE_DATA_REGISTER, [LONGWORD], MC68020+/CPU32, TRAP, -***0}
+         divsl       d0,d0:d1
+         divsl.l     d0,d0:d1
+         divsl       (a0),d0:d1
+         divsl.l     (a0),d0:d1
+         divsl       (a0)+,d0:d1
+         divsl.l     (a0)+,d0:d1
+         divsl       -(a0),d0:d1
+         divsl.l     -(a0),d0:d1
+         divsl       42(a0),d0:d1
+         divsl.l     42(a0),d0:d1
+         divsl       (-42,a0),d0:d1
+         divsl.l     (-42,a0),d0:d1
+         divsl       12(a0,d0),d0:d1
+         divsl.l     12(a0,d0),d0:d1
+         divsl       (12,a0,a0),d0:d1
+         divsl.l     (12,a0,a0),d0:d1
+         divsl       $4000,d0:d1
+         divsl.l     $4000,d0:d1
+         divsl       $4000.W,d0:d1
+         divsl.l     $4000.W,d0:d1
+         divsl       $4000.L,d0:d1
+         divsl.l     $4000.L,d0:d1
+         divsl       (PC),d0:d1
+         divsl.l     (PC),d0:d1
+         divsl       66(PC),d0:d1
+         divsl.l     66(PC),d0:d1
+         divsl       (-66,PC),d0:d1
+         divsl.l     (-66,PC),d0:d1
+         divsl       66(PC,d0),d0:d1
+         divsl.l     66(PC,d0),d0:d1
+         divsl       (66,PC,a0),d0:d1
+         divsl.l     (66,PC,a0),d0:d1
+         divsl       #42.L,d0:d1
+         divsl.l     #42.L,d0:d1
+
+* M68kMnemonic{divsl, DATA, DATA_REGISTER, [LONGWORD], MC68020+/CPU32, DEPRECATED, TRAP, -***0}
+         divsl       d0,d0
+         divsl.l     d0,d0
+         divsl       (a0),d0
+         divsl.l     (a0),d0
+         divsl       (a0)+,d0
+         divsl.l     (a0)+,d0
+         divsl       -(a0),d0
+         divsl.l     -(a0),d0
+         divsl       42(a0),d0
+         divsl.l     42(a0),d0
+         divsl       (-42,a0),d0
+         divsl.l     (-42,a0),d0
+         divsl       12(a0,d0),d0
+         divsl.l     12(a0,d0),d0
+         divsl       (12,a0,a0),d0
+         divsl.l     (12,a0,a0),d0
+         divsl       $4000,d0
+         divsl.l     $4000,d0
+         divsl       $4000.W,d0
+         divsl.l     $4000.W,d0
+         divsl       $4000.L,d0
+         divsl.l     $4000.L,d0
+         divsl       (PC),d0
+         divsl.l     (PC),d0
+         divsl       66(PC),d0
+         divsl.l     66(PC),d0
+         divsl       (-66,PC),d0
+         divsl.l     (-66,PC),d0
+         divsl       66(PC,d0),d0
+         divsl.l     66(PC,d0),d0
+         divsl       (66,PC,a0),d0
+         divsl.l     (66,PC,a0),d0
+         divsl       #42.L,d0
+         divsl.l     #42.L,d0
+
+********************************************************************************
+
 * M68kMnemonic{divu, DATA, DATA_REGISTER, [WORD], MC68000 Family, TRAP, -***0}
          divu        d0,d0
          divu.w      d0,d0
@@ -1917,6 +1991,80 @@ label36: dbvs        d0,label36
          divu        #42.L,d0:d1
          divu.l      #42.L,d0:d1
 
+
+********************************************************************************
+
+* M68kMnemonic{divul, DATA, DOUBLE_DATA_REGISTER, [LONGWORD], MC68020+/CPU32, TRAP, -***0}
+         divul       d0,d0:d1
+         divul.l     d0,d0:d1
+         divul       (a0),d0:d1
+         divul.l     (a0),d0:d1
+         divul       (a0)+,d0:d1
+         divul.l     (a0)+,d0:d1
+         divul       -(a0),d0:d1
+         divul.l     -(a0),d0:d1
+         divul       42(a0),d0:d1
+         divul.l     42(a0),d0:d1
+         divul       (-42,a0),d0:d1
+         divul.l     (-42,a0),d0:d1
+         divul       12(a0,d0),d0:d1
+         divul.l     12(a0,d0),d0:d1
+         divul       (12,a0,a0),d0:d1
+         divul.l     (12,a0,a0),d0:d1
+         divul       $4000,d0:d1
+         divul.l     $4000,d0:d1
+         divul       $4000.W,d0:d1
+         divul.l     $4000.W,d0:d1
+         divul       $4000.L,d0:d1
+         divul.l     $4000.L,d0:d1
+         divul       (PC),d0:d1
+         divul.l     (PC),d0:d1
+         divul       66(PC),d0:d1
+         divul.l     66(PC),d0:d1
+         divul       (-66,PC),d0:d1
+         divul.l     (-66,PC),d0:d1
+         divul       66(PC,d0),d0:d1
+         divul.l     66(PC,d0),d0:d1
+         divul       (66,PC,a0),d0:d1
+         divul.l     (66,PC,a0),d0:d1
+         divul       #42.L,d0:d1
+         divul.l     #42.L,d0:d1
+
+* M68kMnemonic{divul, DATA, DATA_REGISTER, [LONGWORD], MC68020+/CPU32, DEPRECATED, TRAP, -***0}
+         divul       d0,d0
+         divul.l     d0,d0
+         divul       (a0),d0
+         divul.l     (a0),d0
+         divul       (a0)+,d0
+         divul.l     (a0)+,d0
+         divul       -(a0),d0
+         divul.l     -(a0),d0
+         divul       42(a0),d0
+         divul.l     42(a0),d0
+         divul       (-42,a0),d0
+         divul.l     (-42,a0),d0
+         divul       12(a0,d0),d0
+         divul.l     12(a0,d0),d0
+         divul       (12,a0,a0),d0
+         divul.l     (12,a0,a0),d0
+         divul       $4000,d0
+         divul.l     $4000,d0
+         divul       $4000.W,d0
+         divul.l     $4000.W,d0
+         divul       $4000.L,d0
+         divul.l     $4000.L,d0
+         divul       (PC),d0
+         divul.l     (PC),d0
+         divul       66(PC),d0
+         divul.l     66(PC),d0
+         divul       (-66,PC),d0
+         divul.l     (-66,PC),d0
+         divul       66(PC,d0),d0
+         divul.l     66(PC,d0),d0
+         divul       (66,PC,a0),d0
+         divul.l     (66,PC,a0),d0
+         divul       #42.L,d0
+         divul.l     #42.L,d0
 
 ********************************************************************************
 

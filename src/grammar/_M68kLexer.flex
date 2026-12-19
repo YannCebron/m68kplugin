@@ -348,7 +348,9 @@ DATA_SIZE_L=[.][lL]
   "muls" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return MULS; }
   "mulu" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return MULU; }
   "divs" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return DIVS; }
+  "divsl" {DATA_SIZE}?                         { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return DIVSL; }
   "divu" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return DIVU; }
+  "divul" {DATA_SIZE}?                         { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return DIVUL; }
 
   "abcd" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return ABCD; }
   "nbcd" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return NBCD; }

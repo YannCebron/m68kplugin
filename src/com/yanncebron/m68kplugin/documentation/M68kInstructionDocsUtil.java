@@ -44,6 +44,7 @@ public final class M68kInstructionDocsUtil {
     entry("bcc", M68kTokenGroups.BCC_INSTRUCTIONS),
     entry("dbcc", M68kTokenGroups.DBCC_INSTRUCTIONS),
     entry("divs_divu", TokenSet.create(M68kTokenTypes.DIVS, M68kTokenTypes.DIVU)),
+    entry("divsl_divul", TokenSet.create(M68kTokenTypes.DIVSL, M68kTokenTypes.DIVUL)),
     entry("muls_mulu", TokenSet.create(M68kTokenTypes.MULS, M68kTokenTypes.MULU)),
     entry("lsl_lsr", TokenSet.create(M68kTokenTypes.LSL, M68kTokenTypes.LSR)),
     entry("rol_ror", TokenSet.create(M68kTokenTypes.ROL, M68kTokenTypes.ROR)),

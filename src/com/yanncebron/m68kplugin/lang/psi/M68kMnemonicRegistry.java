@@ -1012,6 +1012,23 @@ public final class M68kMnemonicRegistry {
       .affected("-***0")
       .build();
 
+// DIVSL -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.DIVSL).dataSizes(GROUP_L)
+      .first(DATA).second(DOUBLE_DATA_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .affected("-***0")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.DIVSL).dataSizes(GROUP_L)
+      .first(DATA).second(DATA_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .deprecated()
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .affected("-***0")
+      .build();
+
 // DIVU ------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.DIVU).dataSizes(GROUP_W)
@@ -1030,6 +1047,23 @@ public final class M68kMnemonicRegistry {
     create(mnemonics, M68kTokenTypes.DIVU).dataSizes(GROUP_L)
       .first(DATA).second(DOUBLE_DATA_REGISTER)
       .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .affected("-***0")
+      .build();
+
+// DIVUL -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.DIVUL).dataSizes(GROUP_L)
+      .first(DATA).second(DOUBLE_DATA_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .affected("-***0")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.DIVUL).dataSizes(GROUP_L)
+      .first(DATA).second(DATA_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .deprecated()
       .controlFlow(M68kMnemonic.ControlFlow.TRAP)
       .affected("-***0")
       .build();

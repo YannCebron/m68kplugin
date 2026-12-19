@@ -1829,6 +1829,50 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // data_size_long? operand_data COMMA (adm_double_drd | adm_drd)
+  static boolean divsl_divul_tail(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "divsl_divul_tail")) return false;
+    boolean r;
+    Marker m = enter_section_(b);
+    r = divsl_divul_tail_0(b, l + 1);
+    r = r && operand_data(b, l + 1);
+    r = r && consumeToken(b, COMMA);
+    r = r && divsl_divul_tail_3(b, l + 1);
+    exit_section_(b, m, null, r);
+    return r;
+  }
+
+  // data_size_long?
+  private static boolean divsl_divul_tail_0(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "divsl_divul_tail_0")) return false;
+    data_size_long(b, l + 1);
+    return true;
+  }
+
+  // adm_double_drd | adm_drd
+  private static boolean divsl_divul_tail_3(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "divsl_divul_tail_3")) return false;
+    boolean r;
+    r = adm_double_drd(b, l + 1);
+    if (!r) r = adm_drd(b, l + 1);
+    return r;
+  }
+
+  /* ********************************************************** */
+  // DIVSL divsl_divul_tail
+  public static boolean divsl_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "divsl_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", DIVSL)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, DIVSL_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, DIVSL);
+    p = r; // pin = 1
+    r = r && divsl_divul_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
   // DIVU mul_div_tail
   public static boolean divu_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "divu_instruction")) return false;
@@ -1838,6 +1882,20 @@ public class M68kMnemonicsParser {
     r = consumeToken(b, DIVU);
     p = r; // pin = 1
     r = r && mul_div_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // DIVUL divsl_divul_tail
+  public static boolean divul_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "divul_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", DIVUL)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, DIVUL_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, DIVUL);
+    p = r; // pin = 1
+    r = r && divsl_divul_tail(b, l + 1);
     exit_section_(b, l, m, r, p, null);
     return r || p;
   }
@@ -2193,7 +2251,9 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // rtm_instruction |
+  // divsl_instruction |
+  //                                 divul_instruction |
+  //                                 rtm_instruction |
   //                                 trapcc_instruction |
   //                                 trapcs_instruction |
   //                                 trapeq_instruction |
@@ -2215,7 +2275,9 @@ public class M68kMnemonicsParser {
   static boolean m68020_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "m68020_instructions")) return false;
     boolean r;
-    r = rtm_instruction(b, l + 1);
+    r = divsl_instruction(b, l + 1);
+    if (!r) r = divul_instruction(b, l + 1);
+    if (!r) r = rtm_instruction(b, l + 1);
     if (!r) r = trapcc_instruction(b, l + 1);
     if (!r) r = trapcs_instruction(b, l + 1);
     if (!r) r = trapeq_instruction(b, l + 1);
