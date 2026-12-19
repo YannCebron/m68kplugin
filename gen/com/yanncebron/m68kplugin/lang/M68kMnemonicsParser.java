@@ -1956,6 +1956,28 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // EXTB data_size_long? adm_drd
+  public static boolean extb_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "extb_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", EXTB)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, EXTB_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, EXTB);
+    p = r; // pin = 1
+    r = r && report_error_(b, extb_instruction_1(b, l + 1));
+    r = p && adm_drd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  // data_size_long?
+  private static boolean extb_instruction_1(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "extb_instruction_1")) return false;
+    data_size_long(b, l + 1);
+    return true;
+  }
+
+  /* ********************************************************** */
   // ILLEGAL
   public static boolean illegal_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "illegal_instruction")) return false;
@@ -2176,6 +2198,7 @@ public class M68kMnemonicsParser {
   //                               swap_instruction |
   //                               neg_instruction |
   //                               ext_instruction |
+  //                               extb_instruction |
   //                               chk_instruction |
   //                               negx_instruction |
   //                               nop_instruction |
@@ -2194,6 +2217,7 @@ public class M68kMnemonicsParser {
     if (!r) r = swap_instruction(b, l + 1);
     if (!r) r = neg_instruction(b, l + 1);
     if (!r) r = ext_instruction(b, l + 1);
+    if (!r) r = extb_instruction(b, l + 1);
     if (!r) r = chk_instruction(b, l + 1);
     if (!r) r = negx_instruction(b, l + 1);
     if (!r) r = nop_instruction(b, l + 1);

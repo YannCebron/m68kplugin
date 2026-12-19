@@ -343,6 +343,7 @@ DATA_SIZE_L=[.][lL]
   "eori" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return EORI; }
 
   "ext" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return EXT; }
+  "extb" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return EXTB; }
   "neg" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return NEG; }
   "negx" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return NEGX; }
   "swap" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return SWAP; }

@@ -123,6 +123,7 @@ public final class M68kTokenGroups {
     EORI,
     EXG,
     EXT,
+    EXTB,
     ILLEGAL,
     JMP,
     JSR,

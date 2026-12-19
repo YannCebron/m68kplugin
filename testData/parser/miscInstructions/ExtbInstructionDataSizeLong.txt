@@ -1,0 +1,8 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kExtbInstructionImpl(EXTB_INSTRUCTION)
+    PsiElement(extb)('extb')
+    PsiElement(.l)('.l')
+    PsiWhiteSpace(' ')
+    M68kAdmDrdImpl(ADM_DRD)
+      PsiElement(Dn)('d0')

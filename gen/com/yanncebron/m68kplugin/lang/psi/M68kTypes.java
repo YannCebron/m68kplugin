@@ -157,6 +157,7 @@ public interface M68kTypes {
   IElementType EVEN_DIRECTIVE = new M68kCompositeElementType("EVEN_DIRECTIVE");
   IElementType EXG_INSTRUCTION = new M68kCompositeElementType("EXG_INSTRUCTION");
   IElementType EXPRESSION = new M68kCompositeElementType("EXPRESSION");
+  IElementType EXTB_INSTRUCTION = new M68kCompositeElementType("EXTB_INSTRUCTION");
   IElementType EXT_INSTRUCTION = new M68kCompositeElementType("EXT_INSTRUCTION");
   IElementType FAIL_DIRECTIVE = new M68kCompositeElementType("FAIL_DIRECTIVE");
   IElementType FAR_DIRECTIVE = new M68kCompositeElementType("FAR_DIRECTIVE");
@@ -731,6 +732,9 @@ public interface M68kTypes {
       }
       else if (type == EXG_INSTRUCTION) {
         return new M68kExgInstructionImpl(node);
+      }
+      else if (type == EXTB_INSTRUCTION) {
+        return new M68kExtbInstructionImpl(node);
       }
       else if (type == EXT_INSTRUCTION) {
         return new M68kExtInstructionImpl(node);

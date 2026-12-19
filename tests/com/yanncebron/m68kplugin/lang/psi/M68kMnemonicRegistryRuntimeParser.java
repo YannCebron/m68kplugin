@@ -140,7 +140,7 @@ final class M68kMnemonicRegistryRuntimeParser {
           privilegedType, controlFlow, affected, tested));
     }
 
-    assert data.size() == 244 : data.size();
+    assert data.size() == 245 : data.size();
     return data;
   }
 

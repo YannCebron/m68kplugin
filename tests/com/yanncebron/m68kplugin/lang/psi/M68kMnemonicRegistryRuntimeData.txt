@@ -294,6 +294,9 @@ PRIVILEGED, TRAP,       *****,  ?????
 "ext",      {D_},       WL,     m68000up
 -,          -,          -**00
 
+"extb",     {D_},       L,      m68020up|cpu32
+-,          -,          -**00
+
 "illegal",  {0},        UNS,    m68000up
 -,          TRAP
 

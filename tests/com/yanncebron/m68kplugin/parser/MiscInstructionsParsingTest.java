@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 The Authors
+ * Copyright 2026 The Authors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -163,6 +163,14 @@ public class MiscInstructionsParsingTest extends M68kParsingTestCase {
 
   public void testExtInstructionDataSize() throws Exception {
     doCodeTest(" ext.w d0");
+  }
+
+  public void testExtbInstruction() throws Exception {
+    doCodeTest(" extb d0");
+  }
+
+  public void testExtbInstructionDataSizeLong() throws Exception {
+    doCodeTest(" extb.l d0");
   }
 
   public void testExgInstruction() throws Exception {

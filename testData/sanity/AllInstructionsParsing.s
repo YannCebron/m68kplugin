@@ -1,4 +1,6 @@
 
+********************************************************************************
+
 * M68kMnemonic{abcd, DATA_REGISTER, DATA_REGISTER, [BYTE], MC68000 Family, CUAU*, ?-?--}
          abcd        d0,d0
          abcd.b      d0,d0
@@ -2101,6 +2103,13 @@ label36: dbvs        d0,label36
          ext         d0
          ext.w       d0
          ext.l       d0
+
+
+********************************************************************************
+
+* M68kMnemonic{extb, DATA_REGISTER, NONE, [LONGWORD], MC68020+/CPU32, -**00}
+         extb        d0
+         extb.l      d0
 
 
 ********************************************************************************
@@ -4807,7 +4816,7 @@ label36: dbvs        d0,label36
 
 ********************************************************************************
 
-* M68kMnemonic{negx, ALTERABLE_DATA, NONE, [BYTE, WORD, LONGWORD], MC68000 Family, C****, ?----}
+* M68kMnemonic{negx, ALTERABLE_DATA, NONE, [BYTE, WORD, LONGWORD], MC68000 Family, C*A**, ?-?--}
          negx        d0
          negx.b      d0
          negx.w      d0
@@ -6644,6 +6653,6 @@ label36: dbvs        d0,label36
 
 * M68kMnemonic{unlk, ADDRESS_REGISTER, NONE, [UNSIZED], MC68000 Family}
          unlk      a0
-* Instructions count: 134
+* Instructions count: 135
 
-* 0/5759
+* 0/5761

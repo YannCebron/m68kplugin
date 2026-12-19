@@ -793,6 +793,7 @@ private misc_instructions ::= tst_instruction |
                               swap_instruction |
                               neg_instruction |
                               ext_instruction |
+                              extb_instruction |
                               chk_instruction |
                               negx_instruction |
                               nop_instruction |
@@ -836,6 +837,11 @@ tas_instruction ::= TAS data_size_byte? operand_alterable_data
 }
 
 ext_instruction ::= EXT data_size_word_long? adm_drd
+{
+  extends = data_sized
+}
+
+extb_instruction ::= EXTB data_size_long? adm_drd
 {
   extends = data_sized
 }

@@ -982,6 +982,14 @@ public final class M68kMnemonicRegistry {
       .affected("-**00")
       .build();
 
+// EXTB ------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.EXTB).dataSizes(GROUP_L)
+      .first(DATA_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .affected("-**00")
+      .build();
+
 // ILLEGAL ---------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.ILLEGAL)

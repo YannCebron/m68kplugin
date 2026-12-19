@@ -159,6 +159,7 @@ public final class M68kTokenTypes {
   public static final IElementType EXCLAMATION_EQ = new M68kTokenType("!=");
   public static final IElementType EXG = new M68kTokenType("exg");
   public static final IElementType EXT = new M68kTokenType("ext");
+  public static final IElementType EXTB = new M68kTokenType("extb");
   public static final IElementType FAIL = new M68kTokenType("fail");
   public static final IElementType FAR = new M68kTokenType("far");
   public static final IElementType FO = new M68kTokenType("fo");

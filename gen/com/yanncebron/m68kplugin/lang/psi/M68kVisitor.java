@@ -628,6 +628,11 @@ public class M68kVisitor extends PsiElementVisitor {
     // visitInstruction(o);
   }
 
+  public void visitExtbInstruction(@NotNull M68kExtbInstruction o) {
+    visitDataSized(o);
+    // visitInstruction(o);
+  }
+
   public void visitFailDirective(@NotNull M68kFailDirective o) {
     visitDirective(o);
   }

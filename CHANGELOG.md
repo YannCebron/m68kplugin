@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- MC68020+/CPU32 instructions:
+  - `EXTB`
+
 ### Changed
 
 - Raise the minimum IDE version to 2026.1 (from 2025.3)
