@@ -216,6 +216,8 @@ Test data files go in `testData/parser/` under a subdirectory matching your test
 
 Check whether existing inspections cover the new instruction, including any mnemonic-specific filters or assumptions. Run the relevant inspection tests to confirm coverage.
 
+Add every deprecated mnemonic variant to `M68kSyntaxAnnotatorTest.testDeprecatedMnemonic` in `tests/com/yanncebron/m68kplugin/lang/highlighting/M68kSyntaxAnnotatorTest.java`. Verify that the test marks each variant as deprecated.
+
 Add a new inspection only if the instruction has a unique constraint that existing inspections cannot validate. Follow the pattern in `src/com/yanncebron/m68kplugin/inspections/`, register it in `plugin.xml`, and add corresponding tests.
 
 ### Step 11: Update spell checker dictionary
