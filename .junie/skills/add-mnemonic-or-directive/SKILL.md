@@ -34,6 +34,10 @@ Record case-specific results and lessons in `.junie/vasm-verification-learnings.
 Keep reusable source-navigation information in `.junie/vasm-knowledgebase.md`.
 Update it only when that information is incorrect or incomplete.
 
+### Documentation headings and content
+
+Use only section headings, content categories, and presentation patterns that already appear in files in the matching documentation directory. Do not add new types of content, such as extra explanations, examples, caveats, or cross-references, unless comparable existing files use them. Include new instruction facts only in the established format and at the same level of detail as comparable files. Do not add headings such as `Syntax` when existing files do not use them; place required information under the closest existing section.
+
 ### Batch edits and generation
 
 Finish all source edits for each generator before you run it.
