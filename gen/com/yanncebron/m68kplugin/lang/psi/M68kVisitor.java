@@ -1145,6 +1145,10 @@ public class M68kVisitor extends PsiElementVisitor {
     // visitInstruction(o);
   }
 
+  public void visitRtmInstruction(@NotNull M68kRtmInstruction o) {
+    visitInstruction(o);
+  }
+
   public void visitRtrInstruction(@NotNull M68kRtrInstruction o) {
     visitInstruction(o);
   }

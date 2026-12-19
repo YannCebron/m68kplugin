@@ -25,6 +25,7 @@ import com.yanncebron.m68kplugin.parser.MnemonicGeneratedParserDataTest;
 
 import java.util.Collection;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * See also {@link MnemonicGeneratedParserDataTest} checking that each variant returns entry via {@link M68kMnemonicRegistry#find}.
@@ -98,10 +99,10 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
 
     assertEquals(2, totalDeprecated);
 
-    assertEquals(245, totalNone);
+    assertEquals(246, totalNone);
     assertEquals(17, totalPrivileged);
     assertEquals(1, totalPrivileged68010Above);
-    assertEquals(263, totalNone + totalPrivileged + totalPrivileged68010Above);
+    assertEquals(264, totalNone + totalPrivileged + totalPrivileged68010Above);
 
     assertEquals(18, totalSpecialRegisterOperands);
 
@@ -109,7 +110,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     assertEquals(1, totalControlFlowTrapReturn);
     assertEquals(55, totalControlFlowBranch);
     assertEquals(2, totalControlFlowJump);
-    assertEquals(3, totalControlFlowReturn);
+    assertEquals(4, totalControlFlowReturn);
   }
 
   public void testBranchLongSizeRequires68020OrCpu32() {
@@ -191,6 +192,15 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
         M68kCpu.GROUP_68010_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.RETURN,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
+  }
+
+  public void testRtm() {
+    doTestFind("rtm d0",
+      new M68kMnemonic(M68kTokenTypes.RTM, M68kDataSize.GROUP_UNSIZED,
+        M68kOperand.DATA_OR_ADDRESS_REGISTER, M68kOperand.NONE,
+        Set.of(M68kCpu.M_68020), false,
+        M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.RETURN,
+        M68kMnemonic.ConditionCodes.parseAffected("EEEEE"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
   }
 
   public void testFindAslDnDn() {

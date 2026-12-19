@@ -155,6 +155,7 @@ public final class M68kTokenGroups {
     ROXR,
     RTD,
     RTE,
+    RTM,
     RTR,
     RTS,
     SBCD,

@@ -6,6 +6,8 @@
 
 - MC68020+/CPU32 instructions:
   - `EXTB`
+- MC68020 instruction:
+  - `RTM`
 
 ### Changed
 

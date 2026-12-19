@@ -2193,6 +2193,12 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // rtm_instruction
+  static boolean m68020_instructions(PsiBuilder b, int l) {
+    return rtm_instruction(b, l + 1);
+  }
+
+  /* ********************************************************** */
   // tst_instruction |
   //                               clr_instruction |
   //                               swap_instruction |
@@ -3174,6 +3180,20 @@ public class M68kMnemonicsParser {
     r = consumeToken(b, RTE);
     exit_section_(b, l, m, r, false, null);
     return r;
+  }
+
+  /* ********************************************************** */
+  // RTM adm_rrd
+  public static boolean rtm_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "rtm_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", RTM)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, RTM_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, RTM);
+    p = r; // pin = 1
+    r = r && adm_rrd(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
   }
 
   /* ********************************************************** */

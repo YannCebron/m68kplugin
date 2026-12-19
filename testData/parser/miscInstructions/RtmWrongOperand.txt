@@ -1,0 +1,10 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kRtmInstructionImpl(RTM_INSTRUCTION)
+    PsiElement(rtm)('rtm')
+    PsiErrorElement:<Rn> expected, got '('
+      <empty list>
+  PsiWhiteSpace(' ')
+  PsiElement(()('(')
+  PsiElement(An)('a0')
+  PsiElement())(')')

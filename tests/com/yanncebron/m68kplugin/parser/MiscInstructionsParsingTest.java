@@ -173,6 +173,22 @@ public class MiscInstructionsParsingTest extends M68kParsingTestCase {
     doCodeTest(" extb.l d0");
   }
 
+  public void testRtmDataRegister() throws Exception {
+    doCodeTest(" rtm d0");
+  }
+
+  public void testRtmAddressRegister() throws Exception {
+    doCodeTest(" rtm a0");
+  }
+
+  public void testRtmMissingRegister() throws Exception {
+    doCodeTest(" rtm ");
+  }
+
+  public void testRtmWrongOperand() throws Exception {
+    doCodeTest(" rtm (a0)");
+  }
+
   public void testExgInstruction() throws Exception {
     doCodeTest(" exg d0,a0");
   }

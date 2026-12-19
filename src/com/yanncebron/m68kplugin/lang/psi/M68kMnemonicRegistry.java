@@ -1600,6 +1600,15 @@ public final class M68kMnemonicRegistry {
       .affected("EEEEE")
       .build();
 
+// RTM -------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.RTM)
+      .first(DATA_OR_ADDRESS_REGISTER)
+      .cpus(EnumSet.of(M68kCpu.M_68020))
+      .controlFlow(M68kMnemonic.ControlFlow.RETURN)
+      .affected("EEEEE")
+      .build();
+
 // RTR -------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.RTR)

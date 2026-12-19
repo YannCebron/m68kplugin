@@ -281,6 +281,7 @@ public interface M68kTypes {
   IElementType RS_DIRECTIVE = new M68kCompositeElementType("RS_DIRECTIVE");
   IElementType RTD_INSTRUCTION = new M68kCompositeElementType("RTD_INSTRUCTION");
   IElementType RTE_INSTRUCTION = new M68kCompositeElementType("RTE_INSTRUCTION");
+  IElementType RTM_INSTRUCTION = new M68kCompositeElementType("RTM_INSTRUCTION");
   IElementType RTR_INSTRUCTION = new M68kCompositeElementType("RTR_INSTRUCTION");
   IElementType RTS_INSTRUCTION = new M68kCompositeElementType("RTS_INSTRUCTION");
   IElementType SBCD_INSTRUCTION = new M68kCompositeElementType("SBCD_INSTRUCTION");
@@ -1104,6 +1105,9 @@ public interface M68kTypes {
       }
       else if (type == RTE_INSTRUCTION) {
         return new M68kRteInstructionImpl(node);
+      }
+      else if (type == RTM_INSTRUCTION) {
+        return new M68kRtmInstructionImpl(node);
       }
       else if (type == RTR_INSTRUCTION) {
         return new M68kRtrInstructionImpl(node);

@@ -1,0 +1,7 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kRtmInstructionImpl(RTM_INSTRUCTION)
+    PsiElement(rtm)('rtm')
+    PsiErrorElement:<Rn> expected
+      <empty list>
+  PsiWhiteSpace(' ')

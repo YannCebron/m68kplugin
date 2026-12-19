@@ -491,6 +491,9 @@ PRIVILEGED, TRAP
 "rte",      {0},        UNS,    m68000up
 PRIVILEGED, TRAP_RETURN, EEEEE
 
+"rtm",      {R_},       UNS,    m68020
+-,          RETURN,     EEEEE
+
 "rtr",      {0},        UNS,    m68000up
 -,          RETURN,     EEEEE
 

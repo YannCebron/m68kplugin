@@ -100,7 +100,8 @@ localLabel ::= (dot_local_label | dollar_local_label) COLON?
 private instructions ::= m68000_instructions |
                          directives |
                          conditional_assembly_directives |
-                         cpu32_instructions
+                         cpu32_instructions |
+                         m68020_instructions
 
 
 // data size  ============================================================
@@ -1193,6 +1194,11 @@ tblun_instruction ::= TBLUN tbl_x_tail
 {
   extends = data_sized
 }
+
+// MC68020 instructions  =========================================================
+private m68020_instructions ::= rtm_instruction
+
+rtm_instruction ::= RTM adm_rrd
 
 // Directives  ===================================================================
 ;

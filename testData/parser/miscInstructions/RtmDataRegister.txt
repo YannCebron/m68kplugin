@@ -1,0 +1,8 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kRtmInstructionImpl(RTM_INSTRUCTION)
+    PsiElement(rtm)('rtm')
+    PsiWhiteSpace(' ')
+    M68kAdmRrdImpl(ADM_RRD)
+      M68kAdmDrdImpl(ADM_DRD)
+        PsiElement(Dn)('d0')

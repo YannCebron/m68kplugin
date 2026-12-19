@@ -314,6 +314,7 @@ DATA_SIZE_L=[.][lL]
   "rts"                                        { yybegin(AFTER_OPERAND); return RTS; }
   "rtd"                                        { yybegin(IN_OPERAND); return RTD; }
   "rte"                                        { yybegin(AFTER_OPERAND); return RTE; }
+  "rtm"                                        { yybegin(IN_OPERAND); return RTM; }
   "rtr"                                        { yybegin(AFTER_OPERAND); return RTR; }
 
   "add" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return ADD; }

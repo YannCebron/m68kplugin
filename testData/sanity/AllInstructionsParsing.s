@@ -5363,6 +5363,13 @@ label36: dbvs        d0,label36
 
 ********************************************************************************
 
+* M68kMnemonic{rtm, DATA_OR_ADDRESS_REGISTER, NONE, [UNSIZED], [M_68020], RETURN, EEEEE}
+         rtm       d0
+         rtm       a0
+
+
+********************************************************************************
+
 * M68kMnemonic{rtr, NONE, NONE, [UNSIZED], MC68000 Family, RETURN, EEEEE}
          rtr
 
