@@ -68,3 +68,7 @@ In vasm Motorola syntax, both directives and mnemonics (instructions) must be in
 **False positive example (mnemonic):** The same rule applies to instruction mnemonics. Testing an instruction without a leading space can produce unexpected parse errors. Always indent instructions just like directives.
 
 **Correct test method:** Always prepend a space before both directives and mnemonics in test files. Use `printf ' machine 68000\n'` for directives and ` move.l d0,d1\n` for instructions. The space ensures each line is parsed in the correct context.
+
+## Branch Size and CPU Support
+
+In vasm 2.0f, the `Bcc`, `BRA`, and `BSR` opcode entries declare `SBWL` with `m68000up`, but this does not mean a 68000 or 68010 encodes a long branch. A `.l` branch on those CPUs emits warning 2076 and is transformed to `.w`; it can assemble for a nearby target, but a target beyond word range fails with error 2029. The same far `.l` branches assemble with `-m68020`. Test long-branch support with a far target, and check warnings and output size rather than relying only on the opcode entry or a nearby label.

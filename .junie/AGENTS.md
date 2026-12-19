@@ -140,11 +140,11 @@ Before navigating to vasm source files or verifying behavior against vasm, read 
 
 ## Recording vasm Verification Findings
 
-After verifying behavior against vasm, record any new findings in `.junie/vasm-verification-learnings.md`.
+After verifying behavior against vasm, record case-specific results, test outcomes, and lessons in `.junie/vasm-verification-learnings.md`. Keep this file as the source for detailed verification findings. Do not copy the same finding into `.junie/vasm-knowledgebase.md`.
 
 This includes lessons learned from false positives, test design mistakes, exit code misinterpretation, or any other insight about how vasm parses operands or how to correctly test assembler behavior.
 
-Update the knowledge base when a verification reveals incorrect assumptions about vasm behavior, operand types, or parsing order.
+Use `.junie/vasm-knowledgebase.md` for reusable source-navigation and reference information. Update it only when that general information is incorrect or incomplete; keep verification evidence and case-specific results in the learnings file. If a verification reveals a reusable general rule, add only that concise rule to the knowledge base and do not duplicate the detailed finding.
 
 ## Updating Documentation
 
