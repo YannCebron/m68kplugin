@@ -210,7 +210,7 @@ public final class M68kMnemonicRegistry {
   private M68kMnemonicRegistry() {
     MultiMap<IElementType, M68kMnemonic> mnemonics = MultiMap.createLinked();
 
-// Total mnemonics: 244
+// Total mnemonics: 263
 
 // ABCD ------------------------------------------------------------------------
 
@@ -390,143 +390,267 @@ public final class M68kMnemonicRegistry {
 
 // BHS -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BHS).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BHS).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BHS).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("----?")
       .build();
 
 // BLO -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BLO).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BLO).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BLO).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("----?")
       .build();
 
 // BHI -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BHI).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BHI).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("--?-?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BHI).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("--?-?")
       .build();
 
 // BLS -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BLS).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BLS).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("--?-?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BLS).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("--?-?")
       .build();
 
 // BCC -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BCC).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BCC).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BCC).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("----?")
       .build();
 
 // BCS -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BCS).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BCS).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BCS).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("----?")
       .build();
 
 // BNE -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BNE).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BNE).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("--?--")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BNE).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("--?--")
       .build();
 
 // BEQ -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BEQ).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BEQ).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("--?--")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BEQ).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("--?--")
       .build();
 
 // BVC -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BVC).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BVC).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("---?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BVC).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("---?-")
       .build();
 
 // BVS -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BVS).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BVS).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("---?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BVS).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("---?-")
       .build();
 
 // BPL -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BPL).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BPL).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("-?---")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BPL).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("-?---")
       .build();
 
 // BMI -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BMI).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BMI).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("-?---")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BMI).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("-?---")
       .build();
 
 // BGE -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BGE).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BGE).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("-?-?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BGE).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("-?-?-")
       .build();
 
 // BLT -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BLT).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BLT).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("-?-?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BLT).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("-?-?-")
       .build();
 
 // BGT -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BGT).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BGT).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("-???-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BGT).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("-???-")
       .build();
 
 // BLE -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BLE).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BLE).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .tested("-???-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BLE).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .tested("-???-")
       .build();
 
 // BRA -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BRA).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BRA).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BRA).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .build();
 
 // BSR -------------------------------------------------------------------------
 
-    create(mnemonics, M68kTokenTypes.BSR).dataSizes(GROUP_SBWL)
+    create(mnemonics, M68kTokenTypes.BSR).dataSizes(GROUP_SBW)
       .first(BRANCH_DESTINATION)
+      .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
+      .build();
+
+    create(mnemonics, M68kTokenTypes.BSR).dataSizes(GROUP_L)
+      .first(BRANCH_DESTINATION)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
       .controlFlow(M68kMnemonic.ControlFlow.BRANCH)
       .build();
 

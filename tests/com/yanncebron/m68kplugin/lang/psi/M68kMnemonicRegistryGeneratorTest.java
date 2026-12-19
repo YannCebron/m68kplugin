@@ -175,10 +175,43 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
 
     assertEquals("total parsed mnemonic count", 341, parsedMnemonics.size());
 
-    List<M68kMnemonic> cleanupMnemonics = cleanupMnemonics(parsedMnemonics);
-    assertEquals("total cleanup mnemonic count", 301, cleanupMnemonics.size());
+    List<M68kMnemonic> normalizedMnemonics = splitLongBranchVariants(parsedMnemonics);
+    assertEquals("total normalized mnemonic count", 359, normalizedMnemonics.size());
+
+    List<M68kMnemonic> cleanupMnemonics = cleanupMnemonics(normalizedMnemonics);
+    assertEquals("total cleanup mnemonic count", 319, cleanupMnemonics.size());
 
     dumpCode(cleanupMnemonics, missingRuntimeInfo);
+  }
+
+  private static List<M68kMnemonic> splitLongBranchVariants(List<M68kMnemonic> parsedMnemonics) {
+    // vasm's SBWL/m68000up branch entries include `.l`, but MC68000/010 cannot encode that form.
+    List<M68kMnemonic> result = new ArrayList<>(parsedMnemonics.size() + 18);
+
+    for (M68kMnemonic mnemonic : parsedMnemonics) {
+      if (!isCombinedBranchVariantFor68000(mnemonic)) {
+        result.add(mnemonic);
+        continue;
+      }
+
+      result.add(withDataSizesAndCpus(mnemonic, M68kDataSize.GROUP_SBW, M68kCpu.GROUP_68000_UP));
+      result.add(withDataSizesAndCpus(mnemonic, M68kDataSize.GROUP_L, M68kCpu.GROUP_68020_UP_WITH_CPU32));
+    }
+
+    return result;
+  }
+
+  private static boolean isCombinedBranchVariantFor68000(M68kMnemonic mnemonic) {
+    return mnemonic.firstOperand() == M68kOperand.BRANCH_DESTINATION &&
+      mnemonic.controlFlow() == M68kMnemonic.ControlFlow.BRANCH &&
+      mnemonic.dataSizes().equals(M68kDataSize.GROUP_SBWL) &&
+      mnemonic.cpus().equals(M68kCpu.GROUP_68000_UP);
+  }
+
+  private static M68kMnemonic withDataSizesAndCpus(M68kMnemonic mnemonic, Set<M68kDataSize> dataSizes, Set<M68kCpu> cpus) {
+    return new M68kMnemonic(
+      mnemonic.elementType(), dataSizes, mnemonic.firstOperand(), mnemonic.secondOperand(), cpus,
+      mnemonic.deprecated(), mnemonic.privilegedType(), mnemonic.controlFlow(), mnemonic.affected(), mnemonic.tested());
   }
 
   private static List<M68kMnemonic> cleanupMnemonics(List<M68kMnemonic> parsedMnemonics) {
@@ -295,7 +328,7 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
 
   private void dumpCode(List<M68kMnemonic> mnemonics, Map<M68kMnemonic, String> missingRuntimeInfo) {
     int supportedMnemonics = ContainerUtil.filter(mnemonics, m68kMnemonic -> isSupportedCpu(m68kMnemonic.cpus())).size();
-    assertEquals("supported mnemonic count", 245, supportedMnemonics);
+    assertEquals("supported mnemonic count", 263, supportedMnemonics);
 
     if (LOG_NO_RUNTIME_INFO) {
       printDivider();

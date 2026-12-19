@@ -11,6 +11,10 @@
 
 - Raise the minimum IDE version to 2026.1 (from 2025.3)
 
+### Fixed
+
+- Branch mnemonics (`Bcc`, `BRA`, `BSR`): limit long-displacement variants to MC68020+ and CPU32
+
 ## 0.2.6 - 2026-11-01
 
 ### Changed

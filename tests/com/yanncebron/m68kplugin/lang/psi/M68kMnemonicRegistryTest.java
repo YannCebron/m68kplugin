@@ -98,18 +98,38 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
 
     assertEquals(2, totalDeprecated);
 
-    assertEquals(227, totalNone);
+    assertEquals(245, totalNone);
     assertEquals(17, totalPrivileged);
     assertEquals(1, totalPrivileged68010Above);
-    assertEquals(245, totalNone + totalPrivileged + totalPrivileged68010Above);
+    assertEquals(263, totalNone + totalPrivileged + totalPrivileged68010Above);
 
     assertEquals(18, totalSpecialRegisterOperands);
 
     assertEquals(29, totalControlFlowTrap);
     assertEquals(1, totalControlFlowTrapReturn);
-    assertEquals(37, totalControlFlowBranch);
+    assertEquals(55, totalControlFlowBranch);
     assertEquals(2, totalControlFlowJump);
     assertEquals(3, totalControlFlowReturn);
+  }
+
+  public void testBranchLongSizeRequires68020OrCpu32() {
+    for (IElementType instructionType : M68kTokenGroups.BCC_INSTRUCTIONS.getTypes()) {
+      assertBranchVariants(instructionType);
+    }
+    assertBranchVariants(M68kTokenTypes.BRA);
+    assertBranchVariants(M68kTokenTypes.BSR);
+  }
+
+  private void assertBranchVariants(IElementType instructionType) {
+    Collection<M68kMnemonic> branches = instance.findAll(instructionType);
+    M68kMnemonic shortVariant = ContainerUtil.find(branches, mnemonic -> mnemonic.dataSizes().equals(M68kDataSize.GROUP_SBW));
+    M68kMnemonic longVariant = ContainerUtil.find(branches, mnemonic -> mnemonic.dataSizes().equals(M68kDataSize.GROUP_L));
+
+    assertEquals(instructionType.toString(), 2, branches.size());
+    assertNotNull(instructionType.toString(), shortVariant);
+    assertNotNull(instructionType.toString(), longVariant);
+    assertEquals(M68kCpu.GROUP_68000_UP, shortVariant.cpus());
+    assertEquals(M68kCpu.GROUP_68020_UP_WITH_CPU32, longVariant.cpus());
   }
 
   public void testFindAllIsEmptyForUnknownElementType() {

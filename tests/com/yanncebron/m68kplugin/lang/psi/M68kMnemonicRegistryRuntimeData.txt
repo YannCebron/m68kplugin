@@ -32,6 +32,10 @@
 #
 # $TESTED_CC$ — 5-character pattern for condition codes tested before branching (optional, omit if none)
 
+# Branch exception: Keep the combined SBWL/m68000up declarations below to match vasm's raw data.
+# The mnemonic registry splits these into SBW/m68000up and L/m68020up|cpu32 because
+# MC68000/010 do not support the 32-bit .l branch form.
+
 "abcd",     {D_,D_},    B,      m68000up
 -,          -,          CUAU*,  ?-?--
 "abcd",     {PA,PA},    B,      m68000up
