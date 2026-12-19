@@ -10,19 +10,65 @@ params:
 
 ## Shared requirements
 
-Before consulting domain-specific sources, follow `.junie/AGENTS.md` to locate configured local authoritative sources. Before navigating to vasm source files, read `.junie/vasm-knowledgebase.md` and verify relevant facts against the actual vasm sources.
+### Verify and record source facts once
 
-After modifying `src/grammar/_M68kLexer.flex`, regenerate the lexer with `./gradlew generateLexer` as required by `.junie/AGENTS.md`.
+Before you consult domain-specific sources, follow `.junie/AGENTS.md` to locate configured local sources.
+Before you open vasm source files, read `.junie/vasm-knowledgebase.md`.
+Verify vasm facts against the actual source files.
 
-Before finishing either workflow, review `docs/known_issues.md` and `docs/plan.md` as required by `.junie/AGENTS.md`, and update them if needed. When generating a commit message, use a concise subject and add a brief scope line only when useful. Follow `.junie/AGENTS.md` for the required co-author trailer.
+At scope analysis, record each verified fact and its source location once.
+Record the exact syntax, supported CPUs, and operand constraints.
+Also record relevant size, register, privilege, or behavior details.
+For mnemonics, record the relevant vasm opcode entries and fields.
+Present the source evidence in Step 1.
+Use the same record to guide implementation and documentation.
 
-## Required final verification gate
+Check each changed artifact against the recorded facts.
+Do not repeat a source lookup when the record answers the question.
+Reopen a source if the record lacks a required fact.
+Also reopen it if sources disagree or implementation conflicts with the record.
+If authoritative sources disagree, stop and ask the user to choose.
 
-After all implementation steps, run relevant focused tests for registry, token, lexer, parser, and PSI behavior. Do not limit this round to only the new or changed test methods.
+When you verify behavior with the vasm executable, follow `.junie/AGENTS.md`.
+Record case-specific results and lessons in `.junie/vasm-verification-learnings.md`.
+Keep reusable source-navigation information in `.junie/vasm-knowledgebase.md`.
+Update it only when that information is incorrect or incomplete.
 
-Then run the full test suite for every module with tests. Use `.junie/AGENTS.md` for the module-specific Gradle commands. Base the result on test runs from this task, not on existing reports.
+### Batch edits and generation
 
-Do not report that all steps succeeded until all module test suites pass. If a test fails, investigate and fix the cause, rerun the affected focused tests, and run all module test suites again.
+Finish all source edits for each generator before you run it.
+If you change `src/grammar/_M68kLexer.flex`, run `./gradlew generateLexer` once, after all lexer edits.
+If you change `src/grammar/m68k.bnf`, regenerate the parser once through the IDE.
+Follow `.junie/AGENTS.md` to remove duplicate PSI files.
+Do not generate the parser with Gradle.
+
+For mnemonics, finish the registry inputs before you run its generator test.
+Regenerate the parser after all BNF edits and before you generate parsing data.
+Run each generation step once.
+If a later edit invalidates an output, rerun only its generator and dependent checks.
+
+### Final verification and closeout
+
+After implementation, verify each changed layer with a relevant focused test.
+Count earlier test runs unless later edits invalidate them.
+Run tests for the full relevant classes, not only new or changed methods.
+Then run every module's full test suite.
+Use the module-specific commands in `.junie/AGENTS.md`.
+Use current test runs as evidence, not existing reports.
+If a test fails, fix the cause and rerun the affected focused tests.
+Then rerun every module's full test suite.
+Report success only when every module suite passes.
+
+Check every changed artifact against the facts recorded at scope analysis.
+Before you finish, review `docs/known_issues.md` and `docs/plan.md`.
+Update these files if needed, as required by `.junie/AGENTS.md`.
+Add a short note to `CHANGELOG.md` under `## Unreleased`.
+
+Generate a concise commit message.
+Add a brief scope line only when useful.
+Include the co-author trailer required by `.junie/AGENTS.md`.
+Ask the user to verify all changes in a test IDE instance before committing.
+Wait for confirmation.
 
 ## Check first: no modified related files
 
@@ -58,7 +104,7 @@ In `src/com/yanncebron/m68kplugin/lang/psi/M68kTokenTypes.java`, add a token typ
 
 In `src/com/yanncebron/m68kplugin/lang/psi/M68kTokenGroups.java`, add the new token type to the `INSTRUCTIONS` TokenSet. The `BCC_INSTRUCTIONS`, `DBCC_INSTRUCTIONS`, `SCC_INSTRUCTIONS`, and `CPU32_INSTRUCTIONS` groups are complete — do not add to them.
 
-Run `M68kTokenTest` to verify the new token is registered in exactly one group with a unique debug name.
+Include `M68kTokenTest` in focused validation. Verify that the token has one group and a unique debug name.
 
 ### Step 3: Add the lexer token
 
@@ -137,7 +183,7 @@ For new mnemonics, do not add a per-mnemonic case to `M68kMnemonicRegistryTest` 
 
 ### Step 7: Regenerate the parser
 
-Follow `.junie/AGENTS.md` — manual IDE step, then remove duplicates.
+Regenerate the parser after all BNF edits, as specified under Shared requirements. Do this before generating all-instructions parsing data.
 
 ### Step 8: Update all-instructions parsing data
 
@@ -200,18 +246,13 @@ Create `plugin-resources/docs/mnemonic/{{name}}.md`. Consult the authoritative s
 
 **Cross-link related docs:** Search `plugin-resources/docs/mnemonic/` for related instructions — similar operation, shared operands, or alternative forms. Add bi-directional cross-links in the `Description` section. Do not add a separate `Related Instructions` section. Use short explanations, e.g., `[MOVE](move.md)` with a note on how they differ.
 
-### Step 15: Verify all changes and update changelog
-
-Run a fact-check against all authoritative sources. Verify the lexer token, BNF grammar rule, mnemonic registry entries, runtime data, all-instructions parsing data, parsing tests, reference documentation, and any new enum values match the authoritative sources. Check each file modified in the previous steps. If any expected entry is missing or incorrect, STOP and alert the user. When you use the vasm executable, follow `.junie/AGENTS.md`: run it with a temporary directory outside the project as its working directory, and keep all generated files in that directory. Complete the required final verification gate above before reporting success.
-
-Add a succinct note to `CHANGELOG.md` under `## Unreleased`. If the 68000 does not support the instruction, mention the minimum CPU.
-
-1. **Generate a commit message** following the shared requirements above.
-2. **Ask the user to verify.** Explicitly ask the user to verify everything in a test IDE instance before committing. Wait for confirmation.
-
-### Step 16: Suggest related missing mnemonics
+### Step 15: Suggest related missing mnemonics
 
 Search the authoritative sources for semantically related unsupported mnemonics or plain variants of the one just added. Present a numbered list if any exist.
+
+### Step 16: Final verification and closeout
+
+Follow the Shared final verification and closeout requirements. If the 68000 does not support the instruction, include the minimum CPU in the changelog note.
 
 ---
 
@@ -235,7 +276,7 @@ In `src/com/yanncebron/m68kplugin/lang/psi/M68kTokenTypes.java`, add a token typ
 
 In `src/com/yanncebron/m68kplugin/lang/psi/M68kTokenGroups.java`, add the new token type to the `DIRECTIVES` TokenSet.
 
-Run `M68kTokenTest` to verify the new token is registered in exactly one group with a unique debug name.
+Include `M68kTokenTest` in focused validation. Verify that the token has one group and a unique debug name.
 
 ### Step 3: Add the lexer token
 
@@ -266,7 +307,7 @@ Add the new directive rule to the `directives` rule.
 
 ### Step 6: Regenerate the parser
 
-Follow `.junie/AGENTS.md` — manual IDE step, then remove duplicates.
+Regenerate the parser after all BNF edits, as specified under Shared requirements.
 
 ### Step 7: Add parsing tests
 
@@ -304,17 +345,12 @@ Create `plugin-resources/docs/directives/{{name}}.md`. Consult the authoritative
 
 **Cross-link related docs:** Search `plugin-resources/docs/directives/` for related directives — equivalent forms, paired directives, or dependencies. Add bi-directional cross-links: a link in the new document to the related document, and a reverse link back. Use short explanations, e.g., `[section](section.md)` with a note on the relationship.
 
-### Step 14: Verify all changes and update changelog
-
-Run a fact-check against all authoritative sources. Verify the lexer token, BNF grammar rule, parsing tests, reference documentation, and any new enum values match the authoritative sources. Check each file modified in the previous steps. If any expected entry is missing or incorrect, STOP and alert the user. Complete the required final verification gate above before reporting success.
-
-Add a succinct note to `CHANGELOG.md` under `## Unreleased`.
-
-1. **Generate a commit message** following the shared requirements above.
-2. **Ask the user to verify.** Explicitly ask the user to verify everything in a test IDE instance before committing. Wait for confirmation.
-
-### Step 15: Suggest related missing directives
+### Step 14: Suggest related missing directives
 
 Search the authoritative sources for semantically related unsupported directives or equivalent forms of the one just added. Present a numbered list if any exist.
+
+### Step 15: Final verification and closeout
+
+Follow the Shared final verification and closeout requirements.
 
 
