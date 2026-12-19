@@ -103,7 +103,15 @@ In `src/grammar/m68k.bnf`, define the instruction rule.
 
 **Special interfaces:** If the registry data specifies a special status, check the existing instruction rules for the corresponding `implements` attribute pattern and apply it.
 
-Add the new instruction rule to the appropriate sub-group within `m68000_instructions`. Search the BNF for existing rules named `*_instructions` to find a matching sub-group. If none matches, suggest creating a new one, then add it to `m68000_instructions`. If the instruction requires a newer CPU (e.g., 68020+, 68040+) and no CPU-specific group exists, suggest creating one, then add it to the top-level `instructions` choice rule. The `cpu32_instructions` group is complete — do not modify it. If unsure, ask the user.
+**Choose the BNF group from verified CPU support:** Before editing the grammar, inspect the top-level `instructions` choice and the relevant `*_instructions` groups. Use the supported CPUs verified in Step 1, not nearby rules or syntax similarity, to select the group.
+
+- If Step 1 confirms that the MC68000 supports the instruction, add its rule to the matching subgroup under `m68000_instructions`.
+- If the instruction requires a newer CPU, add its rule to the group for its minimum supported CPU and architecture. Do not place it under `m68000_instructions`.
+- If no matching CPU-specific group exists, add a group for that CPU and include it in the top-level `instructions` choice. Follow the existing group pattern.
+- Treat groups marked complete, including `cpu32_instructions`, as closed. If the task requires a change to one, stop and ask the user first.
+- Before parser regeneration, verify that the new rule is reachable through the intended group from the top-level `instructions` choice. Check that the group matches the minimum CPU and architecture verified in Step 1.
+
+If the CPU scope or group placement is unclear, stop and ask the user before changing the BNF.
 
 **Choosing operand types:** The BNF defines `operand_*` rules that group addressing modes by instruction constraints. Each has a `{ name = "..." }` attribute mapping to an `M68kOperand` enum value. Some instructions use `adm_*` rules directly. Choose the type matching the instruction's constraints.
 
