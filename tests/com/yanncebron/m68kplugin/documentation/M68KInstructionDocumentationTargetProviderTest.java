@@ -66,6 +66,10 @@ public class M68KInstructionDocumentationTargetProviderTest extends BasePlatform
     doTestMappedReferenceDoc(M68kTokenGroups.BCC_INSTRUCTIONS, "<h2>Bcc - Branch on condition cc</h2>");
   }
 
+  public void testTrapccInstructionsReferenceDoc() {
+    doTestMappedReferenceDoc(M68kTokenGroups.TRAPCC_INSTRUCTIONS, "<h2>TRAPcc - Trap on condition cc</h2>");
+  }
+
   public void testDbccInstructionsReferenceDoc() {
     doTestMappedReferenceDoc(M68kTokenGroups.DBCC_INSTRUCTIONS, "<h2>DBcc - Test condition, decrement, and branch</h2>");
   }

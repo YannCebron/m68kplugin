@@ -1196,9 +1196,55 @@ tblun_instruction ::= TBLUN tbl_x_tail
 }
 
 // MC68020 instructions  =========================================================
-private m68020_instructions ::= rtm_instruction
+{
+  extends("trap(cc|cs|eq|f|ge|gt|hi|hs|le|lo|ls|lt|mi|ne|pl|t|vc|vs)_instruction") = trap_condition_instruction_base
+}
+fake trap_condition_instruction_base ::= {
+  extends = data_sized
+}
+
+private m68020_instructions ::= rtm_instruction |
+                                trapcc_instruction |
+                                trapcs_instruction |
+                                trapeq_instruction |
+                                trapf_instruction |
+                                trapge_instruction |
+                                trapgt_instruction |
+                                traphi_instruction |
+                                traphs_instruction |
+                                traple_instruction |
+                                traplo_instruction |
+                                trapls_instruction |
+                                traplt_instruction |
+                                trapmi_instruction |
+                                trapne_instruction |
+                                trappl_instruction |
+                                trapt_instruction |
+                                trapvc_instruction |
+                                trapvs_instruction
 
 rtm_instruction ::= RTM adm_rrd
+
+private trap_condition_tail ::= (data_size_word_long adm_imm)?
+
+trapcc_instruction ::= TRAPCC trap_condition_tail
+trapcs_instruction ::= TRAPCS trap_condition_tail
+trapeq_instruction ::= TRAPEQ trap_condition_tail
+trapf_instruction ::= TRAPF trap_condition_tail
+trapge_instruction ::= TRAPGE trap_condition_tail
+trapgt_instruction ::= TRAPGT trap_condition_tail
+traphi_instruction ::= TRAPHI trap_condition_tail
+traphs_instruction ::= TRAPHS trap_condition_tail
+traple_instruction ::= TRAPLE trap_condition_tail
+traplo_instruction ::= TRAPLO trap_condition_tail
+trapls_instruction ::= TRAPLS trap_condition_tail
+traplt_instruction ::= TRAPLT trap_condition_tail
+trapmi_instruction ::= TRAPMI trap_condition_tail
+trapne_instruction ::= TRAPNE trap_condition_tail
+trappl_instruction ::= TRAPPL trap_condition_tail
+trapt_instruction ::= TRAPT trap_condition_tail
+trapvc_instruction ::= TRAPVC trap_condition_tail
+trapvs_instruction ::= TRAPVS trap_condition_tail
 
 // Directives  ===================================================================
 ;

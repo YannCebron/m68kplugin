@@ -1921,6 +1921,272 @@ public final class M68kMnemonicRegistry {
       .tested("---?-")
       .build();
 
+// TRAPT -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPT).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPT)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .build();
+
+// TRAPF -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPF).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPF)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .build();
+
+// TRAPHI ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPHI).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?-?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPHI)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?-?")
+      .build();
+
+// TRAPLS ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPLS).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?-?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPLS)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?-?")
+      .build();
+
+// TRAPCC ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPCC).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPCC)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+// TRAPHS ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPHS).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPHS)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+// TRAPCS ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPCS).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPCS)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+// TRAPLO ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPLO).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPLO)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("----?")
+      .build();
+
+// TRAPNE ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPNE).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?--")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPNE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?--")
+      .build();
+
+// TRAPEQ ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPEQ).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?--")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPEQ)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("--?--")
+      .build();
+
+// TRAPVC ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPVC).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("---?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPVC)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("---?-")
+      .build();
+
+// TRAPVS ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPVS).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("---?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPVS)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("---?-")
+      .build();
+
+// TRAPPL ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPPL).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?---")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPPL)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?---")
+      .build();
+
+// TRAPMI ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPMI).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?---")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPMI)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?---")
+      .build();
+
+// TRAPGE ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPGE).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?-?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPGE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?-?-")
+      .build();
+
+// TRAPLT ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPLT).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?-?-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPLT)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-?-?-")
+      .build();
+
+// TRAPGT ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPGT).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-???-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPGT)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-???-")
+      .build();
+
+// TRAPLE ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.TRAPLE).dataSizes(GROUP_WL)
+      .first(IMMEDIATE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-???-")
+      .build();
+
+    create(mnemonics, M68kTokenTypes.TRAPLE)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .tested("-???-")
+      .build();
+
 // TST -------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.TST).dataSizes(GROUP_BWL)

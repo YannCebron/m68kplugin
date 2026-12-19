@@ -2193,9 +2193,48 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // rtm_instruction
+  // rtm_instruction |
+  //                                 trapcc_instruction |
+  //                                 trapcs_instruction |
+  //                                 trapeq_instruction |
+  //                                 trapf_instruction |
+  //                                 trapge_instruction |
+  //                                 trapgt_instruction |
+  //                                 traphi_instruction |
+  //                                 traphs_instruction |
+  //                                 traple_instruction |
+  //                                 traplo_instruction |
+  //                                 trapls_instruction |
+  //                                 traplt_instruction |
+  //                                 trapmi_instruction |
+  //                                 trapne_instruction |
+  //                                 trappl_instruction |
+  //                                 trapt_instruction |
+  //                                 trapvc_instruction |
+  //                                 trapvs_instruction
   static boolean m68020_instructions(PsiBuilder b, int l) {
-    return rtm_instruction(b, l + 1);
+    if (!recursion_guard_(b, l, "m68020_instructions")) return false;
+    boolean r;
+    r = rtm_instruction(b, l + 1);
+    if (!r) r = trapcc_instruction(b, l + 1);
+    if (!r) r = trapcs_instruction(b, l + 1);
+    if (!r) r = trapeq_instruction(b, l + 1);
+    if (!r) r = trapf_instruction(b, l + 1);
+    if (!r) r = trapge_instruction(b, l + 1);
+    if (!r) r = trapgt_instruction(b, l + 1);
+    if (!r) r = traphi_instruction(b, l + 1);
+    if (!r) r = traphs_instruction(b, l + 1);
+    if (!r) r = traple_instruction(b, l + 1);
+    if (!r) r = traplo_instruction(b, l + 1);
+    if (!r) r = trapls_instruction(b, l + 1);
+    if (!r) r = traplt_instruction(b, l + 1);
+    if (!r) r = trapmi_instruction(b, l + 1);
+    if (!r) r = trapne_instruction(b, l + 1);
+    if (!r) r = trappl_instruction(b, l + 1);
+    if (!r) r = trapt_instruction(b, l + 1);
+    if (!r) r = trapvc_instruction(b, l + 1);
+    if (!r) r = trapvs_instruction(b, l + 1);
+    return r;
   }
 
   /* ********************************************************** */
@@ -3946,6 +3985,25 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // (data_size_word_long adm_imm)?
+  static boolean trap_condition_tail(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trap_condition_tail")) return false;
+    trap_condition_tail_0(b, l + 1);
+    return true;
+  }
+
+  // data_size_word_long adm_imm
+  private static boolean trap_condition_tail_0(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trap_condition_tail_0")) return false;
+    boolean r;
+    Marker m = enter_section_(b);
+    r = data_size_word_long(b, l + 1);
+    r = r && adm_imm(b, l + 1);
+    exit_section_(b, m, null, r);
+    return r;
+  }
+
+  /* ********************************************************** */
   // TRAP adm_quick
   public static boolean trap_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "trap_instruction")) return false;
@@ -3960,6 +4018,230 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // TRAPCC trap_condition_tail
+  public static boolean trapcc_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapcc_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPCC)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPCC_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPCC);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPCS trap_condition_tail
+  public static boolean trapcs_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapcs_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPCS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPCS_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPCS);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPEQ trap_condition_tail
+  public static boolean trapeq_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapeq_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPEQ)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPEQ_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPEQ);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPF trap_condition_tail
+  public static boolean trapf_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapf_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPF)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPF_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPF);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPGE trap_condition_tail
+  public static boolean trapge_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapge_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPGE)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPGE_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPGE);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPGT trap_condition_tail
+  public static boolean trapgt_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapgt_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPGT)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPGT_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPGT);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPHI trap_condition_tail
+  public static boolean traphi_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "traphi_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPHI)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPHI_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPHI);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPHS trap_condition_tail
+  public static boolean traphs_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "traphs_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPHS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPHS_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPHS);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPLE trap_condition_tail
+  public static boolean traple_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "traple_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPLE)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPLE_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPLE);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPLO trap_condition_tail
+  public static boolean traplo_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "traplo_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPLO)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPLO_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPLO);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPLS trap_condition_tail
+  public static boolean trapls_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapls_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPLS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPLS_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPLS);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPLT trap_condition_tail
+  public static boolean traplt_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "traplt_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPLT)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPLT_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPLT);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPMI trap_condition_tail
+  public static boolean trapmi_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapmi_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPMI)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPMI_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPMI);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPNE trap_condition_tail
+  public static boolean trapne_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapne_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPNE)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPNE_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPNE);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPPL trap_condition_tail
+  public static boolean trappl_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trappl_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPPL)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPPL_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPPL);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPT trap_condition_tail
+  public static boolean trapt_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapt_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPT)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPT_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPT);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
   // TRAPV
   public static boolean trapv_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "trapv_instruction")) return false;
@@ -3969,6 +4251,34 @@ public class M68kMnemonicsParser {
     r = consumeToken(b, TRAPV);
     exit_section_(b, l, m, r, false, null);
     return r;
+  }
+
+  /* ********************************************************** */
+  // TRAPVC trap_condition_tail
+  public static boolean trapvc_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapvc_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPVC)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPVC_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPVC);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // TRAPVS trap_condition_tail
+  public static boolean trapvs_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "trapvs_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", TRAPVS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, TRAPVS_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, TRAPVS);
+    p = r; // pin = 1
+    r = r && trap_condition_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
   }
 
   /* ********************************************************** */

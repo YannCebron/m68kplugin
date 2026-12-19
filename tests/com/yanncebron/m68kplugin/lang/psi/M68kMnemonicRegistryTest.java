@@ -99,14 +99,14 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
 
     assertEquals(2, totalDeprecated);
 
-    assertEquals(246, totalNone);
+    assertEquals(282, totalNone);
     assertEquals(17, totalPrivileged);
     assertEquals(1, totalPrivileged68010Above);
-    assertEquals(264, totalNone + totalPrivileged + totalPrivileged68010Above);
+    assertEquals(300, totalNone + totalPrivileged + totalPrivileged68010Above);
 
     assertEquals(18, totalSpecialRegisterOperands);
 
-    assertEquals(29, totalControlFlowTrap);
+    assertEquals(65, totalControlFlowTrap);
     assertEquals(1, totalControlFlowTrapReturn);
     assertEquals(55, totalControlFlowBranch);
     assertEquals(2, totalControlFlowJump);

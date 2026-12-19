@@ -1,0 +1,9 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kTrapccInstructionImpl(TRAPCC_INSTRUCTION)
+    PsiElement(trapcc)('trapcc')
+  PsiErrorElement:<.w|l> expected, got '.b'
+    PsiElement(.b)('.b')
+  PsiWhiteSpace(' ')
+  PsiElement(#)('#')
+  PsiElement(hex_number)('$12')

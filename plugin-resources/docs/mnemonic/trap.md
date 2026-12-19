@@ -8,6 +8,7 @@ S ← 1;</br>
 
 ## Description
 This instruction forces the processor to initiate exception processing. The vector number used by the `TRAP` instruction is in the range 0 to 15 and therefore, supports 16 traps (i.e., `TRAP #0` to `TRAP #15`).
+For conditional traps, see [`TRAPCC`](trapcc.md).
 
 ## Application
 The `TRAP` instruction is used to perform operating system calls and is system independent. That is, the effect of the call depends on the particular operating environment. For example, the University of Teesside 68000 simulator uses `TRAP #15` to perform I/O. The ASCII character in D1.B is displayed by the following sequence.

@@ -601,7 +601,97 @@ PRIVILEGED, TRAP,       IIIII
 "trap",     {QI},       UNS,    m68000up
 -,          TRAP
 
+"trapcc",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       ----?
+"trapcc",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       ----?
+
+"trapcs",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       ----?
+"trapcs",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       ----?
+
+"trapeq",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       --?--
+"trapeq",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       --?--
+
+"trapf",    {IM},       WL,     m68020up|cpu32
+-,          TRAP
+"trapf",    {0},        UNS,    m68020up|cpu32
+-,          TRAP
+
+"trapge",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       -?-?-
+"trapge",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       -?-?-
+
+"trapgt",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       -???-
+"trapgt",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       -???-
+
+"traphi",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       --?-?
+"traphi",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       --?-?
+
+"traphs",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       ----?
+"traphs",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       ----?
+
+"traple",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       -???-
+"traple",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       -???-
+
+"traplo",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       ----?
+"traplo",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       ----?
+
+"trapls",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       --?-?
+"trapls",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       --?-?
+
+"traplt",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       -?-?-
+"traplt",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       -?-?-
+
+"trapmi",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       -?---
+"trapmi",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       -?---
+
+"trapne",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       --?--
+"trapne",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       --?--
+
+"trappl",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       -?---
+"trappl",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       -?---
+
+"trapt",    {IM},       WL,     m68020up|cpu32
+-,          TRAP
+"trapt",    {0},        UNS,    m68020up|cpu32
+-,          TRAP
+
 "trapv",    {0},        UNS,    m68000up
+-,          TRAP,       ,       ---?-
+
+"trapvc",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       ---?-
+"trapvc",   {0},        UNS,    m68020up|cpu32
+-,          TRAP,       ,       ---?-
+
+"trapvs",   {IM},       WL,     m68020up|cpu32
+-,          TRAP,       ,       ---?-
+"trapvs",   {0},        UNS,    m68020up|cpu32
 -,          TRAP,       ,       ---?-
 
 "tst",      {AD},       BWL,    m68000up

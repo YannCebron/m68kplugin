@@ -1345,12 +1345,89 @@ public class M68kVisitor extends PsiElementVisitor {
     visitDirective(o);
   }
 
+  public void visitTrapConditionInstructionBase(@NotNull M68kTrapConditionInstructionBase o) {
+    visitDataSized(o);
+    // visitInstruction(o);
+  }
+
   public void visitTrapInstruction(@NotNull M68kTrapInstruction o) {
     visitInstruction(o);
   }
 
+  public void visitTrapccInstruction(@NotNull M68kTrapccInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapcsInstruction(@NotNull M68kTrapcsInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapeqInstruction(@NotNull M68kTrapeqInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapfInstruction(@NotNull M68kTrapfInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapgeInstruction(@NotNull M68kTrapgeInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapgtInstruction(@NotNull M68kTrapgtInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTraphiInstruction(@NotNull M68kTraphiInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTraphsInstruction(@NotNull M68kTraphsInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapleInstruction(@NotNull M68kTrapleInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTraploInstruction(@NotNull M68kTraploInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTraplsInstruction(@NotNull M68kTraplsInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapltInstruction(@NotNull M68kTrapltInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapmiInstruction(@NotNull M68kTrapmiInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapneInstruction(@NotNull M68kTrapneInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapplInstruction(@NotNull M68kTrapplInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTraptInstruction(@NotNull M68kTraptInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
   public void visitTrapvInstruction(@NotNull M68kTrapvInstruction o) {
     visitInstruction(o);
+  }
+
+  public void visitTrapvcInstruction(@NotNull M68kTrapvcInstruction o) {
+    visitTrapConditionInstructionBase(o);
+  }
+
+  public void visitTrapvsInstruction(@NotNull M68kTrapvsInstruction o) {
+    visitTrapConditionInstructionBase(o);
   }
 
   public void visitTstInstruction(@NotNull M68kTstInstruction o) {

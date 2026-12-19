@@ -288,6 +288,24 @@ DATA_SIZE_L=[.][lL]
   "reset"                                      { yybegin(AFTER_OPERAND); return RESET; }
   "stop"                                       { yybegin(IN_OPERAND); return STOP; }
   "trap"                                       { yybegin(IN_OPERAND); return TRAP; }
+  "trapcc" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPCC; }
+  "trapcs" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPCS; }
+  "trapeq" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPEQ; }
+  "trapf" {DATA_SIZE}?                         { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPF; }
+  "trapge" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPGE; }
+  "trapgt" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPGT; }
+  "traphi" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPHI; }
+  "traphs" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPHS; }
+  "traple" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPLE; }
+  "traplo" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPLO; }
+  "trapls" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPLS; }
+  "traplt" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPLT; }
+  "trapmi" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPMI; }
+  "trapne" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPNE; }
+  "trappl" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPPL; }
+  "trapt" {DATA_SIZE}?                         { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPT; }
+  "trapvc" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPVC; }
+  "trapvs" {DATA_SIZE}?                        { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TRAPVS; }
   "bkpt"                                       { yybegin(IN_OPERAND); return BKPT; }
   "trapv"                                      { yybegin(AFTER_OPERAND); return TRAPV; }
   "link" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return LINK; }

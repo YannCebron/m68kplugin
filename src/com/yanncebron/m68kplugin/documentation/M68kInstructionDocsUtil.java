@@ -50,7 +50,8 @@ public final class M68kInstructionDocsUtil {
     entry("roxl_roxr", TokenSet.create(M68kTokenTypes.ROXL, M68kTokenTypes.ROXR)),
     entry("scc", M68kTokenGroups.SCC_INSTRUCTIONS),
     entry("tbls_tblsn", TokenSet.create(M68kTokenTypes.TBLS, M68kTokenTypes.TBLSN)),
-    entry("tblu_tblun", TokenSet.create(M68kTokenTypes.TBLU, M68kTokenTypes.TBLUN))
+    entry("tblu_tblun", TokenSet.create(M68kTokenTypes.TBLU, M68kTokenTypes.TBLUN)),
+    entry("trapcc", M68kTokenGroups.TRAPCC_INSTRUCTIONS)
   );
 
   @NotNull

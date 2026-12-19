@@ -114,7 +114,8 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
 
             boolean foundValid = false;
             for (M68kMnemonic known : allMnemonics) {
-              if ((dataSize == M68kDataSize.UNSIZED || known.dataSizes().contains(dataSize))) {
+              if (known.dataSizes().contains(dataSize) ||
+                (dataSize == M68kDataSize.UNSIZED && !requiresExplicitDataSize(known))) {
                 if (known.firstOperand().getAddressModes().contains(firstAddressMode) &&
                   (!known.hasSecondOperand() || known.secondOperand().getAddressModes().contains(secondAddressMode))) {
                   foundValid = true;
@@ -161,9 +162,9 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
       }
     }
 
-    assertEquals(173058, total);
-    assertEquals(6638, skippedValidCount);
-    assertEquals(1449, matchedByMnemonicCount);
+    assertEquals(175002, total);
+    assertEquals(6674, skippedValidCount);
+    assertEquals(1503, matchedByMnemonicCount);
     assertEmpty(failedVariants);
   }
 
@@ -190,7 +191,7 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
 
     dump("* Instructions count: " + M68kTokenGroups.INSTRUCTIONS.getTypes().length);
 
-    assertEquals(5763, total);
+    assertEquals(5817, total);
     assertEmpty(failedVariants);
   }
 
@@ -265,7 +266,6 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
     Set<String> generatedVariants = new HashSet<>();
     for (M68kMnemonic mnemonic : allMnemonics) {
       boolean hasSameOperandVariant = !seenOperandVariants.add(new OperandVariant(mnemonic.firstOperand(), mnemonic.secondOperand()));
-
       String labelName = "<ERROR_NOT_BRANCH>";
       String labelOrIndent = INDENT;
       if (firstOperandLocalLabel || secondOperandLocalLabel) {
@@ -278,7 +278,7 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
 
       for (String firstText : OPERAND_TEXTS.get(mnemonic.firstOperand())) {
         for (String secondText : OPERAND_TEXTS.get(mnemonic.secondOperand())) {
-          if (mnemonic.dataSizes().iterator().next() != M68kDataSize.UNSIZED && !hasSameOperandVariant) {
+          if (mnemonic.dataSizes().iterator().next() != M68kDataSize.UNSIZED && !hasSameOperandVariant && !requiresExplicitDataSize(mnemonic)) {
             addVariant(variants, labelOrIndent, mnemonicText, firstOperandLocalLabel ? labelName : firstText, secondOperandLocalLabel ? labelName : secondText, "  ");
           }
           for (M68kDataSize dataSize : mnemonic.dataSizes()) {
@@ -302,6 +302,11 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
   }
 
   private record OperandVariant(M68kOperand firstOperand, M68kOperand secondOperand) {
+  }
+
+  private static boolean requiresExplicitDataSize(M68kMnemonic mnemonic) {
+    return M68kTokenGroups.TRAPCC_INSTRUCTIONS.contains(mnemonic.elementType()) &&
+      mnemonic.firstOperand() == M68kOperand.IMMEDIATE;
   }
 
   private static void addVariant(List<String> generated, String labelOrIndent, String mnemonicText,

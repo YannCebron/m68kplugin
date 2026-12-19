@@ -6572,8 +6572,188 @@ label36: dbvs        d0,label36
 
 ********************************************************************************
 
+* M68kMnemonic{trapcc, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, ----?}
+         trapcc
+
+* M68kMnemonic{trapcc, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, ----?}
+         trapcc.w    #42.L
+         trapcc.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapcs, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, ----?}
+         trapcs
+
+* M68kMnemonic{trapcs, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, ----?}
+         trapcs.w    #42.L
+         trapcs.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapeq, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, --?--}
+         trapeq
+
+* M68kMnemonic{trapeq, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, --?--}
+         trapeq.w    #42.L
+         trapeq.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapf, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP}
+         trapf
+
+* M68kMnemonic{trapf, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP}
+         trapf.w     #42.L
+         trapf.l     #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapge, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, -?-?-}
+         trapge
+
+* M68kMnemonic{trapge, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, -?-?-}
+         trapge.w    #42.L
+         trapge.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapgt, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, -???-}
+         trapgt
+
+* M68kMnemonic{trapgt, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, -???-}
+         trapgt.w    #42.L
+         trapgt.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{traphi, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, --?-?}
+         traphi
+
+* M68kMnemonic{traphi, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, --?-?}
+         traphi.w    #42.L
+         traphi.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{traphs, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, ----?}
+         traphs
+
+* M68kMnemonic{traphs, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, ----?}
+         traphs.w    #42.L
+         traphs.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{traple, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, -???-}
+         traple
+
+* M68kMnemonic{traple, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, -???-}
+         traple.w    #42.L
+         traple.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{traplo, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, ----?}
+         traplo
+
+* M68kMnemonic{traplo, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, ----?}
+         traplo.w    #42.L
+         traplo.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapls, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, --?-?}
+         trapls
+
+* M68kMnemonic{trapls, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, --?-?}
+         trapls.w    #42.L
+         trapls.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{traplt, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, -?-?-}
+         traplt
+
+* M68kMnemonic{traplt, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, -?-?-}
+         traplt.w    #42.L
+         traplt.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapmi, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, -?---}
+         trapmi
+
+* M68kMnemonic{trapmi, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, -?---}
+         trapmi.w    #42.L
+         trapmi.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapne, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, --?--}
+         trapne
+
+* M68kMnemonic{trapne, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, --?--}
+         trapne.w    #42.L
+         trapne.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trappl, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, -?---}
+         trappl
+
+* M68kMnemonic{trappl, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, -?---}
+         trappl.w    #42.L
+         trappl.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapt, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP}
+         trapt
+
+* M68kMnemonic{trapt, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP}
+         trapt.w     #42.L
+         trapt.l     #42.L
+
+
+********************************************************************************
+
 * M68kMnemonic{trapv, NONE, NONE, [UNSIZED], MC68000 Family, TRAP, ---?-}
          trapv
+
+
+********************************************************************************
+
+* M68kMnemonic{trapvc, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, ---?-}
+         trapvc
+
+* M68kMnemonic{trapvc, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, ---?-}
+         trapvc.w    #42.L
+         trapvc.l    #42.L
+
+
+********************************************************************************
+
+* M68kMnemonic{trapvs, NONE, NONE, [UNSIZED], MC68020+/CPU32, TRAP, ---?-}
+         trapvs
+
+* M68kMnemonic{trapvs, IMMEDIATE, NONE, [WORD, LONGWORD], MC68020+/CPU32, TRAP, ---?-}
+         trapvs.w    #42.L
+         trapvs.l    #42.L
 
 
 ********************************************************************************

@@ -41,6 +41,27 @@ public final class M68kTokenGroups {
     BVS
   );
 
+  public static final TokenSet TRAPCC_INSTRUCTIONS = TokenSet.create(
+    TRAPCC,
+    TRAPCS,
+    TRAPEQ,
+    TRAPF,
+    TRAPGE,
+    TRAPGT,
+    TRAPHI,
+    TRAPHS,
+    TRAPLE,
+    TRAPLO,
+    TRAPLS,
+    TRAPLT,
+    TRAPMI,
+    TRAPNE,
+    TRAPPL,
+    TRAPT,
+    TRAPVC,
+    TRAPVS
+  );
+
   public static final TokenSet DBCC_INSTRUCTIONS = TokenSet.create(
     DBCC,
     DBCS,
@@ -168,7 +189,25 @@ public final class M68kTokenGroups {
     SWAP,
     TAS,
     TRAP,
+    TRAPCC,
+    TRAPCS,
+    TRAPEQ,
+    TRAPF,
+    TRAPGE,
+    TRAPGT,
+    TRAPHI,
+    TRAPHS,
+    TRAPLE,
+    TRAPLO,
+    TRAPLS,
+    TRAPLT,
+    TRAPMI,
+    TRAPNE,
+    TRAPPL,
+    TRAPT,
     TRAPV,
+    TRAPVC,
+    TRAPVS,
     TST,
     UNLK
   ), BCC_INSTRUCTIONS, DBCC_INSTRUCTIONS, SCC_INSTRUCTIONS, CPU32_INSTRUCTIONS);

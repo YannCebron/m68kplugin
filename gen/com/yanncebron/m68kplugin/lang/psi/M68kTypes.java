@@ -325,6 +325,24 @@ public interface M68kTypes {
   IElementType TBLUN_INSTRUCTION = new M68kCompositeElementType("TBLUN_INSTRUCTION");
   IElementType TBLU_INSTRUCTION = new M68kCompositeElementType("TBLU_INSTRUCTION");
   IElementType TEXT_DIRECTIVE = new M68kCompositeElementType("TEXT_DIRECTIVE");
+  IElementType TRAPCC_INSTRUCTION = new M68kCompositeElementType("TRAPCC_INSTRUCTION");
+  IElementType TRAPCS_INSTRUCTION = new M68kCompositeElementType("TRAPCS_INSTRUCTION");
+  IElementType TRAPEQ_INSTRUCTION = new M68kCompositeElementType("TRAPEQ_INSTRUCTION");
+  IElementType TRAPF_INSTRUCTION = new M68kCompositeElementType("TRAPF_INSTRUCTION");
+  IElementType TRAPGE_INSTRUCTION = new M68kCompositeElementType("TRAPGE_INSTRUCTION");
+  IElementType TRAPGT_INSTRUCTION = new M68kCompositeElementType("TRAPGT_INSTRUCTION");
+  IElementType TRAPHI_INSTRUCTION = new M68kCompositeElementType("TRAPHI_INSTRUCTION");
+  IElementType TRAPHS_INSTRUCTION = new M68kCompositeElementType("TRAPHS_INSTRUCTION");
+  IElementType TRAPLE_INSTRUCTION = new M68kCompositeElementType("TRAPLE_INSTRUCTION");
+  IElementType TRAPLO_INSTRUCTION = new M68kCompositeElementType("TRAPLO_INSTRUCTION");
+  IElementType TRAPLS_INSTRUCTION = new M68kCompositeElementType("TRAPLS_INSTRUCTION");
+  IElementType TRAPLT_INSTRUCTION = new M68kCompositeElementType("TRAPLT_INSTRUCTION");
+  IElementType TRAPMI_INSTRUCTION = new M68kCompositeElementType("TRAPMI_INSTRUCTION");
+  IElementType TRAPNE_INSTRUCTION = new M68kCompositeElementType("TRAPNE_INSTRUCTION");
+  IElementType TRAPPL_INSTRUCTION = new M68kCompositeElementType("TRAPPL_INSTRUCTION");
+  IElementType TRAPT_INSTRUCTION = new M68kCompositeElementType("TRAPT_INSTRUCTION");
+  IElementType TRAPVC_INSTRUCTION = new M68kCompositeElementType("TRAPVC_INSTRUCTION");
+  IElementType TRAPVS_INSTRUCTION = new M68kCompositeElementType("TRAPVS_INSTRUCTION");
   IElementType TRAPV_INSTRUCTION = new M68kCompositeElementType("TRAPV_INSTRUCTION");
   IElementType TRAP_INSTRUCTION = new M68kCompositeElementType("TRAP_INSTRUCTION");
   IElementType TST_INSTRUCTION = new M68kCompositeElementType("TST_INSTRUCTION");
@@ -1237,6 +1255,60 @@ public interface M68kTypes {
       }
       else if (type == TEXT_DIRECTIVE) {
         return new M68kTextDirectiveImpl(node);
+      }
+      else if (type == TRAPCC_INSTRUCTION) {
+        return new M68kTrapccInstructionImpl(node);
+      }
+      else if (type == TRAPCS_INSTRUCTION) {
+        return new M68kTrapcsInstructionImpl(node);
+      }
+      else if (type == TRAPEQ_INSTRUCTION) {
+        return new M68kTrapeqInstructionImpl(node);
+      }
+      else if (type == TRAPF_INSTRUCTION) {
+        return new M68kTrapfInstructionImpl(node);
+      }
+      else if (type == TRAPGE_INSTRUCTION) {
+        return new M68kTrapgeInstructionImpl(node);
+      }
+      else if (type == TRAPGT_INSTRUCTION) {
+        return new M68kTrapgtInstructionImpl(node);
+      }
+      else if (type == TRAPHI_INSTRUCTION) {
+        return new M68kTraphiInstructionImpl(node);
+      }
+      else if (type == TRAPHS_INSTRUCTION) {
+        return new M68kTraphsInstructionImpl(node);
+      }
+      else if (type == TRAPLE_INSTRUCTION) {
+        return new M68kTrapleInstructionImpl(node);
+      }
+      else if (type == TRAPLO_INSTRUCTION) {
+        return new M68kTraploInstructionImpl(node);
+      }
+      else if (type == TRAPLS_INSTRUCTION) {
+        return new M68kTraplsInstructionImpl(node);
+      }
+      else if (type == TRAPLT_INSTRUCTION) {
+        return new M68kTrapltInstructionImpl(node);
+      }
+      else if (type == TRAPMI_INSTRUCTION) {
+        return new M68kTrapmiInstructionImpl(node);
+      }
+      else if (type == TRAPNE_INSTRUCTION) {
+        return new M68kTrapneInstructionImpl(node);
+      }
+      else if (type == TRAPPL_INSTRUCTION) {
+        return new M68kTrapplInstructionImpl(node);
+      }
+      else if (type == TRAPT_INSTRUCTION) {
+        return new M68kTraptInstructionImpl(node);
+      }
+      else if (type == TRAPVC_INSTRUCTION) {
+        return new M68kTrapvcInstructionImpl(node);
+      }
+      else if (type == TRAPVS_INSTRUCTION) {
+        return new M68kTrapvsInstructionImpl(node);
       }
       else if (type == TRAPV_INSTRUCTION) {
         return new M68kTrapvInstructionImpl(node);

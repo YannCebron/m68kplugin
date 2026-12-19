@@ -6,6 +6,7 @@
 
 - MC68020+/CPU32 instructions:
   - `EXTB`
+  - Conditional trap instructions (`TRAPcc` family)
 - MC68020 instruction:
   - `RTM`
 
