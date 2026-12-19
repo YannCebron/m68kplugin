@@ -1,5 +1,29 @@
 # Requirements
 
+### Status
+
+**Group 1 — Fixed:**
+- [x] `extb`
+- [x] `rtm`
+- [x] `trapcc`
+- [x] `trapcs`
+- [x] `traphi`
+- [x] `traphs`
+- [x] `trapls`
+- [x] `traplo`
+- [x] `trapeq`
+- [x] `trapne`
+- [x] `trapvc`
+- [x] `trapvs`
+- [x] `trappl`
+- [x] `trapmi`
+- [x] `trapge`
+- [x] `traplt`
+- [x] `trapgt`
+- [x] `traple`
+- [x] `trapt`
+- [x] `trapf`
+
 ### Overview
 
 Implement parser support for all MC68020-specific instructions currently missing from the plugin. The plugin currently supports MC68000/MC68010 and CPU32 instructions, but lacks the MC68020-only opcodes. Each instruction needs a lexer token, a BNF grammar rule, and parser tests. The goal is to eliminate false-positive "Cannot resolve macro" errors when these instructions appear in source files.
@@ -31,28 +55,28 @@ The following instructions are unique to MC68020 and later (not in MC68000/MC680
 | `rtm` | Return from trap monitor | `rtm Rn` (any register) | Trivial |
 | `jra` | Jump register | `jra operand_control` | Simple |
 | `jbsr` | Jump to subroutine register | `jbsr operand_control` | Simple |
-| `trapcc` | Trap carry clear | `trapcc [#vector]` | Trivial |
-| `trapcs` | Trap carry set | `trapcs [#vector]` | Trivial |
-| `traphi` | Trap high | `traphi [#vector]` | Trivial |
-| `traphs` | Trap high same | `traphs [#vector]` | Trivial |
-| `trapls` | Trap low same | `trapls [#vector]` | Trivial |
-| `traplo` | Trap low | `traplo [#vector]` | Trivial |
-| `trapeq` | Trap equal | `trapeq [#vector]` | Trivial |
-| `trapne` | Trap not equal | `trapne [#vector]` | Trivial |
-| `trapvc` | Trap overflow clear | `trapvc [#vector]` | Trivial |
-| `trapvs` | Trap overflow set | `trapvs [#vector]` | Trivial |
-| `trappl` | Trap plus | `trappl [#vector]` | Trivial |
-| `trapmi` | Trap minus | `trapmi [#vector]` | Trivial |
-| `trapge` | Trap greater equal | `trapge [#vector]` | Trivial |
-| `traplt` | Trap less than | `traplt [#vector]` | Trivial |
-| `trapgt` | Trap greater than | `trapgt [#vector]` | Trivial |
-| `traple` | Trap less equal | `traple [#vector]` | Trivial |
-| `trapt` | Trap true | `trapt [#vector]` | Trivial |
-| `trapf` | Trap false | `trapf [#vector]` | Trivial |
+| `trapcc` | Trap carry clear | `trapcc` or `trapcc.w #data` or `trapcc.l #data` | Trivial |
+| `trapcs` | Trap carry set | `trapcs` or `trapcs.w #data` or `trapcs.l #data` | Trivial |
+| `traphi` | Trap high | `traphi` or `traphi.w #data` or `traphi.l #data` | Trivial |
+| `traphs` | Trap high same | `traphs` or `traphs.w #data` or `traphs.l #data` | Trivial |
+| `trapls` | Trap low same | `trapls` or `trapls.w #data` or `trapls.l #data` | Trivial |
+| `traplo` | Trap low | `traplo` or `traplo.w #data` or `traplo.l #data` | Trivial |
+| `trapeq` | Trap equal | `trapeq` or `trapeq.w #data` or `trapeq.l #data` | Trivial |
+| `trapne` | Trap not equal | `trapne` or `trapne.w #data` or `trapne.l #data` | Trivial |
+| `trapvc` | Trap overflow clear | `trapvc` or `trapvc.w #data` or `trapvc.l #data` | Trivial |
+| `trapvs` | Trap overflow set | `trapvs` or `trapvs.w #data` or `trapvs.l #data` | Trivial |
+| `trappl` | Trap plus | `trappl` or `trappl.w #data` or `trappl.l #data` | Trivial |
+| `trapmi` | Trap minus | `trapmi` or `trapmi.w #data` or `trapmi.l #data` | Trivial |
+| `trapge` | Trap greater equal | `trapge` or `trapge.w #data` or `trapge.l #data` | Trivial |
+| `traplt` | Trap less than | `traplt` or `traplt.w #data` or `traplt.l #data` | Trivial |
+| `trapgt` | Trap greater than | `trapgt` or `trapgt.w #data` or `trapgt.l #data` | Trivial |
+| `traple` | Trap less equal | `traple` or `traple.w #data` or `traple.l #data` | Trivial |
+| `trapt` | Trap true | `trapt` or `trapt.w #data` or `trapt.l #data` | Trivial |
+| `trapf` | Trap false | `trapf` or `trapf.w #data` or `trapf.l #data` | Trivial |
 
 ### Sorting by Complexity (Ascending)
 
-**Group 1 — Trivial (no operands or single register):** `extb`, `rtm`, `trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`
+**Group 1 — Trivial (no operand, register, or optional immediate):** `extb`, `rtm`, `trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`
 
 **Group 2 — Simple (existing operand types):** `divsl`, `divul`, `pack`, `unpk`, `jra`, `jbsr`, `callm`
 
@@ -135,7 +159,7 @@ The plugin uses:
 - **`chk2`/`cmp2` use control operand + any register**: Verified from vasm — operand types `CT` (control) and `R_` (any register). The `CT` type includes immediate, so syntax is `chk2 #immediate, Dn` or `chk2 #immediate, An`.
 - **`callm` uses quick + control operand**: Verified from vasm — `callm #quick, control_operand`.
 - **`rtm` uses any register**: Verified from vasm — `rtm Dn` or `rtm An`, NOT a special register.
-- **Trap condition codes**: The 18 `trap*` variants share the same syntax pattern: optional immediate vector (`adm_quick?`).
+- **Trap condition codes**: The 18 `trap*` variants accept no operand or an explicitly sized word or long immediate (`data_size_word_long adm_imm`). An immediate without an instruction size suffix is not accepted.
 - **`jra`/`jbsr`**: Accept `operand_control` (same as `jmp`/`jsr`). Base register mode (`BR`) is a 68020+ extension but covered by `operand_control` for parsing purposes.
 
 ### Proposed Changes
@@ -146,11 +170,10 @@ The plugin uses:
 
 **`rtm`**: `rtm_instruction ::= RTM adm_rrd` — any data or address register
 
-**Trap condition codes** (18 instructions): All share the same pattern:
-`trapcc_instruction ::= TRAPCC adm_quick?`
-`trapcs_instruction ::= TRAPCS adm_quick?`
-... and so on for all 18 variants (`trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`).
-Mirrors `trap_instruction` but with optional vector.
+**Trap condition codes** (18 instructions): All share the same optional suffix:
+`private trap_condition_tail ::= (data_size_word_long adm_imm)?`
+
+Each variant accepts no operand, an explicitly sized word immediate (for example, `trapcc.w #data`), or an explicitly sized long immediate (for example, `trapcc.l #data`). An immediate without an instruction size suffix is not accepted.
 
 #### Group 2 — Simple Instructions (existing operand types)
 
@@ -212,12 +235,12 @@ The `operand_bit_field_src` rule covers vasm operand type `BS` (control or data 
 # Delivery Steps
 
 ###   Step 1: Group 1: Trivial instructions (extb, rtm, and trap condition codes)
-Add lexer tokens, BNF rules, and tests for `extb`, `rtm`, and all 18 trap condition code variants (`trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`). These have the simplest syntax.
+Completed: lexer tokens, BNF rules, and parser tests cover `extb`, `rtm`, and all 18 trap condition code variants (`trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`).
 
 - Add `EXTB`, `RTM`, and 18 `TRAP*` tokens to `M68kTokenTypes.java`
-- Add lexer rules in `_M68kLexer.flex` (transition to `AFTER_OPERAND` for `extb`, `rtm`; `AFTER_OPERAND` for trap variants)
+- Add lexer rules in `_M68kLexer.flex` (`extb` and trap variants transition to `AFTER_INSTRUCTION`; `rtm` transitions to `IN_OPERAND`)
 - Add BNF rules: `extb_instruction`, `rtm_instruction`, and 18 `trap*_instruction` rules
-- Add to `misc_instructions` choice rule in BNF
+- Add to the appropriate instruction choice rules in BNF
 - Add test files in `testData/parser/miscInstructions/`
 
 ###   Step 2: Group 2: Simple instructions (existing operand types)
