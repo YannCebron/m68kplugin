@@ -8,13 +8,21 @@ params:
 
 # Adding a new M68k mnemonic or directive
 
+## Shared requirements
+
+Before consulting domain-specific sources, follow `.junie/AGENTS.md` to locate configured local authoritative sources. Before navigating to vasm source files, read `.junie/vasm-knowledgebase.md` and verify relevant facts against the actual vasm sources.
+
+After modifying `src/grammar/_M68kLexer.flex`, regenerate the lexer with `./gradlew generateLexer` as required by `.junie/AGENTS.md`.
+
+Before finishing either workflow, review `docs/known_issues.md` and `docs/plan.md` as required by `.junie/AGENTS.md`, and update them if needed. When generating a commit message, use a concise subject and add a brief scope line only when useful. Follow `.junie/AGENTS.md` for the required co-author trailer.
+
 ## Required final verification gate
 
 After all implementation steps, run relevant focused tests for registry, token, lexer, parser, and PSI behavior. Do not limit this round to only the new or changed test methods.
 
-Then run all required test tasks. Follow `.junie/AGENTS.md` for the module-specific Gradle commands.
+Then run the full test suite for every module with tests. Use `.junie/AGENTS.md` for the module-specific Gradle commands. Base the result on test runs from this task, not on existing reports.
 
-Do not report that all steps succeeded until all required test tasks pass. If a test fails, investigate and fix the cause, rerun the affected focused tests, and run all required test tasks again.
+Do not report that all steps succeeded until all module test suites pass. If a test fails, investigate and fix the cause, rerun the affected focused tests, and run all module test suites again.
 
 ## Check first: no modified related files
 
@@ -34,11 +42,11 @@ If the new mnemonic requires a CPU not yet present in `M68kCpu`, stop and ask th
 
 Present the mnemonic's syntax and registry entries so the user can confirm the scope.
 
-**Mnemonic syntax:** Consult the M68000 PRM (`m68000-prm`). Quote the syntax line(s) verbatim with page number. Quote each form, supported CPU(s), privilege level, condition code effects, and operand constraints. Do not paraphrase — quote the source directly.
+**Mnemonic syntax:** Consult the M68000 PRM (`m68000-prm`). Quote each syntax line verbatim with its page number. For each form, report the supported CPUs, privilege level, condition-code effects, and operand constraints, quoting the PRM where it states them. If the cited entry does not specify a detail, say so; do not infer it or imply that the PRM states it.
 
-**Registry entries:** Look up the mnemonic in the vasm sources (`vasm`) at `cpus/m68k/opcodes.h`. Show only raw lines for supported CPUs. The data size field (e.g., `L` = long-only, `BWL` = byte/word/long) determines the BNF `data_size_*?` prefix.
+**Registry entries:** Look up the mnemonic in the vasm sources (`vasm`) at `cpus/m68k/opcodes.h`. Show the raw lines relevant to the requested form and CPUs supported by the project. Identify any vasm entries for CPUs the project does not support for this mnemonic; do not silently omit them. The data-size and operand fields inform the candidate BNF size prefix and operand pattern; confirm the instruction's documented forms against the PRM.
 
-**Related existing instructions:** Search the BNF for similar instructions (e.g., `ext` for `extb`) to verify expected data size and operand patterns. Use only to verify registry data — authoritative sources are the single source of truth.
+**Related existing instructions:** Search the BNF for similar instructions to find project implementation patterns, such as reusable size and operand rules. Use the BNF only to guide the implementation; it does not establish instruction semantics or override the PRM and vasm sources. Investigate any mismatch between sources before proceeding.
 
 Check how many types are missing using the following steps. Each missing entry requires multi-layer changes. If many are missing, inform the user about the scale. Suggest concrete mnemonics from the vasm sources that share the same missing types and are supported on the same or lower CPU version. Do not suggest mnemonics for unsupported CPUs. Present a numbered list. If none share missing types, explain why. Ask the user to select an alternative or confirm proceeding.
 
@@ -54,14 +62,14 @@ Run `M68kTokenTest` to verify the new token is registered in exactly one group w
 
 ### Step 3: Add the lexer token
 
-In `src/grammar/_M68kLexer.flex`, add a rule in the `<IN_INSTRUCTION>` state matching the mnemonic keyword. Refer to the existing rules and comments explaining the four possible state transitions:
+In `src/grammar/_M68kLexer.flex`, add a rule in the `<IN_INSTRUCTION>` state matching the mnemonic keyword. Choose its next state from the rule's syntax and follow a similar existing rule:
 
-- `AFTER_INSTRUCTION` — if the instruction extends `M68kDataSized` (has `{DATA_SIZE}?` suffix and calls `pushbackDataSizeIfPresent()`)
-- `IN_OPERAND` — if the instruction takes one or more operands but no optional data size
-- `STRING_DIRECTIVE` — if the first operand is a string
-- `AFTER_OPERAND` — if the instruction takes no operands
+- `AFTER_INSTRUCTION` — if the BNF instruction rule extends `data_sized`; match the optional `{DATA_SIZE}?` suffix and call `pushbackDataSizeIfPresent()`
+- `IN_OPERAND` — if the instruction takes one or more operands, has no optional data size, and is not a string directive
+- `STRING_DIRECTIVE` — if the directive's first operand is a string
+- `AFTER_OPERAND` — if the instruction or directive takes no operands
 
-Examples with optional data size: `move`, `add`, `tst`. Examples without: `nop`, `rts`, `jsr`. Place the new rule alphabetically.
+Examples with optional data size: `move`, `add`, `tst`. Examples without optional data size: `nop`, `rts`, `jsr`. Place the new rule alphabetically.
 
 ### Step 4: Check for missing types
 
@@ -109,17 +117,13 @@ The generator produces the `M68kMnemonicRegistry` constructor — do not edit it
 
 1. **Add runtime data placeholders.** Add entries in `tests/com/yanncebron/m68kplugin/lang/psi/M68kMnemonicRegistryRuntimeData.txt`. Add one entry per operand combination. The file's header documents the format. Line 1 values map to vasm `opcodes.h`. Line 2 you must fill in manually; use `-` for unknown values.
 
-2. Update the hardcoded expected counts in `M68kMnemonicRegistryGeneratorTest`.
+2. Update the hardcoded expected counts in the registry generator test.
 
-3. Run the test via Gradle:
-   ```
-   M68kMnemonicRegistryGeneratorTest=1 ./gradlew :test --tests "com.yanncebron.m68kplugin.lang.psi.M68kMnemonicRegistryGeneratorTest.testGenerateMnemonicRegistryData"
-   ```
-   The test writes to `System.out`, captured in `build/test-results/test/TEST-com.yanncebron.m68kplugin.lang.psi.M68kMnemonicRegistryGeneratorTest.xml`. Open that XML file and extract the content from the `<system-out>` element.
+3. Run the focused registry generator test via Gradle, using the current test identifier and module command guidance in `.junie/AGENTS.md`. Confirm from this invocation's output that the test ran and passed; do not treat an existing test report as evidence of the current run.
 
-4. Use `search_replace` on `M68kMnemonicRegistry.java` to replace the constructor body. Search from the first `create()` call to the line before `registry = ...`, and replace with the extracted output. Do not write to a temporary file — pass the extracted content directly to the replace parameter.
+4. Read the test report produced by the successful current run and extract the generated content from its `<system-out>` element. Confirm the report contains the expected test case and output. If the report is missing, stale, or does not contain the output, do not use it; investigate and rerun the test. Replace only the generated constructor entries in `M68kMnemonicRegistry.java` with this output, preserving the surrounding code.
 
-5. Update the hardcoded expected values in `M68kMnemonicRegistryTest`.
+5. Update the hardcoded expected values in the registry tests.
 
 For new mnemonics, do not add a per-mnemonic case to `M68kMnemonicRegistryTest` when the registry entry is straightforward. Add one only when the registry data is complex or non-obvious.
 
@@ -131,13 +135,9 @@ Follow `.junie/AGENTS.md` — manual IDE step, then remove duplicates.
 
 This step requires the mnemonic registry and parser to be regenerated.
 
-1. Run the test via Gradle:
-   ```
-   MnemonicGeneratedParserDataTest=1 ./gradlew :test --tests "com.yanncebron.m68kplugin.parser.MnemonicGeneratedParserDataTest.testGenerateAndParseAllInstructions"
-   ```
-   The test writes to `System.out`, captured in `build/test-results/test/TEST-com.yanncebron.m68kplugin.parser.MnemonicGeneratedParserDataTest.xml`. Open that XML file and extract the content from the `<system-out>` element.
-2. Verify the extracted output contains the new mnemonic variants. If missing, regenerate the registry and parser first.
-3. Open `testData/sanity/AllInstructionsParsing.s` in the editor and replace its entire content with the extracted output. You must use the editor to write this file — never use `cp`, `bash`, or any shell command. The output includes `* M68kMnemonic{...}` metadata lines, `*` separator lines (rows of asterisks), and instruction variant lines — preserve all lines without stripping or modifying any content. The output looks like:
+1. Run the focused all-instructions parsing-data test via Gradle, using the current test identifier and module command guidance in `.junie/AGENTS.md`. Confirm from this invocation's output that the test ran and passed; do not treat an existing test report as evidence of the current run.
+2. Read the test report produced by the successful current run and extract the generated content from its `<system-out>` element. Confirm the report contains the expected test case and output. If the report is missing, stale, or does not contain the output, do not use it; investigate and rerun the test. Verify the output contains the new mnemonic variants. If they are missing, regenerate the registry and parser first.
+3. Open `testData/sanity/AllInstructionsParsing.s` in the editor and replace its entire content with the verified output. You must use the editor to write this file — never use `cp`, `bash`, or any shell command. The output includes `* M68kMnemonic{...}` metadata lines, `*` separator lines (rows of asterisks), and instruction variant lines — preserve all lines without stripping or modifying any content. The output looks like:
 
 ```
 ****************************************************************
@@ -160,9 +160,9 @@ Test data files go in `testData/parser/` under a subdirectory matching your test
 
 ### Step 10: Verify inspections
 
-Existing inspections operate on PSI element types, not on specific mnemonics, so they automatically cover new instructions. Run the inspection tests to confirm no regression.
+Check whether existing inspections cover the new instruction, including any mnemonic-specific filters or assumptions. Run the relevant inspection tests to confirm coverage.
 
-Research whether the new mnemonic warrants a new inspection. If the instruction has unique constraints not covered by existing inspections, propose one following the existing pattern in `src/com/yanncebron/m68kplugin/inspections/`, register it in `plugin.xml`, and add corresponding tests.
+Add a new inspection only if the instruction has a unique constraint that existing inspections cannot validate. Follow the pattern in `src/com/yanncebron/m68kplugin/inspections/`, register it in `plugin.xml`, and add corresponding tests.
 
 ### Step 11: Update spell checker dictionary
 
@@ -198,7 +198,7 @@ Run a fact-check against all authoritative sources. Verify the lexer token, BNF 
 
 Add a succinct note to `CHANGELOG.md` under `## Unreleased`. If the 68000 does not support the instruction, mention the minimum CPU.
 
-1. **Generate a commit message.** Output a concise commit message mentioning the added mnemonic and key changed files.
+1. **Generate a commit message** following the shared requirements above.
 2. **Ask the user to verify.** Explicitly ask the user to verify everything in a test IDE instance before committing. Wait for confirmation.
 
 ### Step 16: Suggest related missing mnemonics
@@ -302,7 +302,7 @@ Run a fact-check against all authoritative sources. Verify the lexer token, BNF 
 
 Add a succinct note to `CHANGELOG.md` under `## Unreleased`.
 
-1. **Generate a commit message.** Output a concise commit message mentioning the added directive and key changed files.
+1. **Generate a commit message** following the shared requirements above.
 2. **Ask the user to verify.** Explicitly ask the user to verify everything in a test IDE instance before committing. Wait for confirmation.
 
 ### Step 15: Suggest related missing directives
