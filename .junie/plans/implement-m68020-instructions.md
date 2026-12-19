@@ -24,6 +24,31 @@
 - [x] `trapt`
 - [x] `trapf`
 
+**Group 2 — Partially fixed:**
+- [x] `divsl`
+- [x] `divul`
+- [ ] `pack`
+- [ ] `unpk`
+- [ ] `jra`
+- [ ] `jbsr`
+- [ ] `callm`
+
+**Group 3 — Not started:**
+- [ ] `cas`
+- [ ] `cas2`
+- [ ] `chk2`
+- [ ] `cmp2`
+
+**Group 4 — Not started:**
+- [ ] `bfchg`
+- [ ] `bfclr`
+- [ ] `bftst`
+- [ ] `bfset`
+- [ ] `bfexts`
+- [ ] `bfextu`
+- [ ] `bfffo`
+- [ ] `bfins`
+
 ### Overview
 
 Implement parser support for all MC68020-specific instructions currently missing from the plugin. The plugin currently supports MC68000/MC68010 and CPU32 instructions, but lacks the MC68020-only opcodes. Each instruction needs a lexer token, a BNF grammar rule, and parser tests. The goal is to eliminate false-positive "Cannot resolve macro" errors when these instructions appear in source files.
@@ -244,7 +269,7 @@ Completed: lexer tokens, BNF rules, and parser tests cover `extb`, `rtm`, and al
 - Add test files in `testData/parser/miscInstructions/`
 
 ###   Step 2: Group 2: Simple instructions (existing operand types)
-Implemented `divsl` and `divul` with optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. Add `pack`, `unpk`, `jra`, `jbsr`, and `callm` next.
+Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. Add `pack`, `unpk`, `jra`, `jbsr`, and `callm` next.
 
 - Add `PACK`, `UNPK`, `JRA`, `JBSR`, `CALLM` tokens to `M68kTokenTypes.java`
 - Add lexer rules in `_M68kLexer.flex`
@@ -253,7 +278,7 @@ Implemented `divsl` and `divul` with optional `.L`, `Dr:Dq`, and deprecated `Dn`
 - Add test files
 
 ###   Step 3: Group 3: Moderate instructions (multiple operands)
-Add `cas`, `cas2`, `chk2`, and `cmp2`. These use multiple operands with existing types.
+Not started. Add `cas`, `cas2`, `chk2`, and `cmp2`. These use multiple operands with existing types.
 
 - Add `CAS`, `CAS2`, `CHK2`, `CMP2` tokens to `M68kTokenTypes.java`
 - Add lexer rules in `_M68kLexer.flex`
@@ -263,7 +288,7 @@ Add `cas`, `cas2`, `chk2`, and `cmp2`. These use multiple operands with existing
 - Add test files
 
 ###   Step 4: Group 4: Complex instructions (bit field addressing mode)
-Add the bit field addressing mode and all 8 bit field instructions (`bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, `bfins`). This requires new lexer tokens and BNF rules.
+Not started. Add the bit field addressing mode and all 8 bit field instructions (`bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, `bfins`). This requires new lexer tokens and BNF rules.
 
 - Add `L_BRACE` and `R_BRACE` tokens to `M68kTokenTypes.java`
 - Add lexer rules for `{` and `}` in `_M68kLexer.flex`
@@ -272,5 +297,3 @@ Add the bit field addressing mode and all 8 bit field instructions (`bfchg`, `bf
 - Add 8 bit field instruction rules
 - Add test files in `testData/parser/bitInstructions/`
 
-###   Step 5: Finalize: Update documentation and verify
-Update `docs/known_issues.md` to remove implemented instructions, regenerate the parser, run all tests, and verify no regressions.
