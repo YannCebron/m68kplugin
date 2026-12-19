@@ -82,6 +82,10 @@ The mnemonic registry supports only instructions with up to two operands. If the
 
 If the new mnemonic requires a CPU not yet present in `M68kCpu`, stop and ask the user to confirm. Adding a new CPU group requires changes to `M68kCpu`, `M68kMnemonicsBrowserPane`, `M68kDocsGeneratorUtil`, and all related classes. If confirmed, add the new CPU group following the existing pattern, then continue.
 
+## Check first: changes to M68kDataSize
+
+If the work appears to require modifying `api/psi-api/src/main/java/com/yanncebron/m68kplugin/lang/psi/M68kDataSize.java`, stop before editing and ask the user for explicit confirmation. Do not modify the file unless the user confirms.
+
 ## Adding a new instruction mnemonic
 
 ### Step 1: Verify the scope of work
