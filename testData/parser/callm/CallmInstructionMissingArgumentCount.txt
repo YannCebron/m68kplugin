@@ -1,0 +1,13 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kCallmInstructionImpl(CALLM_INSTRUCTION)
+    PsiElement(callm)('callm')
+    PsiErrorElement:<Quick #Imm> expected, got ','
+      <empty list>
+    PsiWhiteSpace(' ')
+    PsiElement(,)(',')
+    M68kAdmAriImpl(ADM_ARI)
+      PsiElement(()('(')
+      M68kAdmArdImpl(ADM_ARD)
+        PsiElement(An)('a0')
+      PsiElement())(')')

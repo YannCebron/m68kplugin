@@ -129,6 +129,15 @@ public class M68kConstantExpressionInspectionTest extends BasePlatformTestCase {
       """);
   }
 
+  public void testCallmArgumentCount() {
+    doTest("""
+        callm #0,(a0)
+        callm #255,(a0)
+        callm #<error descr="Operand value out of range: -1 (valid: 0..255)">-1</error>,(a0)
+        callm #<error descr="Operand value out of range: 256 (valid: 0..255)">256</error>,(a0)
+      """);
+  }
+
   public void testDirectives() {
     doTest("""
         rept 1

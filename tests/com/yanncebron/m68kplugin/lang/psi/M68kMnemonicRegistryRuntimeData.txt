@@ -185,6 +185,9 @@ PRIVILEGED, TRAP,       AAAAA,  ?????
 "bkpt",     {QI},       UNS,    m68010up
 -,          TRAP
 
+"callm",    {QI,CT},    UNS,    m68020
+-,          JUMP
+
 "chk",      {DA,D_},    W,      m68000up
 -,          TRAP,       -*UUU
 "chk",      {DA,D_},    L,      m68020up

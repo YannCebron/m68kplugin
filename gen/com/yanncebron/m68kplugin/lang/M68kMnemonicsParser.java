@@ -1186,6 +1186,22 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // CALLM adm_quick COMMA operand_control
+  public static boolean callm_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "callm_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", CALLM)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, CALLM_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, CALLM);
+    p = r; // pin = 1
+    r = r && report_error_(b, adm_quick(b, l + 1));
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && operand_control(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
   // CHK data_size_word_long? operand_data COMMA adm_drd
   public static boolean chk_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "chk_instruction")) return false;
@@ -2251,7 +2267,8 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // divsl_instruction |
+  // callm_instruction |
+  //                                 divsl_instruction |
   //                                 divul_instruction |
   //                                 rtm_instruction |
   //                                 trapcc_instruction |
@@ -2275,7 +2292,8 @@ public class M68kMnemonicsParser {
   static boolean m68020_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "m68020_instructions")) return false;
     boolean r;
-    r = divsl_instruction(b, l + 1);
+    r = callm_instruction(b, l + 1);
+    if (!r) r = divsl_instruction(b, l + 1);
     if (!r) r = divul_instruction(b, l + 1);
     if (!r) r = rtm_instruction(b, l + 1);
     if (!r) r = trapcc_instruction(b, l + 1);

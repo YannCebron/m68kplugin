@@ -132,6 +132,7 @@ public final class M68kTokenGroups {
     BSET,
     BSR,
     BTST,
+    CALLM,
     CHK,
     CLR,
     CMP,

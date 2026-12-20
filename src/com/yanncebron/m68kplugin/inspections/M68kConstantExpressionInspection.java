@@ -88,6 +88,11 @@ final class M68kConstantExpressionInspection extends LocalInspectionTool {
     }
 
     @Override
+    public void visitCallmInstruction(@NotNull M68kCallmInstruction o) {
+      checkNumberRangeAdmQuick(o.getAdmQuick(), 0, 255);
+    }
+
+    @Override
     public void visitStopInstruction(@NotNull M68kStopInstruction o) {
       checkNumberRangeAdmQuick(o.getAdmQuick(), 0, 65535);
     }

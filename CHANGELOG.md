@@ -8,7 +8,8 @@
   - `DIVSL`/`DIVUL`
   - `EXTB`
   - Conditional trap instructions (`TRAPcc` family)
-- MC68020 instruction:
+- MC68020 instructions:
+  - `CALLM`
   - `RTM`
 
 ### Changed

@@ -756,6 +756,14 @@ public final class M68kMnemonicRegistry {
       .controlFlow(M68kMnemonic.ControlFlow.TRAP)
       .build();
 
+// CALLM -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.CALLM)
+      .first(QUICK_IMMEDIATE).second(CONTROL)
+      .cpus(EnumSet.of(M68kCpu.M_68020))
+      .controlFlow(M68kMnemonic.ControlFlow.JUMP)
+      .build();
+
 // CHK -------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.CHK).dataSizes(GROUP_W)

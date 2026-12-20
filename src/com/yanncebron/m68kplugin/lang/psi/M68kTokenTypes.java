@@ -77,6 +77,7 @@ public final class M68kTokenTypes {
   public static final IElementType BTST = new M68kTokenType("btst");
   public static final IElementType BVC = new M68kTokenType("bvc");
   public static final IElementType BVS = new M68kTokenType("bvs");
+  public static final IElementType CALLM = new M68kTokenType("callm");
   public static final IElementType CCR = new M68kTokenType("ccr");
   public static final IElementType CHK = new M68kTokenType("chk");
   public static final IElementType CLR = new M68kTokenType("clr");

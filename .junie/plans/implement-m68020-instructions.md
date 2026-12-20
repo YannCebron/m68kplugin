@@ -29,7 +29,7 @@
 **Group 2a — Two operands (fits the current registry model):**
 - [x] `divsl`
 - [x] `divul`
-- [ ] `callm`
+- [x] `callm`
 - [ ] `chk2`
 - [ ] `cmp2`
 
@@ -287,8 +287,8 @@ The PRM specifies immediate or data-register offsets and widths. The parser can 
 Complete. No further work is required for `extb`, `rtm`, or the 18 `trap*` instructions.
 
 ###   Step 2: Group 2: Existing parser syntax
-Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms.
-Add the remaining eight instructions: `callm`, `jra`, `jbsr`, `pack`, `unpk`, `cas`, `chk2`, and `cmp2`.
+Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. `callm` uses an immediate argument count and a control effective address.
+Add the remaining seven instructions: `jra`, `jbsr`, `pack`, `unpk`, `cas`, `chk2`, and `cmp2`.
 
 - Add mnemonic tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
 - Add lexer rules in `_M68kLexer.flex`

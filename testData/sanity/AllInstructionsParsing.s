@@ -1149,6 +1149,24 @@ label17: bvs         label17
 
 ********************************************************************************
 
+* M68kMnemonic{callm, QUICK_IMMEDIATE, CONTROL, [UNSIZED], [M_68020], JUMP}
+         callm     #1,(a0)
+         callm     #1,42(a0)
+         callm     #1,(-42,a0)
+         callm     #1,12(a0,d0)
+         callm     #1,(12,a0,a0)
+         callm     #1,$4000
+         callm     #1,$4000.W
+         callm     #1,$4000.L
+         callm     #1,(PC)
+         callm     #1,66(PC)
+         callm     #1,(-66,PC)
+         callm     #1,66(PC,d0)
+         callm     #1,(66,PC,a0)
+
+
+********************************************************************************
+
 * M68kMnemonic{chk, DATA, DATA_REGISTER, [WORD], MC68000 Family, TRAP, -*UUU}
          chk         d0,d0
          chk.w       d0,d0
@@ -6988,6 +7006,6 @@ label36: dbvs        d0,label36
 
 * M68kMnemonic{unlk, ADDRESS_REGISTER, NONE, [UNSIZED], MC68000 Family}
          unlk      a0
-* Instructions count: 135
+* Instructions count: 136
 
-* 0/5761
+* 0/5774
