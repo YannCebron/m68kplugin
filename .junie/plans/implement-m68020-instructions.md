@@ -33,11 +33,7 @@
 - [x] `chk2`
 - [x] `cmp2`
 
-**Group 2b — One operand (fits the current registry model):**
-- [ ] `jra`
-- [ ] `jbsr`
-
-**Group 2c — Three operands (not supported by the current registry model):**
+**Group 2b — Three operands (not supported by the current registry model):**
 - [ ] `pack`
 - [ ] `unpk`
 - [ ] `cas`
@@ -63,7 +59,6 @@ Implement parser support for the remaining MC68020-family instructions and alias
 
 The forms below come from the local vasm opcode table. It also lists aliases and forms for other CPUs.
 Apollo-only forms are outside this MC68020 task. Vasm lists `BS` and `VXBF` forms for `bfchg`, `bfclr`, and `bfset`; `VXBF` for `bftst`; `BS` for `bfins`; and `NI` for `cas`.
-Vasm also lists ColdFire forms for `jra` and `jbsr`. `M68kCpu` has no ColdFire model; this plan does not add CPU metadata.
 
 | Instruction | Category | Verified vasm operand forms | Work group |
 |-------------|----------|-----------------------------|------------|
@@ -75,19 +70,17 @@ Vasm also lists ColdFire forms for `jra` and `jbsr`. `M68kCpu` has no ColdFire m
 | `bfextu` | Bit field | `BS,D_` (MC68020+); source bit field and destination Dn | Group 4 |
 | `bfffo` | Bit field | `BS,D_` (MC68020+); source bit field and destination Dn | Group 4 |
 | `bfins` | Bit field | `D_,BD` (MC68020+); source Dn and alterable bit-field destination | Group 4 |
-| `cas` | Compare swap | `D_,D_,AM` (MC68020+); byte, word, or long | Group 2c |
+| `cas` | Compare swap | `D_,D_,AM` (MC68020+); byte, word, or long | Group 2b |
 | `cas2` | Compare swap 2 | `DD,DD,CS` (MC68020+); word or long; paired register and address syntax | Group 3 |
 | `chk2` | Check 2 | `CT,R_` (MC68020+ and CPU32); byte, word, or long | Group 2a |
 | `cmp2` | Compare 2 | `CT,R_` (MC68020+ and CPU32); byte, word, or long | Group 2a |
 | `divsl` | Divide signed long | `divsl.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Group 2a |
 | `divul` | Divide unsigned long | `divul.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Group 2a |
 | `extb` | Extend byte | `extb Dn` | Group 1 |
-| `pack` | Pack | `D_,D_,QI` or `PA,PA,QI` (MC68020+); `#adjustment` | Group 2c |
-| `unpk` | Unpack | `D_,D_,QI` or `PA,PA,QI` (MC68020+); `#adjustment` | Group 2c |
+| `pack` | Pack | `D_,D_,QI` or `PA,PA,QI` (MC68020+); `#adjustment` | Group 2b |
+| `unpk` | Unpack | `D_,D_,QI` or `PA,PA,QI` (MC68020+); `#adjustment` | Group 2b |
 | `callm` | Call monitor | `QI,CT` (MC68020 only); `#data` count and control EA | Group 2a |
 | `rtm` | Return from trap monitor | `rtm Rn` (any register) | Group 1 |
-| `jra` | Branch alias | `BR` long branch (MC68020+/CPU32/ColdFire) or `CT` control EA (MC68000+/ColdFire) | Group 2b |
-| `jbsr` | Branch alias | `BR` long branch (MC68020+/CPU32/ColdFire) or `CT` control EA (MC68000+/ColdFire) | Group 2b |
 | `trapcc` | Trap carry clear | `trapcc` or `trapcc.w #data` or `trapcc.l #data` | Group 1 |
 | `trapcs` | Trap carry set | `trapcs` or `trapcs.w #data` or `trapcs.l #data` | Group 1 |
 | `traphi` | Trap high | `traphi` or `traphi.w #data` or `traphi.l #data` | Group 1 |
@@ -108,7 +101,7 @@ Vasm also lists ColdFire forms for `jra` and `jbsr`. `M68kCpu` has no ColdFire m
 | `trapf` | Trap false | `trapf` or `trapf.w #data` or `trapf.l #data` | Group 1 |
 
 Source checks: PRM pages 4-33–4-52, 4-64–4-72, 4-82–4-83, 4-156–4-157, and 4-195–4-196.
-Vasm opcode rows are in `cpus/m68k/opcodes.h:189-204`, `265-271`, `316`, `1504-1508`, `1847-1848`, and `2850-2851`.
+Vasm opcode rows are in `cpus/m68k/opcodes.h:189-204`, `265-271`, `316`, `1847-1848`, and `2850-2851`.
 Operand-mode flags are in `cpus/m68k/operands.h:245-261`; CPU models are in `cpus/m68k/cpu_models.h:9`, `22-36`, and `107-130`.
 Project CPU models are in `M68kCpu.java:30-45` and CPU groups are in `M68kCpu.java:72-83`.
 Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68020_UP` includes `AC_68080` (`M68kCpu.java:80`). Resolve this mapping before adding registry CPU metadata.
@@ -120,8 +113,7 @@ Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68
 **Group 2 — Existing parser syntax:** These rules use existing register, immediate, and effective-address productions.
 
 - **Group 2a — Two operands:** `divsl`, `divul`, `callm`, `chk2`, and `cmp2`. The current mnemonic registry supports up to two operands; parser rules for the unchecked instructions are still required.
-- **Group 2b — One operand:** `jra` and `jbsr`. These also fit the current registry model.
-- **Group 2c — Three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions, but registry support needs a separate three-operand model.
+- **Group 2b — Three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions, but registry support needs a separate three-operand model.
 
 **Group 3 — Three operands and paired operand syntax:** `cas2`.
 The parser rule needs a pair form `(Rn1):(Rn2)`. Existing parentheses, colon, and register rules can build it. Registry support also needs a three-operand model.
@@ -144,7 +136,6 @@ Remove generated PSI duplicates as specified in `.junie/AGENTS.md`.
 No new `M68kDataSize`, `M68kAddressMode`, or CPU enum entry is needed for parser-only support.
 The paired `cas2` form and bit-field suffix are BNF syntax, not new global addressing modes.
 Add MC68020 forms to the existing `m68020_instructions` choice. Keep the closed `cpu32_instructions` choice unchanged.
-Add `jra` and `jbsr` to `jump_instructions`, which is reachable from `m68000_instructions` because both have MC68000 control-EA aliases.
 
 ### Registry Scope Boundary
 
@@ -216,7 +207,6 @@ The plugin uses:
 - **Immediate names**: `adm_quick` accepts only `#expression` in this grammar. It does not check a quick-value range.
 - **`callm`**: The PRM defines an 8-bit argument count from 0 to 255 and a control effective address. Vasm lists `QI,CT`.
 - **`pack`/`unpk`**: The PRM defines a 16-bit adjustment. Vasm lists `D_,D_,QI` and `PA,PA,QI` forms.
-- **`jra`/`jbsr`**: Vasm lists a long branch form on MC68020+/CPU32 and a control-EA alias form on MC68000+.
 - **`cas`/`cas2`**: `cas` has three operands and byte, word, or long sizes. `cas2` has three paired operands and word or long sizes.
 - **`chk2`/`cmp2`**: Vasm lists `CT,R_`. `CT` excludes immediate and direct-register modes; `R_` accepts data or address registers.
 - **Bit fields**: `BD` allows Dn or alterable control EA. `BS` allows Dn or control EA. Both require a `{offset:width}` specifier.
@@ -244,10 +234,6 @@ Each variant accepts no operand, an explicitly sized word immediate (for example
 `divsl`/`divul` are already fixed. `callm` uses `CALLM adm_quick COMMA operand_control`. The PRM allows an argument count from 0 to 255. The parser does not check this range.
 
 `chk2`/`cmp2`: Each rule uses `data_size_all? operand_control COMMA adm_rrd`. The first operand is a control EA, not an immediate or direct register.
-
-**One operand (current registry model):**
-
-`jra`/`jbsr`: Each accepts a long branch target (`BR`) or a control effective address (`CT`). The first form is MC68020+/CPU32; the alias form is MC68000+.
 
 **Three operands (registry model not yet supported):**
 
@@ -288,13 +274,12 @@ Complete. No further work is required for `extb`, `rtm`, or the 18 `trap*` instr
 
 ###   Step 2: Group 2: Existing parser syntax
 Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. `callm` uses an immediate argument count and a control effective address.
-Add the remaining five instructions: `jra`, `jbsr`, `pack`, `unpk`, and `cas`.
+Add the remaining three instructions: `pack`, `unpk`, and `cas`.
 
 - Add mnemonic tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
 - Add lexer rules in `_M68kLexer.flex`
 - Add BNF rules with the verified sizes and operand forms
-- Add `jra` and `jbsr` branch-target and control-EA forms
-- Add MC68020 forms to `m68020_instructions`; add `jra` and `jbsr` to `jump_instructions`
+- Add MC68020 forms to `m68020_instructions`
 - Keep `cpu32_instructions` unchanged; `chk2` and `cmp2` also support MC68020
 - Add parser tests for each instruction and operand form
 - Add the mnemonic words to `plugin-resources/dictionaries/m68k.dic`
