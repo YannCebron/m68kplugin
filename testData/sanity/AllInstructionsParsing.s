@@ -715,12 +715,14 @@
 
 ********************************************************************************
 
-* M68kMnemonic{bcc, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, ----?}
+* M68kMnemonic{bcc, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, ----?}
 label00: bcc         label00
          bcc.s       label00
          bcc.b       label00
          bcc.w       label00
-         bcc.l       label00
+
+* M68kMnemonic{bcc, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, ----?}
+label01: bcc.l       label00
 
 
 ********************************************************************************
@@ -835,32 +837,38 @@ label00: bcc         label00
 
 ********************************************************************************
 
-* M68kMnemonic{bcs, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, ----?}
-label01: bcs         label01
-         bcs.s       label01
-         bcs.b       label01
-         bcs.w       label01
-         bcs.l       label01
+* M68kMnemonic{bcs, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, ----?}
+label02: bcs         label02
+         bcs.s       label02
+         bcs.b       label02
+         bcs.w       label02
+
+* M68kMnemonic{bcs, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, ----?}
+label03: bcs.l       label02
 
 
 ********************************************************************************
 
-* M68kMnemonic{beq, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, --?--}
-label02: beq         label02
-         beq.s       label02
-         beq.b       label02
-         beq.w       label02
-         beq.l       label02
+* M68kMnemonic{beq, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, --?--}
+label04: beq         label04
+         beq.s       label04
+         beq.b       label04
+         beq.w       label04
+
+* M68kMnemonic{beq, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, --?--}
+label05: beq.l       label04
 
 
 ********************************************************************************
 
-* M68kMnemonic{bge, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, -?-?-}
-label03: bge         label03
-         bge.s       label03
-         bge.b       label03
-         bge.w       label03
-         bge.l       label03
+* M68kMnemonic{bge, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, -?-?-}
+label06: bge         label06
+         bge.s       label06
+         bge.b       label06
+         bge.w       label06
+
+* M68kMnemonic{bge, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, -?-?-}
+label07: bge.l       label06
 
 
 ********************************************************************************
@@ -871,32 +879,38 @@ label03: bge         label03
 
 ********************************************************************************
 
-* M68kMnemonic{bgt, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, -???-}
-label04: bgt         label04
-         bgt.s       label04
-         bgt.b       label04
-         bgt.w       label04
-         bgt.l       label04
+* M68kMnemonic{bgt, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, -???-}
+label08: bgt         label08
+         bgt.s       label08
+         bgt.b       label08
+         bgt.w       label08
+
+* M68kMnemonic{bgt, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, -???-}
+label09: bgt.l       label08
 
 
 ********************************************************************************
 
-* M68kMnemonic{bhi, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, --?-?}
-label05: bhi         label05
-         bhi.s       label05
-         bhi.b       label05
-         bhi.w       label05
-         bhi.l       label05
+* M68kMnemonic{bhi, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, --?-?}
+label10: bhi         label10
+         bhi.s       label10
+         bhi.b       label10
+         bhi.w       label10
+
+* M68kMnemonic{bhi, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, --?-?}
+label11: bhi.l       label10
 
 
 ********************************************************************************
 
-* M68kMnemonic{bhs, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, ----?}
-label06: bhs         label06
-         bhs.s       label06
-         bhs.b       label06
-         bhs.w       label06
-         bhs.l       label06
+* M68kMnemonic{bhs, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, ----?}
+label12: bhs         label12
+         bhs.s       label12
+         bhs.b       label12
+         bhs.w       label12
+
+* M68kMnemonic{bhs, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, ----?}
+label13: bhs.l       label12
 
 
 ********************************************************************************
@@ -907,82 +921,98 @@ label06: bhs         label06
 
 ********************************************************************************
 
-* M68kMnemonic{ble, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, -???-}
-label07: ble         label07
-         ble.s       label07
-         ble.b       label07
-         ble.w       label07
-         ble.l       label07
+* M68kMnemonic{ble, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, -???-}
+label14: ble         label14
+         ble.s       label14
+         ble.b       label14
+         ble.w       label14
+
+* M68kMnemonic{ble, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, -???-}
+label15: ble.l       label14
 
 
 ********************************************************************************
 
-* M68kMnemonic{blo, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, ----?}
-label08: blo         label08
-         blo.s       label08
-         blo.b       label08
-         blo.w       label08
-         blo.l       label08
+* M68kMnemonic{blo, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, ----?}
+label16: blo         label16
+         blo.s       label16
+         blo.b       label16
+         blo.w       label16
+
+* M68kMnemonic{blo, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, ----?}
+label17: blo.l       label16
 
 
 ********************************************************************************
 
-* M68kMnemonic{bls, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, --?-?}
-label09: bls         label09
-         bls.s       label09
-         bls.b       label09
-         bls.w       label09
-         bls.l       label09
+* M68kMnemonic{bls, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, --?-?}
+label18: bls         label18
+         bls.s       label18
+         bls.b       label18
+         bls.w       label18
+
+* M68kMnemonic{bls, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, --?-?}
+label19: bls.l       label18
 
 
 ********************************************************************************
 
-* M68kMnemonic{blt, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, -?-?-}
-label10: blt         label10
-         blt.s       label10
-         blt.b       label10
-         blt.w       label10
-         blt.l       label10
+* M68kMnemonic{blt, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, -?-?-}
+label20: blt         label20
+         blt.s       label20
+         blt.b       label20
+         blt.w       label20
+
+* M68kMnemonic{blt, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, -?-?-}
+label21: blt.l       label20
 
 
 ********************************************************************************
 
-* M68kMnemonic{bmi, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, -?---}
-label11: bmi         label11
-         bmi.s       label11
-         bmi.b       label11
-         bmi.w       label11
-         bmi.l       label11
+* M68kMnemonic{bmi, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, -?---}
+label22: bmi         label22
+         bmi.s       label22
+         bmi.b       label22
+         bmi.w       label22
+
+* M68kMnemonic{bmi, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, -?---}
+label23: bmi.l       label22
 
 
 ********************************************************************************
 
-* M68kMnemonic{bne, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, --?--}
-label12: bne         label12
-         bne.s       label12
-         bne.b       label12
-         bne.w       label12
-         bne.l       label12
+* M68kMnemonic{bne, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, --?--}
+label24: bne         label24
+         bne.s       label24
+         bne.b       label24
+         bne.w       label24
+
+* M68kMnemonic{bne, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, --?--}
+label25: bne.l       label24
 
 
 ********************************************************************************
 
-* M68kMnemonic{bpl, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, -?---}
-label13: bpl         label13
-         bpl.s       label13
-         bpl.b       label13
-         bpl.w       label13
-         bpl.l       label13
+* M68kMnemonic{bpl, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, -?---}
+label26: bpl         label26
+         bpl.s       label26
+         bpl.b       label26
+         bpl.w       label26
+
+* M68kMnemonic{bpl, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, -?---}
+label27: bpl.l       label26
 
 
 ********************************************************************************
 
-* M68kMnemonic{bra, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH}
-label14: bra         label14
-         bra.s       label14
-         bra.b       label14
-         bra.w       label14
-         bra.l       label14
+* M68kMnemonic{bra, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH}
+label28: bra         label28
+         bra.s       label28
+         bra.b       label28
+         bra.w       label28
+
+* M68kMnemonic{bra, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH}
+label29: bra.l       label28
 
 
 ********************************************************************************
@@ -1042,12 +1072,14 @@ label14: bra         label14
 
 ********************************************************************************
 
-* M68kMnemonic{bsr, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH}
-label15: bsr         label15
-         bsr.s       label15
-         bsr.b       label15
-         bsr.w       label15
-         bsr.l       label15
+* M68kMnemonic{bsr, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH}
+label30: bsr         label30
+         bsr.s       label30
+         bsr.b       label30
+         bsr.w       label30
+
+* M68kMnemonic{bsr, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH}
+label31: bsr.l       label30
 
 
 ********************************************************************************
@@ -1129,22 +1161,26 @@ label15: bsr         label15
 
 ********************************************************************************
 
-* M68kMnemonic{bvc, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, ---?-}
-label16: bvc         label16
-         bvc.s       label16
-         bvc.b       label16
-         bvc.w       label16
-         bvc.l       label16
+* M68kMnemonic{bvc, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, ---?-}
+label32: bvc         label32
+         bvc.s       label32
+         bvc.b       label32
+         bvc.w       label32
+
+* M68kMnemonic{bvc, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, ---?-}
+label33: bvc.l       label32
 
 
 ********************************************************************************
 
-* M68kMnemonic{bvs, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD, LONGWORD], MC68000 Family, BRANCH, ---?-}
-label17: bvs         label17
-         bvs.s       label17
-         bvs.b       label17
-         bvs.w       label17
-         bvs.l       label17
+* M68kMnemonic{bvs, BRANCH_DESTINATION, NONE, [SINGLE, BYTE, WORD], MC68000 Family, BRANCH, ---?-}
+label34: bvs         label34
+         bvs.s       label34
+         bvs.b       label34
+         bvs.w       label34
+
+* M68kMnemonic{bvs, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, ---?-}
+label35: bvs.l       label34
 
 
 ********************************************************************************
@@ -1618,134 +1654,134 @@ label17: bvs         label17
 ********************************************************************************
 
 * M68kMnemonic{dbcc, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, ----?}
-label18: dbcc        d0,label18
-         dbcc.w      d0,label18
+label36: dbcc        d0,label36
+         dbcc.w      d0,label36
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbcs, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, ----?}
-label19: dbcs        d0,label19
-         dbcs.w      d0,label19
+label37: dbcs        d0,label37
+         dbcs.w      d0,label37
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbeq, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, --?--}
-label20: dbeq        d0,label20
-         dbeq.w      d0,label20
+label38: dbeq        d0,label38
+         dbeq.w      d0,label38
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbf, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -----}
-label21: dbf         d0,label21
-         dbf.w       d0,label21
+label39: dbf         d0,label39
+         dbf.w       d0,label39
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbge, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -?-?-}
-label22: dbge        d0,label22
-         dbge.w      d0,label22
+label40: dbge        d0,label40
+         dbge.w      d0,label40
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbgt, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -???-}
-label23: dbgt        d0,label23
-         dbgt.w      d0,label23
+label41: dbgt        d0,label41
+         dbgt.w      d0,label41
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbhi, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, --?-?}
-label24: dbhi        d0,label24
-         dbhi.w      d0,label24
+label42: dbhi        d0,label42
+         dbhi.w      d0,label42
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbhs, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, ----?}
-label25: dbhs        d0,label25
-         dbhs.w      d0,label25
+label43: dbhs        d0,label43
+         dbhs.w      d0,label43
 
 
 ********************************************************************************
 
 * M68kMnemonic{dble, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -???-}
-label26: dble        d0,label26
-         dble.w      d0,label26
+label44: dble        d0,label44
+         dble.w      d0,label44
 
 
 ********************************************************************************
 
 * M68kMnemonic{dblo, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, ----?}
-label27: dblo        d0,label27
-         dblo.w      d0,label27
+label45: dblo        d0,label45
+         dblo.w      d0,label45
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbls, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, --?-?}
-label28: dbls        d0,label28
-         dbls.w      d0,label28
+label46: dbls        d0,label46
+         dbls.w      d0,label46
 
 
 ********************************************************************************
 
 * M68kMnemonic{dblt, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -?-?-}
-label29: dblt        d0,label29
-         dblt.w      d0,label29
+label47: dblt        d0,label47
+         dblt.w      d0,label47
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbmi, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -?---}
-label30: dbmi        d0,label30
-         dbmi.w      d0,label30
+label48: dbmi        d0,label48
+         dbmi.w      d0,label48
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbne, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, --?--}
-label31: dbne        d0,label31
-         dbne.w      d0,label31
+label49: dbne        d0,label49
+         dbne.w      d0,label49
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbpl, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -?---}
-label32: dbpl        d0,label32
-         dbpl.w      d0,label32
+label50: dbpl        d0,label50
+         dbpl.w      d0,label50
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbra, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -----}
-label33: dbra        d0,label33
-         dbra.w      d0,label33
+label51: dbra        d0,label51
+         dbra.w      d0,label51
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbt, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, -----}
-label34: dbt         d0,label34
-         dbt.w       d0,label34
+label52: dbt         d0,label52
+         dbt.w       d0,label52
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbvc, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, ---?-}
-label35: dbvc        d0,label35
-         dbvc.w      d0,label35
+label53: dbvc        d0,label53
+         dbvc.w      d0,label53
 
 
 ********************************************************************************
 
 * M68kMnemonic{dbvs, DATA_REGISTER, DBCC_BRANCH_DESTINATION, [WORD], MC68000 Family, BRANCH, ---?-}
-label36: dbvs        d0,label36
-         dbvs.w      d0,label36
+label54: dbvs        d0,label54
+         dbvs.w      d0,label54
 
 
 ********************************************************************************
@@ -1916,6 +1952,7 @@ label36: dbvs        d0,label36
          divsl       #42.L,d0
          divsl.l     #42.L,d0
 
+
 ********************************************************************************
 
 * M68kMnemonic{divu, DATA, DATA_REGISTER, [WORD], MC68000 Family, TRAP, -***0}
@@ -2083,6 +2120,7 @@ label36: dbvs        d0,label36
          divul.l     (66,PC,a0),d0
          divul       #42.L,d0
          divul.l     #42.L,d0
+
 
 ********************************************************************************
 
@@ -7006,6 +7044,6 @@ label36: dbvs        d0,label36
 
 * M68kMnemonic{unlk, ADDRESS_REGISTER, NONE, [UNSIZED], MC68000 Family}
          unlk      a0
-* Instructions count: 136
+* Instructions count: 157
 
-* 0/5774
+* 0/5966

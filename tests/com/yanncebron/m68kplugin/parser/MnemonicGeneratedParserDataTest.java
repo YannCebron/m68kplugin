@@ -255,35 +255,36 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
     final Collection<M68kMnemonic> allMnemonics = M68kMnemonicRegistry.getInstance().findAll(type);
     assertFalse(type.toString(), allMnemonics.isEmpty());
 
-    boolean firstOperandLocalLabel =
-      M68kTokenGroups.BCC_INSTRUCTIONS.contains(type) ||
-        type == M68kTokenTypes.BRA ||
-        type == M68kTokenTypes.BSR;
-    boolean secondOperandLocalLabel = M68kTokenGroups.DBCC_INSTRUCTIONS.contains(type);
-
     Map<M68kMnemonic, List<String>> result = new LinkedHashMap<>();
     Set<OperandVariant> seenOperandVariants = new HashSet<>();
     Set<String> generatedVariants = new HashSet<>();
+    String labelName = null;
+    boolean labelDefinitionEmitted = false;
     for (M68kMnemonic mnemonic : allMnemonics) {
+      boolean firstOperandLocalLabel = requiresLocalLabel(mnemonic.firstOperand());
+      boolean secondOperandLocalLabel = requiresLocalLabel(mnemonic.secondOperand());
       boolean hasSameOperandVariant = !seenOperandVariants.add(new OperandVariant(mnemonic.firstOperand(), mnemonic.secondOperand()));
-      String labelName = "<ERROR_NOT_BRANCH>";
-      String labelOrIndent = INDENT;
-      if (firstOperandLocalLabel || secondOperandLocalLabel) {
+      String labelDefinition = null;
+      if ((firstOperandLocalLabel || secondOperandLocalLabel) && labelName == null) {
         labelName = "label" + String.format("%02d", labelCounter++);
-        labelOrIndent = labelName + ": ";
       }
-
+      if (firstOperandLocalLabel || secondOperandLocalLabel) {
+        labelDefinition = labelDefinitionEmitted ? "label" + String.format("%02d", labelCounter++) : labelName;
+        labelDefinitionEmitted = true;
+      }
       String mnemonicText = mnemonic.elementType().toString();
       List<String> variants = new SmartList<>();
 
       for (String firstText : OPERAND_TEXTS.get(mnemonic.firstOperand())) {
         for (String secondText : OPERAND_TEXTS.get(mnemonic.secondOperand())) {
           if (mnemonic.dataSizes().iterator().next() != M68kDataSize.UNSIZED && !hasSameOperandVariant && !requiresExplicitDataSize(mnemonic)) {
-            addVariant(variants, labelOrIndent, mnemonicText, firstOperandLocalLabel ? labelName : firstText, secondOperandLocalLabel ? labelName : secondText, "  ");
+            addVariant(variants, INDENT, mnemonicText, firstOperandLocalLabel ? labelName : firstText, secondOperandLocalLabel ? labelName : secondText, "  ");
           }
           for (M68kDataSize dataSize : mnemonic.dataSizes()) {
             String dataSizeText = dataSize == M68kDataSize.UNSIZED ? "" : dataSize.getText();
-            addVariant(variants, INDENT, mnemonicText, firstOperandLocalLabel ? labelName : firstText, secondOperandLocalLabel ? labelName : secondText, dataSizeText);
+            addVariant(variants, INDENT, mnemonicText,
+              firstOperandLocalLabel ? labelName : firstText,
+              secondOperandLocalLabel ? labelName : secondText, dataSizeText);
           }
 
         }
@@ -295,10 +296,18 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
         generatedVariants.addAll(variants);
       }
 
+      if (labelDefinition != null && !variants.isEmpty()) {
+        variants.set(0, labelDefinition + ": " + variants.getFirst().substring(INDENT.length()));
+      }
+
       result.put(mnemonic, variants);
     }
 
     return result;
+  }
+
+  private static boolean requiresLocalLabel(M68kOperand operand) {
+    return operand.getAddressModes().contains(M68kAddressMode.LABEL);
   }
 
   private record OperandVariant(M68kOperand firstOperand, M68kOperand secondOperand) {
