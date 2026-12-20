@@ -24,22 +24,28 @@
 - [x] `trapt`
 - [x] `trapf`
 
-**Group 2 — Partially fixed:**
+**Group 2 — Partially fixed (existing operand syntax):**
+
+**Group 2a — Two operands (fits the current registry model):**
 - [x] `divsl`
 - [x] `divul`
-- [ ] `pack`
-- [ ] `unpk`
-- [ ] `jra`
-- [ ] `jbsr`
 - [ ] `callm`
-
-**Group 3 — Not started:**
-- [ ] `cas`
-- [ ] `cas2`
 - [ ] `chk2`
 - [ ] `cmp2`
 
-**Group 4 — Not started:**
+**Group 2b — One operand (fits the current registry model):**
+- [ ] `jra`
+- [ ] `jbsr`
+
+**Group 2c — Three operands (not supported by the current registry model):**
+- [ ] `pack`
+- [ ] `unpk`
+- [ ] `cas`
+
+**Group 3 — Not started (three operands; paired register/address syntax):**
+- [ ] `cas2`
+
+**Group 4 — Not started (bit-field syntax):**
 - [ ] `bfchg`
 - [ ] `bfclr`
 - [ ] `bftst`
@@ -51,81 +57,110 @@
 
 ### Overview
 
-Implement parser support for all MC68020-specific instructions currently missing from the plugin. The plugin currently supports MC68000/MC68010 and CPU32 instructions, but lacks the MC68020-only opcodes. Each instruction needs a lexer token, a BNF grammar rule, and parser tests. The goal is to eliminate false-positive "Cannot resolve macro" errors when these instructions appear in source files.
+Implement parser support for the remaining MC68020-family instructions and aliases. The vasm table also lists MC68000 and CPU32 forms for some mnemonics. The parser recognizes syntax but does not check the selected CPU. Add a token, a reachable BNF rule, and parser tests for each new mnemonic. This work prevents false-positive "Cannot resolve macro" errors for these instructions.
 
-### Missing MC68020 Instructions (from vasm sources)
+### Instruction Forms and Work Groups (from vasm sources)
 
-The following instructions are unique to MC68020 and later (not in MC68000/MC68010):
+The forms below come from the local vasm opcode table. It also lists aliases and forms for other CPUs.
+Apollo-only forms are outside this MC68020 task. Vasm lists `BS` and `VXBF` forms for `bfchg`, `bfclr`, and `bfset`; `VXBF` for `bftst`; `BS` for `bfins`; and `NI` for `cas`.
+Vasm also lists ColdFire forms for `jra` and `jbsr`. `M68kCpu` has no ColdFire model; this plan does not add CPU metadata.
 
-| Instruction | Category | Syntax (vasm operand types) | Complexity |
-|-------------|----------|---------------------------|------------|
-| `bfchg` | Bit field | `bfchg BD` (alterable control/data + `{offset:width}`) | Complex |
-| `bfclr` | Bit field | `bfclr BD` (alterable control/data + `{offset:width}`) | Complex |
-| `bftst` | Bit field | `bftst BS` (control/data + `{offset:width}`) | Complex |
-| `bfset` | Bit field | `bfset BD` (alterable control/data + `{offset:width}`) | Complex |
-| `bfexts` | Bit field | `bfexts BS, Dn` (control/data + `{offset:width}`, Dn) | Complex |
-| `bfextu` | Bit field | `bfextu BS, Dn` (control/data + `{offset:width}`, Dn) | Complex |
-| `bfffo` | Bit field | `bfffo BS, Dn` (control/data + `{offset:width}`, Dn) | Complex |
-| `bfins` | Bit field | `bfins Dn, BD` (Dn, alterable control/data + `{offset:width}`) | Complex |
-| `cas` | Compare swap | `cas Dn, Dn, AM` (two Dn, alterable memory) | Moderate |
-| `cas2` | Compare swap 2 | `cas2 Dn, Dn, (An)` (two Dn, address register indirect) | Moderate |
-| `chk2` | Check 2 | `chk2 CT, Rn` (control operand, any register) | Moderate |
-| `cmp2` | Compare 2 | `cmp2 CT, Rn` (control operand, any register) | Moderate |
-| `divsl` | Divide signed long | `divsl.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Simple |
-| `divul` | Divide unsigned long | `divul.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Simple |
-| `extb` | Extend byte | `extb Dn` | Trivial |
-| `pack` | Pack | `pack Dn, Dn, #quick` | Simple |
-| `unpk` | Unpack | `unpk Dn, Dn, #quick` | Simple |
-| `callm` | Call monitor | `callm #quick, CT` (quick, control operand) | Simple |
-| `rtm` | Return from trap monitor | `rtm Rn` (any register) | Trivial |
-| `jra` | Jump register | `jra operand_control` | Simple |
-| `jbsr` | Jump to subroutine register | `jbsr operand_control` | Simple |
-| `trapcc` | Trap carry clear | `trapcc` or `trapcc.w #data` or `trapcc.l #data` | Trivial |
-| `trapcs` | Trap carry set | `trapcs` or `trapcs.w #data` or `trapcs.l #data` | Trivial |
-| `traphi` | Trap high | `traphi` or `traphi.w #data` or `traphi.l #data` | Trivial |
-| `traphs` | Trap high same | `traphs` or `traphs.w #data` or `traphs.l #data` | Trivial |
-| `trapls` | Trap low same | `trapls` or `trapls.w #data` or `trapls.l #data` | Trivial |
-| `traplo` | Trap low | `traplo` or `traplo.w #data` or `traplo.l #data` | Trivial |
-| `trapeq` | Trap equal | `trapeq` or `trapeq.w #data` or `trapeq.l #data` | Trivial |
-| `trapne` | Trap not equal | `trapne` or `trapne.w #data` or `trapne.l #data` | Trivial |
-| `trapvc` | Trap overflow clear | `trapvc` or `trapvc.w #data` or `trapvc.l #data` | Trivial |
-| `trapvs` | Trap overflow set | `trapvs` or `trapvs.w #data` or `trapvs.l #data` | Trivial |
-| `trappl` | Trap plus | `trappl` or `trappl.w #data` or `trappl.l #data` | Trivial |
-| `trapmi` | Trap minus | `trapmi` or `trapmi.w #data` or `trapmi.l #data` | Trivial |
-| `trapge` | Trap greater equal | `trapge` or `trapge.w #data` or `trapge.l #data` | Trivial |
-| `traplt` | Trap less than | `traplt` or `traplt.w #data` or `traplt.l #data` | Trivial |
-| `trapgt` | Trap greater than | `trapgt` or `trapgt.w #data` or `trapgt.l #data` | Trivial |
-| `traple` | Trap less equal | `traple` or `traple.w #data` or `traple.l #data` | Trivial |
-| `trapt` | Trap true | `trapt` or `trapt.w #data` or `trapt.l #data` | Trivial |
-| `trapf` | Trap false | `trapf` or `trapf.w #data` or `trapf.l #data` | Trivial |
+| Instruction | Category | Verified vasm operand forms | Work group |
+|-------------|----------|-----------------------------|------------|
+| `bfchg` | Bit field | `BD` (MC68020+); bit field on data or alterable control EA | Group 4 |
+| `bfclr` | Bit field | `BD` (MC68020+); bit field on data or alterable control EA | Group 4 |
+| `bftst` | Bit field | `BS` (MC68020+); bit field on data or control EA | Group 4 |
+| `bfset` | Bit field | `BD` (MC68020+); bit field on data or alterable control EA | Group 4 |
+| `bfexts` | Bit field | `BS,D_` (MC68020+); source bit field and destination Dn | Group 4 |
+| `bfextu` | Bit field | `BS,D_` (MC68020+); source bit field and destination Dn | Group 4 |
+| `bfffo` | Bit field | `BS,D_` (MC68020+); source bit field and destination Dn | Group 4 |
+| `bfins` | Bit field | `D_,BD` (MC68020+); source Dn and alterable bit-field destination | Group 4 |
+| `cas` | Compare swap | `D_,D_,AM` (MC68020+); byte, word, or long | Group 2c |
+| `cas2` | Compare swap 2 | `DD,DD,CS` (MC68020+); word or long; paired register and address syntax | Group 3 |
+| `chk2` | Check 2 | `CT,R_` (MC68020+ and CPU32); byte, word, or long | Group 2a |
+| `cmp2` | Compare 2 | `CT,R_` (MC68020+ and CPU32); byte, word, or long | Group 2a |
+| `divsl` | Divide signed long | `divsl.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Group 2a |
+| `divul` | Divide unsigned long | `divul.l operand_data, Dr:Dq` (deprecated `Dn` alias) | Group 2a |
+| `extb` | Extend byte | `extb Dn` | Group 1 |
+| `pack` | Pack | `D_,D_,QI` or `PA,PA,QI` (MC68020+); `#adjustment` | Group 2c |
+| `unpk` | Unpack | `D_,D_,QI` or `PA,PA,QI` (MC68020+); `#adjustment` | Group 2c |
+| `callm` | Call monitor | `QI,CT` (MC68020 only); `#data` count and control EA | Group 2a |
+| `rtm` | Return from trap monitor | `rtm Rn` (any register) | Group 1 |
+| `jra` | Branch alias | `BR` long branch (MC68020+/CPU32/ColdFire) or `CT` control EA (MC68000+/ColdFire) | Group 2b |
+| `jbsr` | Branch alias | `BR` long branch (MC68020+/CPU32/ColdFire) or `CT` control EA (MC68000+/ColdFire) | Group 2b |
+| `trapcc` | Trap carry clear | `trapcc` or `trapcc.w #data` or `trapcc.l #data` | Group 1 |
+| `trapcs` | Trap carry set | `trapcs` or `trapcs.w #data` or `trapcs.l #data` | Group 1 |
+| `traphi` | Trap high | `traphi` or `traphi.w #data` or `traphi.l #data` | Group 1 |
+| `traphs` | Trap high same | `traphs` or `traphs.w #data` or `traphs.l #data` | Group 1 |
+| `trapls` | Trap low same | `trapls` or `trapls.w #data` or `trapls.l #data` | Group 1 |
+| `traplo` | Trap low | `traplo` or `traplo.w #data` or `traplo.l #data` | Group 1 |
+| `trapeq` | Trap equal | `trapeq` or `trapeq.w #data` or `trapeq.l #data` | Group 1 |
+| `trapne` | Trap not equal | `trapne` or `trapne.w #data` or `trapne.l #data` | Group 1 |
+| `trapvc` | Trap overflow clear | `trapvc` or `trapvc.w #data` or `trapvc.l #data` | Group 1 |
+| `trapvs` | Trap overflow set | `trapvs` or `trapvs.w #data` or `trapvs.l #data` | Group 1 |
+| `trappl` | Trap plus | `trappl` or `trappl.w #data` or `trappl.l #data` | Group 1 |
+| `trapmi` | Trap minus | `trapmi` or `trapmi.w #data` or `trapmi.l #data` | Group 1 |
+| `trapge` | Trap greater equal | `trapge` or `trapge.w #data` or `trapge.l #data` | Group 1 |
+| `traplt` | Trap less than | `traplt` or `traplt.w #data` or `traplt.l #data` | Group 1 |
+| `trapgt` | Trap greater than | `trapgt` or `trapgt.w #data` or `trapgt.l #data` | Group 1 |
+| `traple` | Trap less equal | `traple` or `traple.w #data` or `traple.l #data` | Group 1 |
+| `trapt` | Trap true | `trapt` or `trapt.w #data` or `trapt.l #data` | Group 1 |
+| `trapf` | Trap false | `trapf` or `trapf.w #data` or `trapf.l #data` | Group 1 |
 
-### Sorting by Complexity (Ascending)
+Source checks: PRM pages 4-33–4-52, 4-64–4-72, 4-82–4-83, 4-156–4-157, and 4-195–4-196.
+Vasm opcode rows are in `cpus/m68k/opcodes.h:189-204`, `265-271`, `316`, `1504-1508`, `1847-1848`, and `2850-2851`.
+Operand-mode flags are in `cpus/m68k/operands.h:245-261`; CPU models are in `cpus/m68k/cpu_models.h:9`, `22-36`, and `107-130`.
+Project CPU models are in `M68kCpu.java:30-45` and CPU groups are in `M68kCpu.java:72-83`.
+Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68020_UP` includes `AC_68080` (`M68kCpu.java:80`). Resolve this mapping before adding registry CPU metadata.
 
-**Group 1 — Trivial (no operand, register, or optional immediate):** `extb`, `rtm`, `trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`
+### Work Groups (By Parser Dependency and Operand Count)
 
-**Group 2 — Simple (existing operand types):** `divsl`, `divul`, `pack`, `unpk`, `jra`, `jbsr`, `callm`
+**Group 1 — Fixed:** `extb`, `rtm`, and the 18 `trap*` instructions.
 
-**Group 3 — Moderate (multiple operands, existing types):** `cas`, `cas2`, `chk2`, `cmp2`
+**Group 2 — Existing parser syntax:** These rules use existing register, immediate, and effective-address productions.
 
-**Group 4 — Complex (new addressing mode):** `bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, `bfins`
+- **Group 2a — Two operands:** `divsl`, `divul`, `callm`, `chk2`, and `cmp2`. The current mnemonic registry supports up to two operands; parser rules for the unchecked instructions are still required.
+- **Group 2b — One operand:** `jra` and `jbsr`. These also fit the current registry model.
+- **Group 2c — Three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions, but registry support needs a separate three-operand model.
 
-### New Addressing Modes and Tokens Required
+**Group 3 — Three operands and paired operand syntax:** `cas2`.
+The parser rule needs a pair form `(Rn1):(Rn2)`. Existing parentheses, colon, and register rules can build it. Registry support also needs a three-operand model.
 
-The following are missing from the current implementation and must be added:
+**Group 4 — Bit-field suffix syntax:** `bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, and `bfins`.
+These instructions use one or two operands. This group needs curly-brace tokens and distinct source and alterable bit-field operands; registry support needs `BD` and `BS` operand mappings.
 
-| Item | Type | Used By | Notes |
-|------|------|---------|-------|
-| `{` / `}` | Lexer tokens | All bit field instructions | Curly braces for `{offset:width}` syntax |
-| `adm_bit_field` | BNF rule | All bit field instructions | `{offset:width}` after an addressing mode |
-| `operand_bit_field` | BNF rule | `bfchg`, `bfclr`, `bftst`, `bfset` | Alterable control/data with bit field suffix |
-| `operand_bit_field_src` | BNF rule | `bfexts`, `bfextu`, `bfffo`, `bfins` | Control/data with bit field suffix |
+### Shared Parser Changes
+
+Every new mnemonic needs a token declaration, a lexer rule, a reachable BNF rule, and parser tests.
+Add instruction tokens to `M68kTokenGroups.INSTRUCTIONS` and `plugin-resources/dictionaries/m68k.dic`.
+Check instruction groups and unique debug names with `M68kTokenTest`.
+Add `L_BRACE` and `R_BRACE` to `M68kTokenTest.IGNORE_TYPES`; they are punctuation tokens, not instruction tokens.
+Add one note to `CHANGELOG.md` under `## Unreleased`.
+
+Run `./gradlew generateLexer` after all lexer edits.
+Regenerate the parser through the IDE after all BNF edits. Do not use Gradle for parser generation.
+Remove generated PSI duplicates as specified in `.junie/AGENTS.md`.
+
+No new `M68kDataSize`, `M68kAddressMode`, or CPU enum entry is needed for parser-only support.
+The paired `cas2` form and bit-field suffix are BNF syntax, not new global addressing modes.
+Add MC68020 forms to the existing `m68020_instructions` choice. Keep the closed `cpu32_instructions` choice unchanged.
+Add `jra` and `jbsr` to `jump_instructions`, which is reachable from `m68000_instructions` because both have MC68000 control-EA aliases.
+
+### Registry Scope Boundary
+
+This plan adds parser support only. A parsed instruction does not become a macro-call PSI element, so this scope can remove the stated unresolved-macro false positive.
+`M68kMnemonic` stores two operands (`src/com/yanncebron/m68kplugin/lang/psi/M68kMnemonic.java:35-44`).
+The vasm test parser maps at most two operand codes (`tests/com/yanncebron/m68kplugin/lang/psi/M68kMnemonicRegistryGeneratorParser.java:106-112`).
+The registry model supports up to two operands. Registry support for `pack`, `unpk`, `cas`, or `cas2` needs a separate three-operand model and generator change.
+Registry support for bit-field instructions also needs `BD` and `BS` operand mappings.
+Do not add registry work unless the scope expands beyond parser support.
 
 ### Goals
 
 - Eliminate false-positive errors for all listed instructions
 - Follow existing patterns in the lexer, BNF, and test data
 - Each instruction must parse without syntax errors
-- Instructions must be marked as MC68020+ only
+- Keep CPU variants distinct in the verified syntax notes; parsing does not check the selected CPU
 
 ### Out of Scope
 
@@ -133,16 +168,16 @@ The following are missing from the current implementation and must be added:
 - Semantic evaluation of bit field offsets/widths
 - CPU model detection based on instructions
 - Runtime behavior simulation
-- Base register addressing mode (used by `jra`/`jbsr` on 68020+, but the `operand_control` form covers the primary syntax)
 
 # Technical Design
 
 ### Current Implementation
 
 The plugin uses:
-- **Lexer** (`src/grammar/_M68kLexer.flex`): JFlex lexer with states (`YYINITIAL`, `IN_INSTRUCTION`, `IN_OPERAND`, `STRING_DIRECTIVE`, `AFTER_OPERAND`). Instruction mnemonics are recognized in the `<IN_INSTRUCTION>` state and transition to `IN_OPERAND`.
-- **Parser** (`src/grammar/m68k.bnf`): Grammar-Kit BNF. Instructions are defined under the `m68000_instructions` choice rule (line 379). Each instruction gets an `*_instruction` rule. The BNF header auto-applies `M68kInstruction` interface to all `*_instruction` rules.
+- **Lexer** (`src/grammar/_M68kLexer.flex`): JFlex lexer with states (`YYINITIAL`, `IN_INSTRUCTION`, `IN_OPERAND`, `STRING_DIRECTIVE`, `AFTER_OPERAND`). Mnemonic rules in `IN_INSTRUCTION` select the next state based on their syntax.
+- **Parser** (`src/grammar/m68k.bnf`): Grammar-Kit BNF. The top-level `instructions` rule includes `m68020_instructions`. Each instruction gets an `*_instruction` rule. The BNF header auto-applies `M68kInstruction` to these rules.
 - **Token types** (`src/com/yanncebron/m68kplugin/lang/psi/M68kTokenTypes.java`): declares token types for each keyword.
+- **Token groups** (`src/com/yanncebron/m68kplugin/lang/psi/M68kTokenGroups.java`): lists instruction tokens in `INSTRUCTIONS`.
 - **Tests** (`testData/parser/`): text-based parser tree snapshots, organized by category (e.g., `bitInstructions/`, `mulDivInstructions/`, `miscInstructions/`).
 
 **Existing operand types** (`m68k.bnf` lines 354–370):
@@ -166,30 +201,32 @@ The plugin uses:
 - `adm_pci` — bd(PC,Xn) (PC indexed)
 - `adm_abs` — absolute address
 - `adm_imm` — #immediate
-- `adm_quick` — #quick (1-8)
+- `adm_quick` — unsized `#expression`; the rule does not check a value range
 - `adm_sr`, `adm_ccr`, `adm_usp`, `adm_dfc`, `adm_sfc`, `adm_vbr` — special registers
 
-**Missing for 68020:**
+**Missing parser syntax:**
 - Curly brace tokens (`{` / `}`) for bit field syntax
-- `adm_bit_field` — `{offset:width}` suffix
-- Operand variants combining addressing modes with bit field suffix
+- Bit-field suffix and field-component rules
+- `cas2` paired register and address syntax
 
 ### Key Decisions
 
-- **Follow existing patterns**: Each new instruction will mirror an existing similar instruction (e.g., `divsl` mirrors `divs`, `extb` mirrors `ext`).
-- **No semantic evaluation**: The parser only recognizes syntax. Bit field offset/width evaluation is out of scope.
-- **Group by complexity**: Implement trivial instructions first, then simple, moderate, and complex.
-- **Bit field addressing mode**: The `{offset:width}` syntax requires new lexer tokens (`L_BRACE`, `R_BRACE`) and a new BNF rule `adm_bit_field`.
-- **`cas2` uses address register indirect**: Verified from vasm — `cas2` takes two data registers and an address register indirect `(An)`, NOT a special register. The third operand type `CS` in vasm maps to mode 2 (`MODE_AnIndir`).
-- **`chk2`/`cmp2` use control operand + any register**: Verified from vasm — operand types `CT` (control) and `R_` (any register). The `CT` type includes immediate, so syntax is `chk2 #immediate, Dn` or `chk2 #immediate, An`.
-- **`callm` uses quick + control operand**: Verified from vasm — `callm #quick, control_operand`.
+- **Keep parser scope**: Add syntax to the lexer and BNF. Do not extend mnemonic metadata in this plan.
+- **Use verified groups**: Group work by shared parser changes, then split existing-syntax work by operand count to show which instructions fit the current registry model.
+- **Immediate names**: `adm_quick` accepts only `#expression` in this grammar. It does not check a quick-value range.
+- **`callm`**: The PRM defines an 8-bit argument count from 0 to 255 and a control effective address. Vasm lists `QI,CT`.
+- **`pack`/`unpk`**: The PRM defines a 16-bit adjustment. Vasm lists `D_,D_,QI` and `PA,PA,QI` forms.
+- **`jra`/`jbsr`**: Vasm lists a long branch form on MC68020+/CPU32 and a control-EA alias form on MC68000+.
+- **`cas`/`cas2`**: `cas` has three operands and byte, word, or long sizes. `cas2` has three paired operands and word or long sizes.
+- **`chk2`/`cmp2`**: Vasm lists `CT,R_`. `CT` excludes immediate and direct-register modes; `R_` accepts data or address registers.
+- **Bit fields**: `BD` allows Dn or alterable control EA. `BS` allows Dn or control EA. Both require a `{offset:width}` specifier.
+- **No semantic checks**: The parser does not check field values, immediate ranges, or CPU support.
 - **`rtm` uses any register**: Verified from vasm — `rtm Dn` or `rtm An`, NOT a special register.
 - **Trap condition codes**: The 18 `trap*` variants accept no operand or an explicitly sized word or long immediate (`data_size_word_long adm_imm`). An immediate without an instruction size suffix is not accepted.
-- **`jra`/`jbsr`**: Accept `operand_control` (same as `jmp`/`jsr`). Base register mode (`BR`) is a 68020+ extension but covered by `operand_control` for parsing purposes.
 
 ### Proposed Changes
 
-#### Group 1 — Trivial Instructions
+#### Group 1 — Fixed Instructions
 
 **`extb`**: `extb_instruction ::= EXTB data_size_long? adm_drd` — mirrors `ext_instruction`
 
@@ -200,100 +237,86 @@ The plugin uses:
 
 Each variant accepts no operand, an explicitly sized word immediate (for example, `trapcc.w #data`), or an explicitly sized long immediate (for example, `trapcc.l #data`). An immediate without an instruction size suffix is not accepted.
 
-#### Group 2 — Simple Instructions (existing operand types)
+#### Group 2 — Existing Parser Syntax
 
-**`divsl`/`divul`**: `divsl_instruction ::= DIVSL data_size_long? operand_data COMMA (adm_double_drd | adm_drd)`; `divul` uses the same rule with `DIVUL` — optional `.L`, canonical `Dr:Dq`, and deprecated `Dn` alias forms
+**Two operands (current registry model):**
 
-**`pack`/`unpk`**: `pack_instruction ::= PACK adm_drd COMMA adm_drd COMMA adm_quick` — three operands, all existing types
+`divsl`/`divul` are already fixed. `callm` uses `CALLM adm_quick COMMA operand_control`. The PRM allows an argument count from 0 to 255. The parser does not check this range.
 
-**`jra`/`jbsr`**: `jra_instruction ::= JRA operand_control` — mirrors `jmp_instruction`
+`chk2`/`cmp2`: Each rule uses `data_size_all? operand_control COMMA adm_rrd`. The first operand is a control EA, not an immediate or direct register.
 
-**`callm`**: `callm_instruction ::= CALLM adm_quick COMMA operand_control` — quick + control operand
+**One operand (current registry model):**
 
-#### Group 3 — Moderate Instructions (multiple operands, existing types)
+`jra`/`jbsr`: Each accepts a long branch target (`BR`) or a control effective address (`CT`). The first form is MC68020+/CPU32; the alias form is MC68000+.
 
-**`cas`**: `cas_instruction ::= CAS data_size_word_long? adm_drd COMMA adm_drd COMMA operand_alterable_memory` — two data registers + alterable memory
+**Three operands (registry model not yet supported):**
 
-**`cas2`**: `cas2_instruction ::= CAS2 data_size_word_long? adm_drd COMMA adm_drd COMMA adm_ari` — two data registers + address register indirect
+**`pack`/`unpk`**: Each instruction accepts `Dn,Dn,#adjustment` or `-(An),-(An),#adjustment`. Use `adm_drd`, `adm_apd`, and the unsized `adm_quick` syntax.
 
-**`chk2`/`cmp2`**: `chk2_instruction ::= CHK2 data_size_word_long? adm_imm COMMA adm_rrd` — immediate + any register
+**`cas`**: `CAS data_size_all? adm_drd COMMA adm_drd COMMA operand_alterable_memory`. This rule accepts byte, word, and long sizes.
 
-#### Group 4 — Complex Instructions (new bit field addressing mode)
+#### Group 3 — Three Operands and Paired Operand Syntax
 
-**New lexer tokens**: `L_BRACE` (`{`) and `R_BRACE` (`}`)
+**`cas2`**: The parser uses `data_size_word_long?`, two `adm_double_drd` operands, and a new pair rule for `(Rn1):(Rn2)`. Vasm uses `DD,DD,CS`; byte size is not supported. Registry support needs a three-operand model.
 
-**New BNF rules**:
+#### Group 4 — Bit-Field Suffix Syntax
+
+Add `L_BRACE` and `R_BRACE` tokens. Add a required bit-field suffix after the effective address.
+Each field component must accept a numeric expression or a data register. Do not check field ranges in the parser.
+
+```text
+bit_field_component ::= expression | adm_drd
+bit_field_specifier ::= L_BRACE bit_field_component COLON bit_field_component R_BRACE
+operand_bit_field_bd ::= (adm_drd | operand_alterable_control) bit_field_specifier
+operand_bit_field_bs ::= (adm_drd | operand_control) bit_field_specifier
 ```
-adm_bit_field ::= L_BRACE expression COLON expression R_BRACE
-operand_bit_field ::= operand_alterable_control adm_bit_field?
-operand_bit_field_src ::= operand_control adm_bit_field?
-```
 
-**Bit field instructions** (8 instructions):
-- `bfchg_instruction ::= BFCHG operand_bit_field`
-- `bfclr_instruction ::= BFCLR operand_bit_field`
-- `bftst_instruction ::= BFTST operand_bit_field_src`
-- `bfset_instruction ::= BFSET operand_bit_field`
-- `bfexts_instruction ::= BFEXTS operand_bit_field_src COMMA adm_drd`
-- `bfextu_instruction ::= BFEXTU operand_bit_field_src COMMA adm_drd`
-- `bfffo_instruction ::= BFFFO operand_bit_field_src COMMA adm_drd`
-- `bfins_instruction ::= BFINS adm_drd COMMA operand_bit_field`
+Use the `BD` operand rule for `bfchg`, `bfclr`, `bfset`, and the destination of `bfins`.
+Use the `BS` operand rule for `bftst`, `bfexts`, `bfextu`, and `bfffo`.
+The source of `bfins` is `adm_drd`.
 
-The bit field operand (`operand_bit_field`) combines an alterable control/data addressing mode with an optional `{offset:width}` suffix. The source variant (`operand_bit_field_src`) includes more addressing modes (immediate, PC-relative) for extract instructions.
+`BD` includes Dn and alterable control modes. It excludes predecrement, postincrement, and PC-relative modes.
+`BS` includes Dn and control modes, including PC-relative modes. It excludes immediate, predecrement, and postincrement modes.
+These are BNF operand groups, not new `M68kAddressMode` enum entries.
 
-### Bit Field Addressing Mode Details
-
-The bit field syntax `{offset:width}` appears after a standard addressing mode. Verified from vasm (`cpu.c:2160-2172`):
-- Syntax: `{offset:width}` with curly braces
-- `offset` and `width` are expressions (can be immediate values or registers)
-- The colon `:` is already a `COLON` token in the lexer
-- New tokens needed: `L_BRACE` (`{`) and `R_BRACE` (`}`)
-
-The `operand_bit_field` rule covers vasm operand type `BD` (alterable control or data with bit field):
-- Modes: Dn, (An), -(An), d16(An), bd(An,Xn), absolute
-- With `{offset:width}` suffix
-
-The `operand_bit_field_src` rule covers vasm operand type `BS` (control or data with bit field):
-- Modes: Dn, (An), -(An), d16(An), bd(An,Xn), immediate, PC-relative
-- With `{offset:width}` suffix
+The PRM specifies immediate or data-register offsets and widths. The parser can recognize these forms without validating their values.
 
 # Delivery Steps
 
-###   Step 1: Group 1: Trivial instructions (extb, rtm, and trap condition codes)
-Completed: lexer tokens, BNF rules, and parser tests cover `extb`, `rtm`, and all 18 trap condition code variants (`trapcc`, `trapcs`, `traphi`, `traphs`, `trapls`, `traplo`, `trapeq`, `trapne`, `trapvc`, `trapvs`, `trappl`, `trapmi`, `trapge`, `traplt`, `trapgt`, `traple`, `trapt`, `trapf`).
+###   Step 1: Group 1: Fixed instructions
+Complete. No further work is required for `extb`, `rtm`, or the 18 `trap*` instructions.
 
-- Add `EXTB`, `RTM`, and 18 `TRAP*` tokens to `M68kTokenTypes.java`
-- Add lexer rules in `_M68kLexer.flex` (`extb` and trap variants transition to `AFTER_INSTRUCTION`; `rtm` transitions to `IN_OPERAND`)
-- Add BNF rules: `extb_instruction`, `rtm_instruction`, and 18 `trap*_instruction` rules
-- Add to the appropriate instruction choice rules in BNF
-- Add test files in `testData/parser/miscInstructions/`
+###   Step 2: Group 2: Existing parser syntax
+Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms.
+Add the remaining eight instructions: `callm`, `jra`, `jbsr`, `pack`, `unpk`, `cas`, `chk2`, and `cmp2`.
 
-###   Step 2: Group 2: Simple instructions (existing operand types)
-Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. Add `pack`, `unpk`, `jra`, `jbsr`, and `callm` next.
-
-- Add `PACK`, `UNPK`, `JRA`, `JBSR`, `CALLM` tokens to `M68kTokenTypes.java`
+- Add mnemonic tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
 - Add lexer rules in `_M68kLexer.flex`
-- Add BNF rules using existing operand types (`operand_data`, `operand_control`, `adm_drd`, `adm_quick`)
-- Add to appropriate instruction groups in BNF (`m68020_instructions`, `jump_instructions`, `misc_instructions`)
-- Add test files
+- Add BNF rules with the verified sizes and operand forms
+- Add `jra` and `jbsr` branch-target and control-EA forms
+- Add MC68020 forms to `m68020_instructions`; add `jra` and `jbsr` to `jump_instructions`
+- Keep `cpu32_instructions` unchanged; `chk2` and `cmp2` also support MC68020
+- Add parser tests for each instruction and operand form
+- Add the mnemonic words to `plugin-resources/dictionaries/m68k.dic`
 
-###   Step 3: Group 3: Moderate instructions (multiple operands)
-Not started. Add `cas`, `cas2`, `chk2`, and `cmp2`. These use multiple operands with existing types.
+###   Step 3: Group 3: Paired operand syntax
+Not started. Add `cas2` with its two colon-separated data-register pairs and its paired `(Rn1):(Rn2)` operand.
 
-- Add `CAS`, `CAS2`, `CHK2`, `CMP2` tokens to `M68kTokenTypes.java`
-- Add lexer rules in `_M68kLexer.flex`
-- Add BNF rules: `cas_instruction`, `cas2_instruction`, `chk2_instruction`, `cmp2_instruction`
-- `cas2` uses `adm_ari` (address register indirect), not special registers
-- `chk2`/`cmp2` use `adm_imm` + `adm_rrd` (immediate + any register)
-- Add test files
+- Add the `CAS2` token to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
+- Add the lexer rule in `_M68kLexer.flex`
+- Add a BNF rule for `cas2` with word or long size only
+- Add a BNF helper for `(Rn1):(Rn2)` using existing register, parenthesis, and colon rules
+- Add parser tests for data-register and address-register pairs
+- Add `cas2` to `plugin-resources/dictionaries/m68k.dic`
 
-###   Step 4: Group 4: Complex instructions (bit field addressing mode)
-Not started. Add the bit field addressing mode and all 8 bit field instructions (`bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, `bfins`). This requires new lexer tokens and BNF rules.
+###   Step 4: Group 4: Bit-field suffix syntax
+Not started. Add the required bit-field suffix and all eight instructions (`bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, `bfins`).
 
 - Add `L_BRACE` and `R_BRACE` tokens to `M68kTokenTypes.java`
 - Add lexer rules for `{` and `}` in `_M68kLexer.flex`
-- Add `BFCHG`, `BFCLR`, `BFTST`, `BFSET`, `BFEXTS`, `BFEXTU`, `BFFFO`, `BFINS` tokens
-- Add new BNF rules: `adm_bit_field`, `operand_bit_field`, `operand_bit_field_src`
-- Add 8 bit field instruction rules
-- Add test files in `testData/parser/bitInstructions/`
+- Add the eight mnemonic tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
+- Add field-component and required bit-field suffix rules
+- Add separate BNF operand groups for `BD` and `BS`
+- Add the eight instruction rules and parser tests in `testData/parser/bitInstructions/`
+- Add the mnemonic words to `plugin-resources/dictionaries/m68k.dic`
 
