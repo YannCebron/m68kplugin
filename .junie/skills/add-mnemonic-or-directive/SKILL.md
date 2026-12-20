@@ -197,7 +197,7 @@ Regenerate the parser after all BNF edits, as specified under Shared requirement
 
 This step requires the mnemonic registry and parser to be regenerated.
 
-1. Run the focused all-instructions parsing-data test via Gradle, using the current test identifier and module command guidance in `.junie/AGENTS.md`. Confirm from this invocation's output that the test ran and passed; do not treat an existing test report as evidence of the current run.
+1. Run the focused all-instructions parsing-data test via Gradle with the `MnemonicGeneratedParserDataTest=1` environment variable set. This enables the test to write generated content to `system-out`. Use the current test identifier and module command guidance in `.junie/AGENTS.md`. Confirm from this invocation's output that the test ran and passed; do not treat an existing test report as evidence of the current run.
 2. Read the test report produced by the successful current run and extract the generated content from its `<system-out>` element. Confirm the report contains the expected test case and output. If the report is missing, stale, or does not contain the output, do not use it; investigate and rerun the test. Verify the output contains the new mnemonic variants. If they are missing, regenerate the registry and parser first.
 3. Open `testData/sanity/AllInstructionsParsing.s` in the editor and replace its entire content with the verified output. You must use the editor to write this file — never use `cp`, `bash`, or any shell command. The output includes `* M68kMnemonic{...}` metadata lines, `*` separator lines (rows of asterisks), and instruction variant lines — preserve all lines without stripping or modifying any content. The output looks like:
 
