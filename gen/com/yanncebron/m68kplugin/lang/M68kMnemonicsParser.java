@@ -1202,6 +1202,30 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // CHK2 data_size_all? operand_control COMMA adm_rrd
+  public static boolean chk2_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "chk2_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", CHK2)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, CHK_2_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, CHK2);
+    p = r; // pin = 1
+    r = r && report_error_(b, chk2_instruction_1(b, l + 1));
+    r = p && report_error_(b, operand_control(b, l + 1)) && r;
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && adm_rrd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  // data_size_all?
+  private static boolean chk2_instruction_1(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "chk2_instruction_1")) return false;
+    data_size_all(b, l + 1);
+    return true;
+  }
+
+  /* ********************************************************** */
   // CHK data_size_word_long? operand_data COMMA adm_drd
   public static boolean chk_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "chk_instruction")) return false;
@@ -2268,6 +2292,7 @@ public class M68kMnemonicsParser {
 
   /* ********************************************************** */
   // callm_instruction |
+  //                                 chk2_instruction |
   //                                 divsl_instruction |
   //                                 divul_instruction |
   //                                 rtm_instruction |
@@ -2293,6 +2318,7 @@ public class M68kMnemonicsParser {
     if (!recursion_guard_(b, l, "m68020_instructions")) return false;
     boolean r;
     r = callm_instruction(b, l + 1);
+    if (!r) r = chk2_instruction(b, l + 1);
     if (!r) r = divsl_instruction(b, l + 1);
     if (!r) r = divul_instruction(b, l + 1);
     if (!r) r = rtm_instruction(b, l + 1);

@@ -80,6 +80,7 @@ public final class M68kTokenTypes {
   public static final IElementType CALLM = new M68kTokenType("callm");
   public static final IElementType CCR = new M68kTokenType("ccr");
   public static final IElementType CHK = new M68kTokenType("chk");
+  public static final IElementType CHK2 = new M68kTokenType("chk2");
   public static final IElementType CLR = new M68kTokenType("clr");
   public static final IElementType CLRFO = new M68kTokenType("clrfo");
   public static final IElementType CLRSO = new M68kTokenType("clrso");

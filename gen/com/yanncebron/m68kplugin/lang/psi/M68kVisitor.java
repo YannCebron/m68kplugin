@@ -335,6 +335,11 @@ public class M68kVisitor extends PsiElementVisitor {
     visitInstruction(o);
   }
 
+  public void visitChk2Instruction(@NotNull M68kChk2Instruction o) {
+    visitDataSized(o);
+    // visitInstruction(o);
+  }
+
   public void visitChkInstruction(@NotNull M68kChkInstruction o) {
     visitDataSized(o);
     // visitInstruction(o);

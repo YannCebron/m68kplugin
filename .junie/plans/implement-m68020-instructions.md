@@ -30,7 +30,7 @@
 - [x] `divsl`
 - [x] `divul`
 - [x] `callm`
-- [ ] `chk2`
+- [x] `chk2`
 - [ ] `cmp2`
 
 **Group 2b — One operand (fits the current registry model):**

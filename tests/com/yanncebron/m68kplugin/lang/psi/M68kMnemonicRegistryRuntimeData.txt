@@ -193,6 +193,9 @@ PRIVILEGED, TRAP,       AAAAA,  ?????
 "chk",      {DA,D_},    L,      m68020up
 -,          TRAP,       -*UUU
 
+"chk2",     {CT,R_},    BWL,    m68020up|cpu32
+-,          TRAP,       -U*U*
+
 "clr",      {AD},       BWL,    m68000up
 -,          -,          -0100
 

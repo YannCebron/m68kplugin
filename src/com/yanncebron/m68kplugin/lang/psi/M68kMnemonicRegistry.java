@@ -779,6 +779,15 @@ public final class M68kMnemonicRegistry {
       .affected("-*UUU")
       .build();
 
+// CHK2 ------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.CHK2).dataSizes(GROUP_BWL)
+      .first(CONTROL).second(DATA_OR_ADDRESS_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .controlFlow(M68kMnemonic.ControlFlow.TRAP)
+      .affected("-U*U*")
+      .build();
+
 // CLR -------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.CLR).dataSizes(GROUP_BWL)

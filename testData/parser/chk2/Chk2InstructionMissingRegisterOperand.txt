@@ -1,0 +1,14 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kChk2InstructionImpl(CHK_2_INSTRUCTION)
+    PsiElement(chk2)('chk2')
+    PsiElement(.w)('.w')
+    PsiWhiteSpace(' ')
+    M68kAdmAriImpl(ADM_ARI)
+      PsiElement(()('(')
+      M68kAdmArdImpl(ADM_ARD)
+        PsiElement(An)('a0')
+      PsiElement())(')')
+    PsiElement(,)(',')
+    PsiErrorElement:<Rn> expected
+      <empty list>
