@@ -185,7 +185,9 @@ The generator produces the `M68kMnemonicRegistry` constructor — do not edit it
 
 4. Read the test report produced by the successful current run and extract the generated content from its `<system-out>` element. Confirm the report contains the expected test case and output. If the report is missing, stale, or does not contain the output, do not use it; investigate and rerun the test. Replace only the generated constructor entries in `M68kMnemonicRegistry.java` with this output, preserving the surrounding code.
 
-5. Update the hardcoded expected values in the registry tests.
+5. Update the `// Total mnemonics: N` comment in `M68kMnemonicRegistry.java` from the same successful test report. Use the count emitted by the generator; do not keep the old count or estimate it. Verify that the count matches the generated registry entries.
+
+6. Update the hardcoded expected values in the registry tests.
 
 For new mnemonics, do not add a per-mnemonic case to `M68kMnemonicRegistryTest` when the registry entry is straightforward. Add one only when the registry data is complex or non-obvious.
 
