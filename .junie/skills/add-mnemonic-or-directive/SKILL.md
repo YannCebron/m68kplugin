@@ -220,6 +220,8 @@ Test data files go in `testData/parser/` under a subdirectory matching your test
 
 **Note:** Follow the leading space convention in `doCodeTest` strings.
 
+After adding or changing parsing tests, run the entire test class via Gradle using the module-specific command in `.junie/AGENTS.md`. Run all methods in the class, not only the new methods. Ensure every test has its expected parse-tree `.txt` file before treating the run as validation. If a test reports `No output text found` and creates a file, inspect the generated parse tree, keep it as the expected output only if it is correct, then rerun the entire class. The parsing tests are not verified until that rerun passes. Repeat this check after any later parser or fixture changes that affect the class.
+
 ### Step 10: Verify inspections
 
 Check whether existing inspections cover the new instruction, including any mnemonic-specific filters or assumptions. Run the relevant inspection tests to confirm coverage.
@@ -324,6 +326,8 @@ Regenerate the parser after all BNF edits, as specified under Shared requirement
 In `tests/com/yanncebron/m68kplugin/parser/DirectivesParsingTest.java`, add test methods following the existing pattern.
 
 **Note:** Follow the leading space convention in `doCodeTest` strings.
+
+After adding or changing directive parsing tests, run the entire `DirectivesParsingTest` class via Gradle using the module-specific command in `.junie/AGENTS.md`. Ensure every test has its expected parse-tree output file before treating the run as validation. If a test reports `No output text found` and creates a file, inspect the generated parse tree, keep it as the expected output only if it is correct, then rerun the entire class. The parsing tests are not verified until that rerun passes. Repeat this check after any later parser or fixture changes that affect the class.
 
 ### Step 8: Update all-directives parsing data
 
