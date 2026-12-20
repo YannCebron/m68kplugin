@@ -6,6 +6,7 @@
 
 - MC68020+/CPU32 instructions:
   - `CHK2`
+  - `CMP2`
   - `DIVSL`/`DIVUL`
   - `EXTB`
   - Conditional trap instructions (`TRAPcc` family)

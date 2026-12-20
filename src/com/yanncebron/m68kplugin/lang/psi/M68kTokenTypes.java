@@ -85,6 +85,7 @@ public final class M68kTokenTypes {
   public static final IElementType CLRFO = new M68kTokenType("clrfo");
   public static final IElementType CLRSO = new M68kTokenType("clrso");
   public static final IElementType CMP = new M68kTokenType("cmp");
+  public static final IElementType CMP2 = new M68kTokenType("cmp2");
   public static final IElementType CMPA = new M68kTokenType("cmpa");
   public static final IElementType CMPI = new M68kTokenType("cmpi");
   public static final IElementType CMPM = new M68kTokenType("cmpm");

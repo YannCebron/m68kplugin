@@ -212,6 +212,9 @@ PRIVILEGED, TRAP,       AAAAA,  ?????
 "cmp",      {AP,AP},    BWL,    m68000up
 -,          -,          -****
 
+"cmp2",     {CT,R_},    BWL,    m68020up|cpu32
+-,          -,          -U*U*
+
 "cmpa",     {AY,A_},    WL,     m68000up
 -,          -,          -****
 

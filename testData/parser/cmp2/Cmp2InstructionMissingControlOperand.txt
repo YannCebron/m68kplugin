@@ -1,0 +1,12 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kCmp2InstructionImpl(CMP_2_INSTRUCTION)
+    PsiElement(cmp2)('cmp2')
+    PsiElement(.w)('.w')
+    PsiErrorElement:<CONTROL> expected, got ','
+      <empty list>
+    PsiWhiteSpace(' ')
+    PsiElement(,)(',')
+    M68kAdmRrdImpl(ADM_RRD)
+      M68kAdmDrdImpl(ADM_DRD)
+        PsiElement(Dn)('d0')

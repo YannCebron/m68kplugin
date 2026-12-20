@@ -1,0 +1,12 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kCmp2InstructionImpl(CMP_2_INSTRUCTION)
+    PsiElement(cmp2)('cmp2')
+    PsiWhiteSpace(' ')
+    M68kAdmAbsImpl(ADM_ABS)
+      M68kLabelRefExpressionImpl(LABEL_REF_EXPRESSION)
+        PsiElement(id)('label')
+    PsiElement(,)(',')
+    M68kAdmRrdImpl(ADM_RRD)
+      M68kAdmArdImpl(ADM_ARD)
+        PsiElement(An)('a0')

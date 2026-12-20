@@ -101,6 +101,7 @@ public interface M68kTypes {
   IElementType CMPA_INSTRUCTION = new M68kCompositeElementType("CMPA_INSTRUCTION");
   IElementType CMPI_INSTRUCTION = new M68kCompositeElementType("CMPI_INSTRUCTION");
   IElementType CMPM_INSTRUCTION = new M68kCompositeElementType("CMPM_INSTRUCTION");
+  IElementType CMP_2_INSTRUCTION = new M68kCompositeElementType("CMP_2_INSTRUCTION");
   IElementType CMP_INSTRUCTION = new M68kCompositeElementType("CMP_INSTRUCTION");
   IElementType CNOP_DIRECTIVE = new M68kCompositeElementType("CNOP_DIRECTIVE");
   IElementType CODE_C_DIRECTIVE = new M68kCompositeElementType("CODE_C_DIRECTIVE");
@@ -590,6 +591,9 @@ public interface M68kTypes {
       }
       else if (type == CMPM_INSTRUCTION) {
         return new M68kCmpmInstructionImpl(node);
+      }
+      else if (type == CMP_2_INSTRUCTION) {
+        return new M68kCmp2InstructionImpl(node);
       }
       else if (type == CMP_INSTRUCTION) {
         return new M68kCmpInstructionImpl(node);

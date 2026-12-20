@@ -137,6 +137,7 @@ public final class M68kTokenGroups {
     CHK2,
     CLR,
     CMP,
+    CMP2,
     CMPA,
     CMPI,
     CMPM,

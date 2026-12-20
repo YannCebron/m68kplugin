@@ -1264,6 +1264,30 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // CMP2 data_size_all? operand_control COMMA adm_rrd
+  public static boolean cmp2_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "cmp2_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", CMP2)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, CMP_2_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, CMP2);
+    p = r; // pin = 1
+    r = r && report_error_(b, cmp2_instruction_1(b, l + 1));
+    r = p && report_error_(b, operand_control(b, l + 1)) && r;
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && adm_rrd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  // data_size_all?
+  private static boolean cmp2_instruction_1(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "cmp2_instruction_1")) return false;
+    data_size_all(b, l + 1);
+    return true;
+  }
+
+  /* ********************************************************** */
   // CMP
   //                     (
   //                       cmp_tail_ard_drd |
@@ -2293,6 +2317,7 @@ public class M68kMnemonicsParser {
   /* ********************************************************** */
   // callm_instruction |
   //                                 chk2_instruction |
+  //                                 cmp2_instruction |
   //                                 divsl_instruction |
   //                                 divul_instruction |
   //                                 rtm_instruction |
@@ -2319,6 +2344,7 @@ public class M68kMnemonicsParser {
     boolean r;
     r = callm_instruction(b, l + 1);
     if (!r) r = chk2_instruction(b, l + 1);
+    if (!r) r = cmp2_instruction(b, l + 1);
     if (!r) r = divsl_instruction(b, l + 1);
     if (!r) r = divul_instruction(b, l + 1);
     if (!r) r = rtm_instruction(b, l + 1);

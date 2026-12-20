@@ -45,6 +45,7 @@ clr
 clrfo
 clrso
 cmp
+cmp2
 cmpa
 cmpi
 cmpm

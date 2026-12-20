@@ -855,6 +855,14 @@ public final class M68kMnemonicRegistry {
       .affected("-****")
       .build();
 
+// CMP2 ------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.CMP2).dataSizes(GROUP_BWL)
+      .first(CONTROL).second(DATA_OR_ADDRESS_REGISTER)
+      .cpus(GROUP_68020_UP_WITH_CPU32)
+      .affected("-U*U*")
+      .build();
+
 // DBT -------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.DBT).dataSizes(GROUP_W)

@@ -1623,6 +1623,115 @@ label35: bvs.l       label34
 
 ********************************************************************************
 
+* M68kMnemonic{cmp2, CONTROL, DATA_OR_ADDRESS_REGISTER, [BYTE, WORD, LONGWORD], MC68020+/CPU32, -U*U*}
+         cmp2        (a0),d0
+         cmp2.b      (a0),d0
+         cmp2.w      (a0),d0
+         cmp2.l      (a0),d0
+         cmp2        (a0),a0
+         cmp2.b      (a0),a0
+         cmp2.w      (a0),a0
+         cmp2.l      (a0),a0
+         cmp2        42(a0),d0
+         cmp2.b      42(a0),d0
+         cmp2.w      42(a0),d0
+         cmp2.l      42(a0),d0
+         cmp2        42(a0),a0
+         cmp2.b      42(a0),a0
+         cmp2.w      42(a0),a0
+         cmp2.l      42(a0),a0
+         cmp2        (-42,a0),d0
+         cmp2.b      (-42,a0),d0
+         cmp2.w      (-42,a0),d0
+         cmp2.l      (-42,a0),d0
+         cmp2        (-42,a0),a0
+         cmp2.b      (-42,a0),a0
+         cmp2.w      (-42,a0),a0
+         cmp2.l      (-42,a0),a0
+         cmp2        12(a0,d0),d0
+         cmp2.b      12(a0,d0),d0
+         cmp2.w      12(a0,d0),d0
+         cmp2.l      12(a0,d0),d0
+         cmp2        12(a0,d0),a0
+         cmp2.b      12(a0,d0),a0
+         cmp2.w      12(a0,d0),a0
+         cmp2.l      12(a0,d0),a0
+         cmp2        (12,a0,a0),d0
+         cmp2.b      (12,a0,a0),d0
+         cmp2.w      (12,a0,a0),d0
+         cmp2.l      (12,a0,a0),d0
+         cmp2        (12,a0,a0),a0
+         cmp2.b      (12,a0,a0),a0
+         cmp2.w      (12,a0,a0),a0
+         cmp2.l      (12,a0,a0),a0
+         cmp2        $4000,d0
+         cmp2.b      $4000,d0
+         cmp2.w      $4000,d0
+         cmp2.l      $4000,d0
+         cmp2        $4000,a0
+         cmp2.b      $4000,a0
+         cmp2.w      $4000,a0
+         cmp2.l      $4000,a0
+         cmp2        $4000.W,d0
+         cmp2.b      $4000.W,d0
+         cmp2.w      $4000.W,d0
+         cmp2.l      $4000.W,d0
+         cmp2        $4000.W,a0
+         cmp2.b      $4000.W,a0
+         cmp2.w      $4000.W,a0
+         cmp2.l      $4000.W,a0
+         cmp2        $4000.L,d0
+         cmp2.b      $4000.L,d0
+         cmp2.w      $4000.L,d0
+         cmp2.l      $4000.L,d0
+         cmp2        $4000.L,a0
+         cmp2.b      $4000.L,a0
+         cmp2.w      $4000.L,a0
+         cmp2.l      $4000.L,a0
+         cmp2        (PC),d0
+         cmp2.b      (PC),d0
+         cmp2.w      (PC),d0
+         cmp2.l      (PC),d0
+         cmp2        (PC),a0
+         cmp2.b      (PC),a0
+         cmp2.w      (PC),a0
+         cmp2.l      (PC),a0
+         cmp2        66(PC),d0
+         cmp2.b      66(PC),d0
+         cmp2.w      66(PC),d0
+         cmp2.l      66(PC),d0
+         cmp2        66(PC),a0
+         cmp2.b      66(PC),a0
+         cmp2.w      66(PC),a0
+         cmp2.l      66(PC),a0
+         cmp2        (-66,PC),d0
+         cmp2.b      (-66,PC),d0
+         cmp2.w      (-66,PC),d0
+         cmp2.l      (-66,PC),d0
+         cmp2        (-66,PC),a0
+         cmp2.b      (-66,PC),a0
+         cmp2.w      (-66,PC),a0
+         cmp2.l      (-66,PC),a0
+         cmp2        66(PC,d0),d0
+         cmp2.b      66(PC,d0),d0
+         cmp2.w      66(PC,d0),d0
+         cmp2.l      66(PC,d0),d0
+         cmp2        66(PC,d0),a0
+         cmp2.b      66(PC,d0),a0
+         cmp2.w      66(PC,d0),a0
+         cmp2.l      66(PC,d0),a0
+         cmp2        (66,PC,a0),d0
+         cmp2.b      (66,PC,a0),d0
+         cmp2.w      (66,PC,a0),d0
+         cmp2.l      (66,PC,a0),d0
+         cmp2        (66,PC,a0),a0
+         cmp2.b      (66,PC,a0),a0
+         cmp2.w      (66,PC,a0),a0
+         cmp2.l      (66,PC,a0),a0
+
+
+********************************************************************************
+
 * M68kMnemonic{cmpa, ALL, ADDRESS_REGISTER, [WORD, LONGWORD], MC68000 Family, -****}
          cmpa        d0,a0
          cmpa.w      d0,a0
@@ -7153,6 +7262,6 @@ label54: dbvs        d0,label54
 
 * M68kMnemonic{unlk, ADDRESS_REGISTER, NONE, [UNSIZED], MC68000 Family}
          unlk      a0
-* Instructions count: 158
+* Instructions count: 159
 
-* 0/6070
+* 0/6174
