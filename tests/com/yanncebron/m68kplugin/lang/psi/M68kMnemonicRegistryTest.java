@@ -153,6 +153,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("bkpt #2",
       new M68kMnemonic(M68kTokenTypes.BKPT, M68kDataSize.GROUP_UNSIZED,
         M68kOperand.QUICK_IMMEDIATE, M68kOperand.NONE,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68010_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.TRAP,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -162,6 +163,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("asl $42",
       new M68kMnemonic(M68kTokenTypes.ASL, M68kDataSize.GROUP_W,
         M68kOperand.ALTERABLE_MEMORY, M68kOperand.NONE,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.parseAffected("*****"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -171,6 +173,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("chk d0,d0",
       new M68kMnemonic(M68kTokenTypes.CHK, M68kDataSize.GROUP_W,
         M68kOperand.DATA, M68kOperand.DATA_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.TRAP,
         M68kMnemonic.ConditionCodes.parseAffected("-*UUU"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -180,6 +183,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("chk.l d0,d0",
       new M68kMnemonic(M68kTokenTypes.CHK, M68kDataSize.GROUP_L,
         M68kOperand.DATA, M68kOperand.DATA_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68020_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.TRAP,
         M68kMnemonic.ConditionCodes.parseAffected("-*UUU"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -189,6 +193,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("rtd #1",
       new M68kMnemonic(M68kTokenTypes.RTD, M68kDataSize.GROUP_UNSIZED,
         M68kOperand.QUICK_IMMEDIATE, M68kOperand.NONE,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68010_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.RETURN,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -198,6 +203,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("rtm d0",
       new M68kMnemonic(M68kTokenTypes.RTM, M68kDataSize.GROUP_UNSIZED,
         M68kOperand.DATA_OR_ADDRESS_REGISTER, M68kOperand.NONE,
+        M68kOperand.NONE, M68kOperand.NONE,
         Set.of(M68kCpu.M_68020), false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.RETURN,
         M68kMnemonic.ConditionCodes.parseAffected("EEEEE"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -207,6 +213,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("asl d0,d1",
       new M68kMnemonic(M68kTokenTypes.ASL, M68kDataSize.GROUP_BWL,
         M68kOperand.DATA_REGISTER, M68kOperand.DATA_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.parseAffected("*****"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -216,6 +223,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("asl #1,d1",
       new M68kMnemonic(M68kTokenTypes.ASL, M68kDataSize.GROUP_BWL,
         M68kOperand.QUICK_IMMEDIATE, M68kOperand.DATA_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.parseAffected("*****"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -225,6 +233,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("asl d1",
       new M68kMnemonic(M68kTokenTypes.ASL, M68kDataSize.GROUP_BWL,
         M68kOperand.DATA_REGISTER, M68kOperand.NONE,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.parseAffected("*****"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -235,6 +244,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("cmp.b #42,d0",
       new M68kMnemonic(M68kTokenTypes.CMP, M68kDataSize.GROUP_BWL,
         M68kOperand.IMMEDIATE, M68kOperand.ALTERABLE_DATA,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.parseAffected("-****"), M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -245,6 +255,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("movea.w a0,a0",
       new M68kMnemonic(M68kTokenTypes.MOVEA, M68kDataSize.GROUP_WL,
         M68kOperand.ALL, M68kOperand.ADDRESS_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -255,6 +266,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("exg a0,a1",
       new M68kMnemonic(M68kTokenTypes.EXG, M68kDataSize.GROUP_L,
         M68kOperand.ADDRESS_REGISTER, M68kOperand.ADDRESS_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -262,6 +274,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("exg d0,a1",
       new M68kMnemonic(M68kTokenTypes.EXG, M68kDataSize.GROUP_L,
         M68kOperand.DATA_REGISTER, M68kOperand.ADDRESS_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -269,6 +282,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("exg a1,d0",
       new M68kMnemonic(M68kTokenTypes.EXG, M68kDataSize.GROUP_L,
         M68kOperand.ADDRESS_REGISTER, M68kOperand.DATA_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));
@@ -276,6 +290,7 @@ public class M68kMnemonicRegistryTest extends LightPlatformTestCase {
     doTestFind("exg d0,d1",
       new M68kMnemonic(M68kTokenTypes.EXG, M68kDataSize.GROUP_L,
         M68kOperand.DATA_REGISTER, M68kOperand.DATA_REGISTER,
+        M68kOperand.NONE, M68kOperand.NONE,
         M68kCpu.GROUP_68000_UP, false,
         M68kMnemonic.PrivilegedType.NONE, M68kMnemonic.ControlFlow.NOTHING,
         M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED));

@@ -87,13 +87,15 @@ class M68kInstructionMnemonicDocsGenerator {
     sb.append(DocumentationMarkup.SECTIONS_END);
     appendBreak();
 
-    // only operands with >1 address mode, otherwise they cannot appear in the table(s)
-    Set<M68kAddressMode> allUsedAddressModesFromMultiOperands = EnumSet.noneOf(M68kAddressMode.class);
+    Set<M68kAddressMode> addressModesToDisplay = EnumSet.noneOf(M68kAddressMode.class);
     for (M68kMnemonic mnemonic : filteredMnemonics) {
-      Set<M68kAddressMode> firstAddressModes = mnemonic.firstOperand().getAddressModes();
-      if (firstAddressModes.size() > 1) allUsedAddressModesFromMultiOperands.addAll(firstAddressModes);
-      Set<M68kAddressMode> secondAddressModes = mnemonic.secondOperand().getAddressModes();
-      if (secondAddressModes.size() > 1) allUsedAddressModesFromMultiOperands.addAll(secondAddressModes);
+      for (M68kOperand operand : getOperands(mnemonic)) {
+        if (operand == M68kOperand.NONE) continue;
+        Set<M68kAddressMode> addressModes = operand.getAddressModes();
+        if (addressModes.size() > 1) {
+          addressModesToDisplay.addAll(addressModes);
+        }
+      }
     }
 
     for (Iterator<M68kMnemonic> iterator = filteredMnemonics.iterator(); iterator.hasNext(); ) {
@@ -107,7 +109,6 @@ class M68kInstructionMnemonicDocsGenerator {
       } else {
         sb.append("<h4>");
       }
-
 
       String dataSizeText;
       if (mnemonic.dataSizes() == M68kDataSize.GROUP_UNSIZED) {
@@ -128,14 +129,19 @@ class M68kInstructionMnemonicDocsGenerator {
       String mnemonicText = mnemonicElementType.toString();
       sb.append(StringUtil.toUpperCase(mnemonicText)).append(dataSizeText);
 
-      if (mnemonic.hasFirstOperand()) {
+      List<M68kOperand> operands = getOperands(mnemonic);
+      boolean hasOperands = operands.stream().anyMatch(operand -> operand != M68kOperand.NONE);
+      if (hasOperands) {
         sb.append(StringUtil.repeat("&nbsp;", Math.max(1, 17 - mnemonicText.length() - dataSizeTextLength)));
-        appendOperand(mnemonic.firstOperand(), "");
-        appendOperand(mnemonic.secondOperand(), ",");
+        boolean firstOperand = true;
+        for (M68kOperand operand : operands) {
+          if (operand == M68kOperand.NONE) continue;
+          appendOperand(operand, firstOperand ? "" : ",");
+          firstOperand = false;
+        }
       }
 
       sb.append("</code></h4>");
-
 
       if (!allCpusSame) {
         sb.append(DocumentationMarkup.SECTIONS_START);
@@ -143,20 +149,19 @@ class M68kInstructionMnemonicDocsGenerator {
         sb.append(DocumentationMarkup.SECTIONS_END);
       }
 
-      final Set<M68kAddressMode> firstAddressModes = mnemonic.firstOperand().getAddressModes();
-      final Set<M68kAddressMode> secondAddressModes = mnemonic.secondOperand().getAddressModes();
-      if (firstAddressModes.size() <= 1 && secondAddressModes.size() <= 1) {
+      boolean hasAddressModesTable = operands.stream()
+        .anyMatch(operand -> operand != M68kOperand.NONE && operand.getAddressModes().size() > 1);
+      if (!hasAddressModesTable) {
         if (iterator.hasNext()) {
           appendBreak();
         }
         continue;
       }
 
-
       sb.append("<table style=\"width: 100%;\"><tr>");
       sb.append("<th></th>");
       for (M68kAddressMode value : M68kAddressMode.values()) {
-        if (!allUsedAddressModesFromMultiOperands.contains(value)) continue;
+        if (!addressModesToDisplay.contains(value)) continue;
 
         sb.append("<th style=\"text-align:center;\">");
         // prevent 'abs.w' from breaking after 'period' on resize. yes, CSS simply won't work here
@@ -165,8 +170,12 @@ class M68kInstructionMnemonicDocsGenerator {
       }
       sb.append("</tr>");
 
-      appendAddressModes(M68kBundle.message("documentation.operand.first"), allUsedAddressModesFromMultiOperands, firstAddressModes);
-      appendAddressModes(M68kBundle.message("documentation.operand.second"), allUsedAddressModesFromMultiOperands, secondAddressModes);
+      for (int i = 0; i < operands.size(); i++) {
+        M68kOperand operand = operands.get(i);
+        if (operand == M68kOperand.NONE) continue;
+        appendAddressModes(M68kBundle.message("documentation.operand." + (i + 1)),
+          addressModesToDisplay, operand.getAddressModes());
+      }
       sb.append("</table>");
 
       appendBreak();
@@ -174,6 +183,11 @@ class M68kInstructionMnemonicDocsGenerator {
 
     return sb.toString();
   }
+
+  private static List<M68kOperand> getOperands(M68kMnemonic mnemonic) {
+    return List.of(mnemonic.firstOperand(), mnemonic.secondOperand(), mnemonic.thirdOperand(), mnemonic.fourthOperand());
+  }
+
 
   private void appendCpuSection(M68kMnemonic mnemonic) {
     sb.append(DocumentationMarkup.SECTION_HEADER_START);
@@ -254,16 +268,12 @@ class M68kInstructionMnemonicDocsGenerator {
   }
 
   private void appendOperand(M68kOperand m68kOperand, String prefix) {
-    if (m68kOperand == M68kOperand.NONE) {
-      return;
-    }
-
     sb.append(prefix);
     sb.append(Strings.escapeXmlEntities(m68kOperand.getNotation()));
   }
 
   private void appendAddressModes(String label,
-                                  Set<M68kAddressMode> allPossibleAddressModes,
+                                  Set<M68kAddressMode> addressModesToDisplay,
                                   Set<M68kAddressMode> addressModes) {
     if (addressModes.size() <= 1) return;
 
@@ -273,7 +283,7 @@ class M68kInstructionMnemonicDocsGenerator {
     sb.append("</td>");
 
     for (M68kAddressMode value : M68kAddressMode.values()) {
-      if (!allPossibleAddressModes.contains(value)) continue;
+      if (!addressModesToDisplay.contains(value)) continue;
 
       sb.append("<td style=\"text-align:center;\">");
       if (addressModes.contains(value)) {

@@ -93,7 +93,6 @@ public final class M68kMnemonicRegistry {
     final M68kDataSize dataSize = instruction instanceof M68kDataSized dataSized ? dataSized.getDataSize() : null;
 
     List<M68kAdm> admList = PsiTreeUtil.getChildrenOfTypeAsList(instruction, M68kAdm.class);
-    int operandsCount = admList.size();
 
     List<M68kMnemonic> result = new ArrayList<>(all.size());
     for (M68kMnemonic mnemonic : all) {
@@ -103,31 +102,33 @@ public final class M68kMnemonicRegistry {
       }
 
       // operand count / addressing modes
-      switch (operandsCount) {
-        case 0 -> {
-          if (mnemonic.hasFirstOperand()) {
-            continue;
-          }
-        }
-        case 1 -> {
-          if (mnemonic.hasSecondOperand() || !mnemonic.firstOperand().matches(admList.getFirst())) {
-            continue;
-          }
-        }
-        case 2 -> {
-          if (!mnemonic.hasSecondOperand() ||
-            !mnemonic.firstOperand().matches(admList.get(0)) ||
-            !mnemonic.secondOperand().matches(admList.get(1))) {
-            continue;
-          }
-        }
-        default -> {
-          continue;
-        }
+      if (!matchesOperands(mnemonic, admList)) {
+        continue;
       }
       result.add(mnemonic);
     }
     return result;
+  }
+
+  static boolean matchesOperands(M68kMnemonic mnemonic, List<M68kAdm> admList) {
+    return switch (admList.size()) {
+      case 0 -> !mnemonic.hasFirstOperand();
+      case 1 -> !mnemonic.hasSecondOperand() &&
+        mnemonic.firstOperand().matches(admList.getFirst());
+      case 2 -> mnemonic.hasSecondOperand() && !mnemonic.hasThirdOperand() &&
+        mnemonic.firstOperand().matches(admList.get(0))
+        && mnemonic.secondOperand().matches(admList.get(1));
+      case 3 -> mnemonic.hasThirdOperand() && !mnemonic.hasFourthOperand() &&
+        mnemonic.firstOperand().matches(admList.get(0)) &&
+        mnemonic.secondOperand().matches(admList.get(1)) &&
+        mnemonic.thirdOperand().matches(admList.get(2));
+      case 4 -> mnemonic.hasFourthOperand() &&
+        mnemonic.firstOperand().matches(admList.get(0)) &&
+        mnemonic.secondOperand().matches(admList.get(1)) &&
+        mnemonic.thirdOperand().matches(admList.get(2)) &&
+        mnemonic.fourthOperand().matches(admList.get(3));
+      default -> false;
+    };
   }
 
   private MnemonicBuilder create(MultiMap<IElementType, M68kMnemonic> mnemonics, IElementType elementType) {
@@ -140,6 +141,8 @@ public final class M68kMnemonicRegistry {
     private Set<M68kDataSize> dataSizes = GROUP_UNSIZED;
     private M68kOperand firstOperand = NONE;
     private M68kOperand secondOperand = NONE;
+    private M68kOperand thirdOperand = NONE;
+    private M68kOperand fourthOperand = NONE;
     private Set<M68kCpu> cpus = M68kCpu.GROUP_68000_UP;
     private boolean deprecated = false;
 
@@ -165,6 +168,16 @@ public final class M68kMnemonicRegistry {
 
     private MnemonicBuilder second(M68kOperand secondOperand) {
       this.secondOperand = secondOperand;
+      return this;
+    }
+
+    private MnemonicBuilder third(M68kOperand thirdOperand) {
+      this.thirdOperand = thirdOperand;
+      return this;
+    }
+
+    private MnemonicBuilder fourth(M68kOperand fourthOperand) {
+      this.fourthOperand = fourthOperand;
       return this;
     }
 
@@ -200,7 +213,7 @@ public final class M68kMnemonicRegistry {
 
     private void build() {
       M68kMnemonic m68kMnemonic = new M68kMnemonic(elementType, dataSizes,
-        firstOperand, secondOperand, cpus, deprecated,
+        firstOperand, secondOperand, thirdOperand, fourthOperand, cpus, deprecated,
         privilegedType, controlFlow,
         affected, tested);
       mnemonics.putValue(m68kMnemonic.elementType(), m68kMnemonic);
@@ -210,7 +223,7 @@ public final class M68kMnemonicRegistry {
   private M68kMnemonicRegistry() {
     MultiMap<IElementType, M68kMnemonic> mnemonics = MultiMap.createLinked();
 
-// Total mnemonics: 263
+// Total mnemonics: 307
 
 // ABCD ------------------------------------------------------------------------
 

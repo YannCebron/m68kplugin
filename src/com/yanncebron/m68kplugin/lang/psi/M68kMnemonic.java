@@ -36,6 +36,8 @@ public record M68kMnemonic(IElementType elementType,
                            Set<M68kDataSize> dataSizes,
                            M68kOperand firstOperand,
                            M68kOperand secondOperand,
+                           M68kOperand thirdOperand,
+                           M68kOperand fourthOperand,
                            Set<M68kCpu> cpus,
                            boolean deprecated,
                            PrivilegedType privilegedType,
@@ -57,6 +59,14 @@ public record M68kMnemonic(IElementType elementType,
     return secondOperand() != M68kOperand.NONE;
   }
 
+  public boolean hasThirdOperand() {
+    return thirdOperand() != M68kOperand.NONE;
+  }
+
+  public boolean hasFourthOperand() {
+    return fourthOperand() != M68kOperand.NONE;
+  }
+
   @Nls
   public String getExternalName() {
     String elementName = StringUtil.toUpperCase(elementType().toString());
@@ -66,12 +76,20 @@ public record M68kMnemonic(IElementType elementType,
     if (SPECIAL_REGISTER_OPERANDS.contains(secondOperand)) {
       return M68kBundle.message("mnemonic.external.name.to.operand", elementName, getOperandRegisterExternalName(secondOperand));
     }
+    if (SPECIAL_REGISTER_OPERANDS.contains(thirdOperand)) {
+      return M68kBundle.message("mnemonic.external.name.to.operand", elementName, getOperandRegisterExternalName(thirdOperand));
+    }
+    if (SPECIAL_REGISTER_OPERANDS.contains(fourthOperand)) {
+      return M68kBundle.message("mnemonic.external.name.to.operand", elementName, getOperandRegisterExternalName(fourthOperand));
+    }
     return elementName;
   }
 
   public boolean hasSpecialRegisterOperands() {
     return SPECIAL_REGISTER_OPERANDS.contains(firstOperand) ||
-      SPECIAL_REGISTER_OPERANDS.contains(secondOperand);
+      SPECIAL_REGISTER_OPERANDS.contains(secondOperand) ||
+      SPECIAL_REGISTER_OPERANDS.contains(thirdOperand) ||
+      SPECIAL_REGISTER_OPERANDS.contains(fourthOperand);
   }
 
   @Override
@@ -84,7 +102,18 @@ public record M68kMnemonic(IElementType elementType,
     if (firstOperandCompare != 0) {
       return firstOperandCompare;
     }
-    return Integer.compare(addressModesCount(secondOperand), addressModesCount(other.secondOperand));
+
+    int secondOperandCompare = Integer.compare(addressModesCount(secondOperand), addressModesCount(other.secondOperand));
+    if (secondOperandCompare != 0) {
+      return secondOperandCompare;
+    }
+
+    int thirdOperandCompare = Integer.compare(addressModesCount(thirdOperand), addressModesCount(other.thirdOperand));
+    if (thirdOperandCompare != 0) {
+      return thirdOperandCompare;
+    }
+
+    return Integer.compare(addressModesCount(fourthOperand), addressModesCount(other.fourthOperand));
   }
 
   private static int addressModesCount(M68kOperand operand) {
@@ -106,10 +135,13 @@ public record M68kMnemonic(IElementType elementType,
     else if (cpus.equals(M68kCpu.GROUP_68020_UP_WITH_CPU32)) cpuText = "MC68020+/CPU32";
     else cpuText = cpus.toString();
 
+    String operandsText = ", " + firstOperand + ", " + secondOperand;
+    if (hasThirdOperand()) operandsText += ", " + thirdOperand;
+    if (hasFourthOperand()) operandsText += ", " + fourthOperand;
+
     return "M68kMnemonic{" +
       elementType +
-      ", " + firstOperand +
-      ", " + secondOperand +
+      operandsText +
       ", " + dataSizes +
       ", " + cpuText +
       (deprecated() ? ", DEPRECATED" : "") +

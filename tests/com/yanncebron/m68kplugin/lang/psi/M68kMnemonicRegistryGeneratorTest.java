@@ -16,7 +16,6 @@
 
 package com.yanncebron.m68kplugin.lang.psi;
 
-import com.intellij.openapi.util.Couple;
 import com.intellij.openapi.util.text.StringUtil;
 import com.intellij.psi.tree.IElementType;
 import com.intellij.util.containers.ContainerUtil;
@@ -92,9 +91,8 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
       assertEquals(split.size() + " parts: cannot parse '" + trim + "'", 4, split.size());
 
       // Operands ----------------------------
-      Couple<M68kOperand> operands = M68kMnemonicRegistryGeneratorParser.mapOperands(split.get(1));
-      M68kOperand firstOperand = operands.getFirst();
-      M68kOperand secondOperand = operands.getSecond();
+      M68kMnemonicRegistryGeneratorParser.Operands operands = M68kMnemonicRegistryGeneratorParser.mapOperands(split.get(1));
+      int unknownOperandIndex = operands.unknownOperandIndex();
 
       List<String> lastSplit = StringUtil.split(split.get(3), ",");
 
@@ -117,33 +115,28 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
       boolean deprecated = cpuText.contains("malias");
 
       if (isSupportedCpu(m68kCpus)) {
-        if (firstOperand == null) {
+        if (unknownOperandIndex >= 0) {
           if (SKIP_UNKNOWN_OPERANDS) {
-            System.out.println("skipping unknown first operand: " + trim);
+            System.out.println("skipping unknown operand " + (unknownOperandIndex + 1) + ": " + trim);
             continue;
           }
-          fail("unknown first operand: " + trim);
-        }
-        if (secondOperand == null) {
-          if (SKIP_UNKNOWN_OPERANDS) {
-            System.out.println("skipping unknown second operand: " + trim);
-            continue;
-          }
-          fail("unknown second operand: " + trim);
+          fail("unknown operand " + (unknownOperandIndex + 1) + ": " + trim);
         }
       }
 
-      if (firstOperand == null || secondOperand == null) {
+      if (unknownOperandIndex >= 0) {
         continue;
       }
 
       M68kMnemonicRegistryRuntimeParser.M68MnemonicRuntimeInfo m68MnemonicRuntimeInfo =
-        M68kMnemonicRegistryRuntimeParser.find(elementType, firstOperand, secondOperand, dataSizes, m68kCpus);
+        M68kMnemonicRegistryRuntimeParser.find(elementType, operands, dataSizes, m68kCpus);
 
       M68kMnemonic m68kMnemonic = new M68kMnemonic(elementType,
         dataSizes,
-        firstOperand,
-        secondOperand,
+        operands.first(),
+        operands.second(),
+        operands.third(),
+        operands.fourth(),
         m68kCpus,
         deprecated, m68MnemonicRuntimeInfo.privilegedType(),
         m68MnemonicRuntimeInfo.controlFlow(),
@@ -210,7 +203,8 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
 
   private static M68kMnemonic withDataSizesAndCpus(M68kMnemonic mnemonic, Set<M68kDataSize> dataSizes, Set<M68kCpu> cpus) {
     return new M68kMnemonic(
-      mnemonic.elementType(), dataSizes, mnemonic.firstOperand(), mnemonic.secondOperand(), cpus,
+      mnemonic.elementType(), dataSizes, mnemonic.firstOperand(), mnemonic.secondOperand(),
+      mnemonic.thirdOperand(), mnemonic.fourthOperand(), cpus,
       mnemonic.deprecated(), mnemonic.privilegedType(), mnemonic.controlFlow(), mnemonic.affected(), mnemonic.tested());
   }
 
@@ -226,7 +220,8 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
       for (M68kMnemonic existing : parsedMnemonics) {
         if (matchingMnemonic(existing, m68kMnemonic) &&
           existing.firstOperand() == m68kMnemonic.firstOperand() &&
-          m68kMnemonic.secondOperand() == M68kOperand.ALTERABLE_MEMORY_CF && existing.secondOperand() == M68kOperand.ALTERABLE_MEMORY) {
+          m68kMnemonic.secondOperand() == M68kOperand.ALTERABLE_MEMORY_CF && existing.secondOperand() == M68kOperand.ALTERABLE_MEMORY &&
+          existing.thirdOperand() == m68kMnemonic.thirdOperand() && existing.fourthOperand() == m68kMnemonic.fourthOperand()) {
           if (LOG_MNEMONIC_CLEANUP) {
             System.out.println("skip ALTERABLE_MEMORY(CF) duplication:");
             System.out.println("  entry:    " + m68kMnemonic);
@@ -267,8 +262,9 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
     // SANITY CHECK: there must be no _CF operands leftover
     Set<M68kOperand> CF_OPERANDS = EnumSet.of(M68kOperand.ALTERABLE_DATA_CF, M68kOperand.ALTERABLE_MEMORY_CF);
     for (M68kMnemonic cleanupMnemonic : cleanupMnemonics) {
-      assertFalse("must not use _CF in first operand: " + cleanupMnemonic, CF_OPERANDS.contains(cleanupMnemonic.firstOperand()));
-      assertFalse("must not use _CF in second operand: " + cleanupMnemonic, CF_OPERANDS.contains(cleanupMnemonic.secondOperand()));
+      assertFalse("must not use _CF operand: " + cleanupMnemonic,
+        List.of(cleanupMnemonic.firstOperand(), cleanupMnemonic.secondOperand(), cleanupMnemonic.thirdOperand(), cleanupMnemonic.fourthOperand())
+          .stream().anyMatch(CF_OPERANDS::contains));
     }
 
     // SANITY CHECK: no leftover overlap in address modes
@@ -285,23 +281,38 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
   private static boolean matchingMnemonic(M68kMnemonic existing, M68kMnemonic m68kMnemonic) {
     return existing.elementType() == m68kMnemonic.elementType() &&
       existing.dataSizes().equals(m68kMnemonic.dataSizes()) &&
-      existing.cpus().equals(m68kMnemonic.cpus());
+      existing.cpus().equals(m68kMnemonic.cpus()) &&
+      existing.hasFirstOperand() == m68kMnemonic.hasFirstOperand() &&
+      existing.hasSecondOperand() == m68kMnemonic.hasSecondOperand() &&
+      existing.hasThirdOperand() == m68kMnemonic.hasThirdOperand() &&
+      existing.hasFourthOperand() == m68kMnemonic.hasFourthOperand();
   }
 
   private static boolean operandAddressModesOverlap(M68kMnemonic firstMnemonic, M68kMnemonic secondMnemonic) {
     if (firstMnemonic == secondMnemonic) return false;
 
-    if (firstMnemonic.firstOperand() == secondMnemonic.firstOperand()) {
-      return addressModesOverlap(firstMnemonic.secondOperand(), secondMnemonic.secondOperand(), "EQUAL, OVERLAP");
+    boolean hasOperands = false;
+    for (int i = 0; i < 4; i++) {
+      M68kOperand firstOperand = getOperand(firstMnemonic, i);
+      M68kOperand secondOperand = getOperand(secondMnemonic, i);
+      if (firstOperand == M68kOperand.NONE && secondOperand == M68kOperand.NONE) continue;
+      hasOperands = true;
+      if (firstOperand != secondOperand && !addressModesOverlap(firstOperand, secondOperand, "OVERLAP at operand " + (i + 1))) {
+        return false;
+      }
     }
 
-    if (firstMnemonic.secondOperand() == secondMnemonic.secondOperand() &&
-      firstMnemonic.hasSecondOperand()) {
-      return addressModesOverlap(firstMnemonic.firstOperand(), secondMnemonic.firstOperand(), "OVERLAP, EQUAL");
-    }
+    return hasOperands;
+  }
 
-    return !firstMnemonic.hasSecondOperand() &&
-      addressModesOverlap(firstMnemonic.firstOperand(), secondMnemonic.firstOperand(), "OVERLAP");
+  private static M68kOperand getOperand(M68kMnemonic mnemonic, int index) {
+    return switch (index) {
+      case 0 -> mnemonic.firstOperand();
+      case 1 -> mnemonic.secondOperand();
+      case 2 -> mnemonic.thirdOperand();
+      case 3 -> mnemonic.fourthOperand();
+      default -> throw new IllegalArgumentException("invalid operand index: " + index);
+    };
   }
 
   private static boolean addressModesOverlap(M68kOperand first, M68kOperand second, String reason) {
@@ -377,13 +388,8 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
       } else {
         System.out.println();
       }
-      if (mnemonic.hasFirstOperand()) {
-        System.out.print(".first(" + mnemonic.firstOperand().name() + ")");
-        if (mnemonic.hasSecondOperand()) {
-          System.out.print(".second(" + mnemonic.secondOperand().name() + ")");
-        }
-        System.out.println();
-      }
+      System.out.print(getOperandBuilderCalls(mnemonic));
+      System.out.println();
       if (cpuText != null) {
         System.out.println(".cpus(" + cpuText + ")");
       }
@@ -410,6 +416,15 @@ public class M68kMnemonicRegistryGeneratorTest extends TestCase {
     System.out.println();
     System.out.println("    registry = freezeMnemonics(mnemonics);");
     System.out.println();
+  }
+
+  private static String getOperandBuilderCalls(M68kMnemonic mnemonic) {
+    StringBuilder result = new StringBuilder();
+    if (mnemonic.hasFirstOperand()) result.append(".first(").append(mnemonic.firstOperand().name()).append(')');
+    if (mnemonic.hasSecondOperand()) result.append(".second(").append(mnemonic.secondOperand().name()).append(')');
+    if (mnemonic.hasThirdOperand()) result.append(".third(").append(mnemonic.thirdOperand().name()).append(')');
+    if (mnemonic.hasFourthOperand()) result.append(".fourth(").append(mnemonic.fourthOperand().name()).append(')');
+    return result.toString();
   }
 
   private static @Nullable String getCpuText(Set<M68kCpu> cpus) {

@@ -5,7 +5,7 @@
 #
 # 2 lines per mnemonic entry (whitespaces between commas are required):
 #
-# Line 1: "mnemonic", {op1,op2}, SIZE, CPU
+# Line 1: "mnemonic", {op1,op2,op3,op4}, SIZE, CPU
 #   Format matches the vasm `opcodes.h` entry data for each mnemonic.
 #   Refer to `vasm/cpus/m68k/opcodes.h` for the source values.
 # Line 2: $PRIVILEGED$, $CONTROL_FLOW$, $AFFECTED_CC$, $TESTED_CC$
@@ -14,8 +14,8 @@
 #
 # "mnemonic" — instruction name in double quotes, e.g. "move", "addq"
 #
-# {op1,op2} — vasm operand codes from `opcodes.h`, mapped to `M68kOperand` enum
-# Single operand: {OP} — second operand defaults to NONE
+# {op1,op2,op3,op4} — vasm operand codes from `opcodes.h`, mapped to `M68kOperand` enum
+# Unused trailing operands default to NONE
 #
 # SIZE — data size shorthand from `opcodes.h`, mapped to `M68kDataSize.GROUP_*`
 #

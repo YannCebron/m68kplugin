@@ -16,7 +16,6 @@
 
 package com.yanncebron.m68kplugin.lang.psi;
 
-import com.intellij.openapi.util.Couple;
 import com.intellij.openapi.util.text.StringUtil;
 import junit.framework.TestCase;
 import org.jetbrains.annotations.NotNull;
@@ -99,16 +98,29 @@ final class M68kMnemonicRegistryGeneratorParser {
     entry("cpu32", EnumSet.of(M68kCpu.CPU32))
   );
 
-  static Couple<M68kOperand> mapOperands(String operandText) {
+  record Operands(M68kOperand first, M68kOperand second,
+                  M68kOperand third, M68kOperand fourth) {
+    int unknownOperandIndex() {
+      if (first == null) return 0;
+      if (second == null) return 1;
+      if (third == null) return 2;
+      if (fourth == null) return 3;
+      return -1;
+    }
+  }
+
+  static Operands mapOperands(String operandText) {
     operandText = operandText.contains("{") ? StringUtil.substringAfter(operandText, "{") : operandText;
     TestCase.assertNotNull(operandText);
     operandText = StringUtil.substringBefore(operandText, "}");
     TestCase.assertNotNull(operandText);
-    if (operandText.contains(",")) {
-      List<String> operandTexts = StringUtil.split(operandText, ",");
-      return Couple.of(OPERAND_MAP.get(operandTexts.get(0)), OPERAND_MAP.get(operandTexts.get(1)));
+    List<String> operandTexts = StringUtil.split(operandText, ",");
+    TestCase.assertTrue("too many operands: " + operandText, operandTexts.size() <= 4);
+    M68kOperand[] operands = {M68kOperand.NONE, M68kOperand.NONE, M68kOperand.NONE, M68kOperand.NONE};
+    for (int i = 0; i < operandTexts.size(); i++) {
+      operands[i] = OPERAND_MAP.get(operandTexts.get(i));
     }
-    return Couple.of(OPERAND_MAP.get(operandText), M68kOperand.NONE);
+    return new Operands(operands[0], operands[1], operands[2], operands[3]);
   }
 
   @NotNull

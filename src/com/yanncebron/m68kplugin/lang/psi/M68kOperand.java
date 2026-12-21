@@ -29,6 +29,8 @@ public enum M68kOperand {
    *
    * @see M68kMnemonic#hasFirstOperand()
    * @see M68kMnemonic#hasSecondOperand()
+   * @see M68kMnemonic#hasThirdOperand()
+   * @see M68kMnemonic#hasFourthOperand()
    */
   NONE,
 

@@ -16,7 +16,6 @@
 
 package com.yanncebron.m68kplugin.lang.psi;
 
-import com.intellij.openapi.util.Couple;
 import com.intellij.openapi.util.text.StringUtil;
 import com.intellij.psi.tree.IElementType;
 import com.intellij.testFramework.UsefulTestCase;
@@ -53,11 +52,15 @@ final class M68kMnemonicRegistryRuntimeParser {
     M68kMnemonic.ConditionCodes.NONE_AFFECTED, M68kMnemonic.ConditionCodes.NONE_AFFECTED
   );
 
-  static M68MnemonicRuntimeInfo find(IElementType elementType, M68kOperand firstOperand, M68kOperand secondOperand, Set<M68kDataSize> dataSizes, Set<M68kCpu> m68kCpus) {
-    M68kMnemonicRuntimeData m68kMnemonicRuntimeData = ContainerUtil.find(getAllRuntimeData(), it ->
+  static M68MnemonicRuntimeInfo find(IElementType elementType, M68kMnemonicRegistryGeneratorParser.Operands operands,
+                                    Set<M68kDataSize> dataSizes, Set<M68kCpu> m68kCpus) {
+    List<M68kMnemonicRuntimeData> runtimeData = getAllRuntimeData();
+    M68kMnemonicRuntimeData m68kMnemonicRuntimeData = ContainerUtil.find(runtimeData, it ->
       it.elementType == elementType &&
-        it.firstOperand == firstOperand &&
-        it.secondOperand == secondOperand &&
+        it.firstOperand == operands.first() &&
+        it.secondOperand == operands.second() &&
+        it.thirdOperand == operands.third() &&
+        it.fourthOperand == operands.fourth() &&
         it.dataSizes.equals(dataSizes) &&
         it.cpus.equals(m68kCpus));
 
@@ -65,7 +68,7 @@ final class M68kMnemonicRegistryRuntimeParser {
       return NO_ENTRY;
     }
 
-    allRuntimeData.remove(m68kMnemonicRuntimeData);
+    runtimeData.remove(m68kMnemonicRuntimeData);
 
     return new M68MnemonicRuntimeInfo(m68kMnemonicRuntimeData.privilegedType, m68kMnemonicRuntimeData.controlFlow,
       m68kMnemonicRuntimeData.affected, m68kMnemonicRuntimeData.tested);
@@ -101,7 +104,7 @@ final class M68kMnemonicRegistryRuntimeParser {
 
       String mnemonic = StringUtil.unquoteString(split.get(0).strip());
       IElementType elementType = findElementType(mnemonic);
-      Couple<M68kOperand> operands = M68kMnemonicRegistryGeneratorParser.mapOperands(split.get(1).strip());
+      M68kMnemonicRegistryGeneratorParser.Operands operands = M68kMnemonicRegistryGeneratorParser.mapOperands(split.get(1).strip());
       Set<M68kDataSize> dataSizes = M68kMnemonicRegistryGeneratorParser.mapDataSizes(split.get(2).strip());
       Set<M68kCpu> m68kCpus = M68kMnemonicRegistryGeneratorParser.mapCpuSet(split.get(3).strip());
 
@@ -136,7 +139,8 @@ final class M68kMnemonicRegistryRuntimeParser {
       }
 
       data.add(
-        new M68kMnemonicRuntimeData(elementType, operands.getFirst(), operands.getSecond(), dataSizes, m68kCpus,
+        new M68kMnemonicRuntimeData(elementType, operands.first(), operands.second(),
+          operands.third(), operands.fourth(), dataSizes, m68kCpus,
           privilegedType, controlFlow, affected, tested));
     }
 
@@ -150,11 +154,12 @@ final class M68kMnemonicRegistryRuntimeParser {
   }
 
 
-  private record M68kMnemonicRuntimeData(IElementType elementType,
-                                         M68kOperand firstOperand, M68kOperand secondOperand,
-                                         Set<M68kDataSize> dataSizes, Set<M68kCpu> cpus,
-                                         M68kMnemonic.PrivilegedType privilegedType,
-                                         M68kMnemonic.ControlFlow controlFlow,
-                                         M68kMnemonic.ConditionCodes affected, M68kMnemonic.ConditionCodes tested) {
+  record M68kMnemonicRuntimeData(IElementType elementType,
+                                 M68kOperand firstOperand, M68kOperand secondOperand,
+                                 M68kOperand thirdOperand, M68kOperand fourthOperand,
+                                 Set<M68kDataSize> dataSizes, Set<M68kCpu> cpus,
+                                 M68kMnemonic.PrivilegedType privilegedType,
+                                 M68kMnemonic.ControlFlow controlFlow,
+                                 M68kMnemonic.ConditionCodes affected, M68kMnemonic.ConditionCodes tested) {
   }
 }

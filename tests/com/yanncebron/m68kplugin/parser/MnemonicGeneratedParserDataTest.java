@@ -24,7 +24,6 @@ import com.intellij.util.containers.ContainerUtil;
 import com.yanncebron.m68kplugin.lang.psi.*;
 import com.yanncebron.m68kplugin.lang.psi.directive.M68kMacroCallDirective;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -261,32 +260,34 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
     String labelName = null;
     boolean labelDefinitionEmitted = false;
     for (M68kMnemonic mnemonic : allMnemonics) {
-      boolean firstOperandLocalLabel = requiresLocalLabel(mnemonic.firstOperand());
-      boolean secondOperandLocalLabel = requiresLocalLabel(mnemonic.secondOperand());
-      boolean hasSameOperandVariant = !seenOperandVariants.add(new OperandVariant(mnemonic.firstOperand(), mnemonic.secondOperand()));
+      List<M68kOperand> operands = getOperands(mnemonic);
+      boolean hasLocalLabelOperand = operands.stream().anyMatch(MnemonicGeneratedParserDataTest::requiresLocalLabel);
+      boolean hasSameOperandVariant = !seenOperandVariants.add(new OperandVariant(
+        mnemonic.firstOperand(), mnemonic.secondOperand(), mnemonic.thirdOperand(), mnemonic.fourthOperand()));
       String labelDefinition = null;
-      if ((firstOperandLocalLabel || secondOperandLocalLabel) && labelName == null) {
+      if (hasLocalLabelOperand && labelName == null) {
         labelName = "label" + String.format("%02d", labelCounter++);
       }
-      if (firstOperandLocalLabel || secondOperandLocalLabel) {
+      if (hasLocalLabelOperand) {
         labelDefinition = labelDefinitionEmitted ? "label" + String.format("%02d", labelCounter++) : labelName;
         labelDefinitionEmitted = true;
       }
       String mnemonicText = mnemonic.elementType().toString();
       List<String> variants = new SmartList<>();
 
-      for (String firstText : OPERAND_TEXTS.get(mnemonic.firstOperand())) {
-        for (String secondText : OPERAND_TEXTS.get(mnemonic.secondOperand())) {
-          if (mnemonic.dataSizes().iterator().next() != M68kDataSize.UNSIZED && !hasSameOperandVariant && !requiresExplicitDataSize(mnemonic)) {
-            addVariant(variants, INDENT, mnemonicText, firstOperandLocalLabel ? labelName : firstText, secondOperandLocalLabel ? labelName : secondText, "  ");
-          }
-          for (M68kDataSize dataSize : mnemonic.dataSizes()) {
-            String dataSizeText = dataSize == M68kDataSize.UNSIZED ? "" : dataSize.getText();
-            addVariant(variants, INDENT, mnemonicText,
-              firstOperandLocalLabel ? labelName : firstText,
-              secondOperandLocalLabel ? labelName : secondText, dataSizeText);
-          }
-
+      List<List<String>> operandTextOptions = new ArrayList<>(4);
+      for (M68kOperand operand : operands) {
+        operandTextOptions.add(requiresLocalLabel(operand) ? List.of(Objects.requireNonNull(labelName)) : OPERAND_TEXTS.get(operand));
+      }
+      List<List<String>> operandTextCombinations = new ArrayList<>();
+      addOperandTextCombinations(operandTextOptions, 0, new ArrayList<>(), operandTextCombinations);
+      for (List<String> operandTexts : operandTextCombinations) {
+        if (mnemonic.dataSizes().iterator().next() != M68kDataSize.UNSIZED && !hasSameOperandVariant && !requiresExplicitDataSize(mnemonic)) {
+          addVariant(variants, INDENT, mnemonicText, operandTexts, "  ");
+        }
+        for (M68kDataSize dataSize : mnemonic.dataSizes()) {
+          String dataSizeText = dataSize == M68kDataSize.UNSIZED ? "" : dataSize.getText();
+          addVariant(variants, INDENT, mnemonicText, operandTexts, dataSizeText);
         }
       }
 
@@ -310,7 +311,28 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
     return operand.getAddressModes().contains(M68kAddressMode.LABEL);
   }
 
-  private record OperandVariant(M68kOperand firstOperand, M68kOperand secondOperand) {
+  private static List<M68kOperand> getOperands(M68kMnemonic mnemonic) {
+    return List.of(mnemonic.firstOperand(), mnemonic.secondOperand(), mnemonic.thirdOperand(), mnemonic.fourthOperand());
+  }
+
+  private static void addOperandTextCombinations(List<List<String>> operandTextOptions,
+                                                 int operandIndex,
+                                                 List<String> current,
+                                                 List<List<String>> result) {
+    if (operandIndex == operandTextOptions.size()) {
+      result.add(new ArrayList<>(current));
+      return;
+    }
+
+    for (String operandText : operandTextOptions.get(operandIndex)) {
+      current.add(operandText);
+      addOperandTextCombinations(operandTextOptions, operandIndex + 1, current, result);
+      current.removeLast();
+    }
+  }
+
+  private record OperandVariant(M68kOperand firstOperand, M68kOperand secondOperand,
+                                M68kOperand thirdOperand, M68kOperand fourthOperand) {
   }
 
   private static boolean requiresExplicitDataSize(M68kMnemonic mnemonic) {
@@ -319,16 +341,21 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
   }
 
   private static void addVariant(List<String> generated, String labelOrIndent, String mnemonicText,
-                                 @Nullable String firstText, @Nullable String secondText, String dataSizeText) {
-    String fullText = labelOrIndent + mnemonicText + dataSizeText;
-    if (firstText != null) {
-      fullText += StringUtil.repeatSymbol(' ', 10 - mnemonicText.length()) + firstText;
-    }
-    if (secondText != null) {
-      fullText += "," + secondText;
+                                 List<String> operandTexts, String dataSizeText) {
+    StringBuilder fullText = new StringBuilder(labelOrIndent).append(mnemonicText).append(dataSizeText);
+    boolean firstOperand = true;
+    for (String operandText : operandTexts) {
+      if (operandText == null) continue;
+      if (firstOperand) {
+        fullText.append(StringUtil.repeatSymbol(' ', 10 - mnemonicText.length()));
+      } else {
+        fullText.append(',');
+      }
+      fullText.append(operandText);
+      firstOperand = false;
     }
 
-    generated.add(fullText);
+    generated.add(fullText.toString());
   }
 
   private static final Map<M68kAddressMode, List<String>> ADDRESS_MODE_TEXT = Map.ofEntries(
