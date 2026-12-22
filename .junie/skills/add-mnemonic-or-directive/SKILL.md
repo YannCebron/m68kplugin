@@ -51,10 +51,18 @@ Regenerate the parser after all BNF edits and before you generate parsing data.
 Run each generation step once.
 If a later edit invalidates an output, rerun only its generator and dependent checks.
 
+### Fresh test evidence
+
+Run test tasks sequentially. Do not start another Gradle test invocation for the same module until the first one exits, because both invocations write to the same test-result and report directories.
+
+For each run, clear that module's previous test outputs and run the requested task in the same Gradle invocation. For example, prefix `:test` with `:cleanTest`, and prefix `:amiga:test` with `:amiga:cleanTest`; retain any `--tests` filter and add `--rerun-tasks` if the test task is still skipped or up-to-date.
+
+Record the exact command, exit status, and console output. Accept a result only when the requested test task executed, the command exited successfully, and fresh XML reports contain the expected test class and cases with no failures. For a filtered run, confirm that at least one test ran and that no stale report is being used to satisfy the check. For generated test data, inspect the current invocation's `<system-out>` or designated output artifact. If the console output, task outcome, and reports disagree—or the expected report or cases are missing—treat the result as inconclusive and rerun sequentially after cleaning the module's test outputs. Never resolve a mismatch by choosing whichever result looks correct, and do not use old reports or timestamps as evidence.
+
 ### Final verification and closeout
 
 After implementation, verify each changed layer with a relevant focused test.
-Count earlier test runs unless later edits invalidate them.
+Run all required focused tests and module suites for final closeout against the current working tree. Do not count results from earlier invocations as final evidence.
 Run tests for the full relevant classes, not only new or changed methods.
 Then run every module's full test suite.
 Use the module-specific commands in `.junie/AGENTS.md`.
