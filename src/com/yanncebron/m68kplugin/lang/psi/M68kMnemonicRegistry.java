@@ -223,7 +223,7 @@ public final class M68kMnemonicRegistry {
   private M68kMnemonicRegistry() {
     MultiMap<IElementType, M68kMnemonic> mnemonics = MultiMap.createLinked();
 
-// Total mnemonics: 307
+// Total mnemonics: 308
 
 // ABCD ------------------------------------------------------------------------
 
@@ -775,6 +775,14 @@ public final class M68kMnemonicRegistry {
       .first(QUICK_IMMEDIATE).second(CONTROL)
       .cpus(EnumSet.of(M68kCpu.M_68020))
       .controlFlow(M68kMnemonic.ControlFlow.JUMP)
+      .build();
+
+// CAS -------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.CAS).dataSizes(GROUP_BWL)
+      .first(DATA_REGISTER).second(DATA_REGISTER).third(ALTERABLE_MEMORY)
+      .cpus(GROUP_68020_UP)
+      .affected("-****")
       .build();
 
 // CHK -------------------------------------------------------------------------

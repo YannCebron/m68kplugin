@@ -26,17 +26,17 @@
 
 **Group 2 — Partially fixed (existing operand syntax):**
 
-**Group 2a — Two operands (fits the current registry model):**
+**Group 2a — Two operands:**
 - [x] `divsl`
 - [x] `divul`
 - [x] `callm`
 - [x] `chk2`
 - [x] `cmp2`
 
-**Group 2b — Three operands (not supported by the current registry model):**
+**Group 2b — Three operands (the registry supports up to four operands):**
 - [ ] `pack`
 - [ ] `unpk`
-- [ ] `cas`
+- [x] `cas`
 
 **Group 3 — Not started (three operands; paired register/address syntax):**
 - [ ] `cas2`
@@ -104,7 +104,7 @@ Source checks: PRM pages 4-33–4-52, 4-64–4-72, 4-82–4-83, 4-156–4-157, a
 Vasm opcode rows are in `cpus/m68k/opcodes.h:189-204`, `265-271`, `316`, `1847-1848`, and `2850-2851`.
 Operand-mode flags are in `cpus/m68k/operands.h:245-261`; CPU models are in `cpus/m68k/cpu_models.h:9`, `22-36`, and `107-130`.
 Project CPU models are in `M68kCpu.java:30-45` and CPU groups are in `M68kCpu.java:72-83`.
-Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68020_UP` includes `AC_68080` (`M68kCpu.java:80`). Resolve this mapping before adding registry CPU metadata.
+Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68020_UP` includes `AC_68080` (`M68kCpu.java:80`). The separate Apollo `NI` row supports the tested memory forms in CAS's `AM` subset; vasm 2.0f assembled these forms with `-m68080`.
 
 ### Work Groups (By Parser Dependency and Operand Count)
 
@@ -112,11 +112,11 @@ Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68
 
 **Group 2 — Existing parser syntax:** These rules use existing register, immediate, and effective-address productions.
 
-- **Group 2a — Two operands:** `divsl`, `divul`, `callm`, `chk2`, and `cmp2`. The current mnemonic registry supports up to two operands; parser rules for the unchecked instructions are still required.
-- **Group 2b — Three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions, but registry support needs a separate three-operand model.
+- **Group 2a — Two operands:** `divsl`, `divul`, `callm`, `chk2`, and `cmp2`. Parser rules for the unchecked instructions are still required.
+- **Group 2b — Three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions; the registry can store up to four operands.
 
 **Group 3 — Three operands and paired operand syntax:** `cas2`.
-The parser rule needs a pair form `(Rn1):(Rn2)`. Existing parentheses, colon, and register rules can build it. Registry support also needs a three-operand model.
+The parser rule needs a pair form `(Rn1):(Rn2)`. Existing parentheses, colon, and register rules can build it. Registry support needs operand mappings for `DD` and `CS`.
 
 **Group 4 — Bit-field suffix syntax:** `bfchg`, `bfclr`, `bftst`, `bfset`, `bfexts`, `bfextu`, `bfffo`, and `bfins`.
 These instructions use one or two operands. This group needs curly-brace tokens and distinct source and alterable bit-field operands; registry support needs `BD` and `BS` operand mappings.
@@ -133,18 +133,16 @@ Run `./gradlew generateLexer` after all lexer edits.
 Regenerate the parser through the IDE after all BNF edits. Do not use Gradle for parser generation.
 Remove generated PSI duplicates as specified in `.junie/AGENTS.md`.
 
-No new `M68kDataSize`, `M68kAddressMode`, or CPU enum entry is needed for parser-only support.
+CAS uses existing `M68kDataSize`, `M68kAddressMode`, `M68kOperand`, and `M68kCpu` entries.
 The paired `cas2` form and bit-field suffix are BNF syntax, not new global addressing modes.
 Add MC68020 forms to the existing `m68020_instructions` choice. Keep the closed `cpu32_instructions` choice unchanged.
 
-### Registry Scope Boundary
+### Registry Scope
 
-This plan adds parser support only. A parsed instruction does not become a macro-call PSI element, so this scope can remove the stated unresolved-macro false positive.
-`M68kMnemonic` stores two operands (`src/com/yanncebron/m68kplugin/lang/psi/M68kMnemonic.java:35-44`).
-The vasm test parser maps at most two operand codes (`tests/com/yanncebron/m68kplugin/lang/psi/M68kMnemonicRegistryGeneratorParser.java:106-112`).
-The registry model supports up to two operands. Registry support for `pack`, `unpk`, `cas`, or `cas2` needs a separate three-operand model and generator change.
-Registry support for bit-field instructions also needs `BD` and `BS` operand mappings.
-Do not add registry work unless the scope expands beyond parser support.
+This change includes parser and registry support for `cas`. A parsed instruction does not become a macro-call PSI element, so this scope also removes the stated unresolved-macro false positive.
+`M68kMnemonic`, its registry lookup, and the registry generator support up to four operands (`src/com/yanncebron/m68kplugin/lang/psi/M68kMnemonic.java`; `M68kMnemonicRegistry.java`; `M68kMnemonicRegistryGeneratorParser.java`).
+CAS uses existing `D_`, `AM`, and `BWL` mappings. Its Apollo memory forms were verified with vasm 2.0f.
+Registry support for `pack` and `unpk` needs any missing operand mappings. Registry support for `cas2` needs `DD` and `CS` mappings. Bit-field instructions need `BD` and `BS` mappings.
 
 ### Goals
 
@@ -202,12 +200,12 @@ The plugin uses:
 
 ### Key Decisions
 
-- **Keep parser scope**: Add syntax to the lexer and BNF. Do not extend mnemonic metadata in this plan.
-- **Use verified groups**: Group work by shared parser changes, then split existing-syntax work by operand count to show which instructions fit the current registry model.
+- **CAS scope**: Add syntax and registry metadata for `cas`; keep `pack`, `unpk`, `cas2`, and bit-field support for their planned steps.
+- **Use verified groups**: Group work by shared parser changes and operand forms. The registry stores up to four operands.
 - **Immediate names**: `adm_quick` accepts only `#expression` in this grammar. It does not check a quick-value range.
 - **`callm`**: The PRM defines an 8-bit argument count from 0 to 255 and a control effective address. Vasm lists `QI,CT`.
 - **`pack`/`unpk`**: The PRM defines a 16-bit adjustment. Vasm lists `D_,D_,QI` and `PA,PA,QI` forms.
-- **`cas`/`cas2`**: `cas` has three operands and byte, word, or long sizes. `cas2` has three paired operands and word or long sizes.
+- **`cas`/`cas2`**: `cas` has three operands and byte, word, or long sizes. `cas2` has three paired operands and word or long sizes; it still needs `DD` and `CS` registry mappings.
 - **`chk2`/`cmp2`**: Vasm lists `CT,R_`. `CT` excludes immediate and direct-register modes; `R_` accepts data or address registers.
 - **Bit fields**: `BD` allows Dn or alterable control EA. `BS` allows Dn or control EA. Both require a `{offset:width}` specifier.
 - **No semantic checks**: The parser does not check field values, immediate ranges, or CPU support.
@@ -229,21 +227,21 @@ Each variant accepts no operand, an explicitly sized word immediate (for example
 
 #### Group 2 — Existing Parser Syntax
 
-**Two operands (current registry model):**
+**Two operands:**
 
 `divsl`/`divul` are already fixed. `callm` uses `CALLM adm_quick COMMA operand_control`. The PRM allows an argument count from 0 to 255. The parser does not check this range.
 
 `chk2`/`cmp2`: Each rule uses `data_size_all? operand_control COMMA adm_rrd`. The first operand is a control EA, not an immediate or direct register.
 
-**Three operands (registry model not yet supported):**
+**Three operands (registry supports up to four operands):**
 
 **`pack`/`unpk`**: Each instruction accepts `Dn,Dn,#adjustment` or `-(An),-(An),#adjustment`. Use `adm_drd`, `adm_apd`, and the unsized `adm_quick` syntax.
 
-**`cas`**: `CAS data_size_all? adm_drd COMMA adm_drd COMMA operand_alterable_memory`. This rule accepts byte, word, and long sizes.
+**`cas`**: Implemented as `CAS data_size_all? adm_drd COMMA adm_drd COMMA operand_alterable_memory`. The registry records its data-register, data-register, and alterable-memory operands, with byte, word, and long sizes.
 
 #### Group 3 — Three Operands and Paired Operand Syntax
 
-**`cas2`**: The parser uses `data_size_word_long?`, two `adm_double_drd` operands, and a new pair rule for `(Rn1):(Rn2)`. Vasm uses `DD,DD,CS`; byte size is not supported. Registry support needs a three-operand model.
+**`cas2`**: The parser uses `data_size_word_long?`, two `adm_double_drd` operands, and a new pair rule for `(Rn1):(Rn2)`. Vasm uses `DD,DD,CS`; byte size is not supported. The registry has three operand slots, but needs `DD` and `CS` mappings.
 
 #### Group 4 — Bit-Field Suffix Syntax
 
@@ -273,8 +271,8 @@ The PRM specifies immediate or data-register offsets and widths. The parser can 
 Complete. No further work is required for `extb`, `rtm`, or the 18 `trap*` instructions.
 
 ###   Step 2: Group 2: Existing parser syntax
-Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. `callm` uses an immediate argument count and a control effective address.
-Add the remaining three instructions: `pack`, `unpk`, and `cas`.
+Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. `callm` uses an immediate argument count and a control effective address. CAS parser and registry support is complete.
+Add the remaining two instructions: `pack` and `unpk`.
 
 - Add mnemonic tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
 - Add lexer rules in `_M68kLexer.flex`

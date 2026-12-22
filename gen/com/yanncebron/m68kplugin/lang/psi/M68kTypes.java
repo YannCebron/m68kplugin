@@ -93,6 +93,7 @@ public interface M68kTypes {
   IElementType BVC_INSTRUCTION = new M68kCompositeElementType("BVC_INSTRUCTION");
   IElementType BVS_INSTRUCTION = new M68kCompositeElementType("BVS_INSTRUCTION");
   IElementType CALLM_INSTRUCTION = new M68kCompositeElementType("CALLM_INSTRUCTION");
+  IElementType CAS_INSTRUCTION = new M68kCompositeElementType("CAS_INSTRUCTION");
   IElementType CHK_2_INSTRUCTION = new M68kCompositeElementType("CHK_2_INSTRUCTION");
   IElementType CHK_INSTRUCTION = new M68kCompositeElementType("CHK_INSTRUCTION");
   IElementType CLRFO_DIRECTIVE = new M68kCompositeElementType("CLRFO_DIRECTIVE");
@@ -567,6 +568,9 @@ public interface M68kTypes {
       }
       else if (type == CALLM_INSTRUCTION) {
         return new M68kCallmInstructionImpl(node);
+      }
+      else if (type == CAS_INSTRUCTION) {
+        return new M68kCasInstructionImpl(node);
       }
       else if (type == CHK_2_INSTRUCTION) {
         return new M68kChk2InstructionImpl(node);

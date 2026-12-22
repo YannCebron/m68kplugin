@@ -5,6 +5,7 @@
 ### Added
 
 - MC68020+/CPU32 instructions:
+  - `CAS`
   - `CHK2`
   - `CMP2`
   - `DIVSL`/`DIVUL`

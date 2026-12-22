@@ -133,6 +133,7 @@ public final class M68kTokenGroups {
     BSR,
     BTST,
     CALLM,
+    CAS,
     CHK,
     CHK2,
     CLR,

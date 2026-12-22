@@ -1203,6 +1203,51 @@ label35: bvs.l       label34
 
 ********************************************************************************
 
+* M68kMnemonic{cas, DATA_REGISTER, DATA_REGISTER, ALTERABLE_MEMORY, [BYTE, WORD, LONGWORD], MC68020+, -****}
+         cas         d0,d0,(a0)
+         cas.b       d0,d0,(a0)
+         cas.w       d0,d0,(a0)
+         cas.l       d0,d0,(a0)
+         cas         d0,d0,(a0)+
+         cas.b       d0,d0,(a0)+
+         cas.w       d0,d0,(a0)+
+         cas.l       d0,d0,(a0)+
+         cas         d0,d0,-(a0)
+         cas.b       d0,d0,-(a0)
+         cas.w       d0,d0,-(a0)
+         cas.l       d0,d0,-(a0)
+         cas         d0,d0,42(a0)
+         cas.b       d0,d0,42(a0)
+         cas.w       d0,d0,42(a0)
+         cas.l       d0,d0,42(a0)
+         cas         d0,d0,(-42,a0)
+         cas.b       d0,d0,(-42,a0)
+         cas.w       d0,d0,(-42,a0)
+         cas.l       d0,d0,(-42,a0)
+         cas         d0,d0,12(a0,d0)
+         cas.b       d0,d0,12(a0,d0)
+         cas.w       d0,d0,12(a0,d0)
+         cas.l       d0,d0,12(a0,d0)
+         cas         d0,d0,(12,a0,a0)
+         cas.b       d0,d0,(12,a0,a0)
+         cas.w       d0,d0,(12,a0,a0)
+         cas.l       d0,d0,(12,a0,a0)
+         cas         d0,d0,$4000
+         cas.b       d0,d0,$4000
+         cas.w       d0,d0,$4000
+         cas.l       d0,d0,$4000
+         cas         d0,d0,$4000.W
+         cas.b       d0,d0,$4000.W
+         cas.w       d0,d0,$4000.W
+         cas.l       d0,d0,$4000.W
+         cas         d0,d0,$4000.L
+         cas.b       d0,d0,$4000.L
+         cas.w       d0,d0,$4000.L
+         cas.l       d0,d0,$4000.L
+
+
+********************************************************************************
+
 * M68kMnemonic{chk, DATA, DATA_REGISTER, [WORD], MC68000 Family, TRAP, -*UUU}
          chk         d0,d0
          chk.w       d0,d0
