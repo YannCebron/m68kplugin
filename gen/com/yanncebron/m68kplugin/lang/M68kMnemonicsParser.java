@@ -2347,6 +2347,7 @@ public class M68kMnemonicsParser {
   //                                 cmp2_instruction |
   //                                 divsl_instruction |
   //                                 divul_instruction |
+  //                                 pack_instruction |
   //                                 rtm_instruction |
   //                                 trapcc_instruction |
   //                                 trapcs_instruction |
@@ -2365,7 +2366,8 @@ public class M68kMnemonicsParser {
   //                                 trappl_instruction |
   //                                 trapt_instruction |
   //                                 trapvc_instruction |
-  //                                 trapvs_instruction
+  //                                 trapvs_instruction |
+  //                                 unpk_instruction
   static boolean m68020_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "m68020_instructions")) return false;
     boolean r;
@@ -2375,6 +2377,7 @@ public class M68kMnemonicsParser {
     if (!r) r = cmp2_instruction(b, l + 1);
     if (!r) r = divsl_instruction(b, l + 1);
     if (!r) r = divul_instruction(b, l + 1);
+    if (!r) r = pack_instruction(b, l + 1);
     if (!r) r = rtm_instruction(b, l + 1);
     if (!r) r = trapcc_instruction(b, l + 1);
     if (!r) r = trapcs_instruction(b, l + 1);
@@ -2394,6 +2397,7 @@ public class M68kMnemonicsParser {
     if (!r) r = trapt_instruction(b, l + 1);
     if (!r) r = trapvc_instruction(b, l + 1);
     if (!r) r = trapvs_instruction(b, l + 1);
+    if (!r) r = unpk_instruction(b, l + 1);
     return r;
   }
 
@@ -3251,6 +3255,70 @@ public class M68kMnemonicsParser {
     r = r && bool_i_tail(b, l + 1);
     exit_section_(b, l, m, r, p, null);
     return r || p;
+  }
+
+  /* ********************************************************** */
+  // PACK pack_unpk_tail
+  public static boolean pack_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "pack_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", PACK)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, PACK_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, PACK);
+    p = r; // pin = 1
+    r = r && pack_unpk_tail(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // (adm_drd COMMA adm_drd | adm_apd COMMA adm_apd) COMMA adm_quick
+  static boolean pack_unpk_tail(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "pack_unpk_tail")) return false;
+    if (!nextTokenIs(b, "", DATA_REGISTER, MINUS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_);
+    r = pack_unpk_tail_0(b, l + 1);
+    p = r; // pin = 1
+    r = r && report_error_(b, consumeToken(b, COMMA));
+    r = p && adm_quick(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  // adm_drd COMMA adm_drd | adm_apd COMMA adm_apd
+  private static boolean pack_unpk_tail_0(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "pack_unpk_tail_0")) return false;
+    boolean r;
+    Marker m = enter_section_(b);
+    r = pack_unpk_tail_0_0(b, l + 1);
+    if (!r) r = pack_unpk_tail_0_1(b, l + 1);
+    exit_section_(b, m, null, r);
+    return r;
+  }
+
+  // adm_drd COMMA adm_drd
+  private static boolean pack_unpk_tail_0_0(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "pack_unpk_tail_0_0")) return false;
+    boolean r;
+    Marker m = enter_section_(b);
+    r = adm_drd(b, l + 1);
+    r = r && consumeToken(b, COMMA);
+    r = r && adm_drd(b, l + 1);
+    exit_section_(b, m, null, r);
+    return r;
+  }
+
+  // adm_apd COMMA adm_apd
+  private static boolean pack_unpk_tail_0_1(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "pack_unpk_tail_0_1")) return false;
+    boolean r;
+    Marker m = enter_section_(b);
+    r = adm_apd(b, l + 1);
+    r = r && consumeToken(b, COMMA);
+    r = r && adm_apd(b, l + 1);
+    exit_section_(b, m, null, r);
+    return r;
   }
 
   /* ********************************************************** */
@@ -4513,6 +4581,20 @@ public class M68kMnemonicsParser {
     r = consumeToken(b, UNLK);
     p = r; // pin = 1
     r = r && adm_ard(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // UNPK pack_unpk_tail
+  public static boolean unpk_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "unpk_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", UNPK)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, UNPK_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, UNPK);
+    p = r; // pin = 1
+    r = r && pack_unpk_tail(b, l + 1);
     exit_section_(b, l, m, r, p, null);
     return r || p;
   }

@@ -312,6 +312,7 @@ DATA_SIZE_L=[.][lL]
   "trapv"                                      { yybegin(AFTER_OPERAND); return TRAPV; }
   "link" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return LINK; }
   "unlk"                                       { yybegin(IN_OPERAND); return UNLK; }
+  "unpk"                                       { yybegin(IN_OPERAND); return UNPK; }
 
   "move" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return MOVE; }
   "movea" {DATA_SIZE}?                         { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return MOVEA; }
@@ -324,6 +325,7 @@ DATA_SIZE_L=[.][lL]
   "tst" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TST; }
   "tas" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return TAS; }
   "lea" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return LEA; }
+  "pack"                                       { yybegin(IN_OPERAND); return PACK; }
   "pea" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return PEA; }
   "clr" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return CLR; }
 

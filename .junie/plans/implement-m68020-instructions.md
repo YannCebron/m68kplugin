@@ -2,7 +2,7 @@
 
 ### Status
 
-**Group 1 — Fixed:**
+**Group 1 — Complete:**
 - [x] `extb`
 - [x] `rtm`
 - [x] `trapcc`
@@ -24,18 +24,18 @@
 - [x] `trapt`
 - [x] `trapf`
 
-**Group 2 — Partially fixed (existing operand syntax):**
+**Group 2 — Complete (existing operand syntax):**
 
-**Group 2a — Two operands:**
+**Group 2a — Complete (two operands):**
 - [x] `divsl`
 - [x] `divul`
 - [x] `callm`
 - [x] `chk2`
 - [x] `cmp2`
 
-**Group 2b — Three operands (the registry supports up to four operands):**
-- [ ] `pack`
-- [ ] `unpk`
+**Group 2b — Complete (three operands; the registry supports up to four operands):**
+- [x] `pack`
+- [x] `unpk`
 - [x] `cas`
 
 **Group 3 — Not started (three operands; paired register/address syntax):**
@@ -108,12 +108,12 @@ Vasm's `68020up` model excludes Apollo (`cpu_models.h:9`), but `M68kCpu.GROUP_68
 
 ### Work Groups (By Parser Dependency and Operand Count)
 
-**Group 1 — Fixed:** `extb`, `rtm`, and the 18 `trap*` instructions.
+**Group 1 — Complete:** `extb`, `rtm`, and the 18 `trap*` instructions.
 
-**Group 2 — Existing parser syntax:** These rules use existing register, immediate, and effective-address productions.
+**Group 2 — Complete, existing parser syntax:** These rules use existing register, immediate, and effective-address productions.
 
-- **Group 2a — Two operands:** `divsl`, `divul`, `callm`, `chk2`, and `cmp2`. Parser rules for the unchecked instructions are still required.
-- **Group 2b — Three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions; the registry can store up to four operands.
+- **Group 2a — Complete, two operands:** `divsl`, `divul`, `callm`, `chk2`, and `cmp2`.
+- **Group 2b — Complete, three operands:** `pack`, `unpk`, and `cas`. Their parser operands use existing productions; the registry can store up to four operands.
 
 **Group 3 — Three operands and paired operand syntax:** `cas2`.
 The parser rule needs a pair form `(Rn1):(Rn2)`. Existing parentheses, colon, and register rules can build it. Registry support needs operand mappings for `DD` and `CS`.
@@ -139,10 +139,10 @@ Add MC68020 forms to the existing `m68020_instructions` choice. Keep the closed 
 
 ### Registry Scope
 
-This change includes parser and registry support for `cas`. A parsed instruction does not become a macro-call PSI element, so this scope also removes the stated unresolved-macro false positive.
+This change adds parser and registry support for `cas`, `pack`, and `unpk`. Parsed instructions are not macro-call PSI elements, so this change removes the related unresolved-macro false positive.
 `M68kMnemonic`, its registry lookup, and the registry generator support up to four operands (`src/com/yanncebron/m68kplugin/lang/psi/M68kMnemonic.java`; `M68kMnemonicRegistry.java`; `M68kMnemonicRegistryGeneratorParser.java`).
 CAS uses existing `D_`, `AM`, and `BWL` mappings. Its Apollo memory forms were verified with vasm 2.0f.
-Registry support for `pack` and `unpk` needs any missing operand mappings. Registry support for `cas2` needs `DD` and `CS` mappings. Bit-field instructions need `BD` and `BS` mappings.
+`pack` and `unpk` use the existing `D_`, `PA`, and `QI` operand mappings. They use the existing `UNS` data-size mapping. `cas2` still needs `DD` and `CS` mappings. Bit-field instructions need `BD` and `BS` mappings.
 
 ### Goals
 
@@ -200,7 +200,7 @@ The plugin uses:
 
 ### Key Decisions
 
-- **CAS scope**: Add syntax and registry metadata for `cas`; keep `pack`, `unpk`, `cas2`, and bit-field support for their planned steps.
+- **CAS, PACK, and UNPK scope**: Parser and registry support is complete for all three. Keep `cas2` and bit-field support for their planned steps.
 - **Use verified groups**: Group work by shared parser changes and operand forms. The registry stores up to four operands.
 - **Immediate names**: `adm_quick` accepts only `#expression` in this grammar. It does not check a quick-value range.
 - **`callm`**: The PRM defines an 8-bit argument count from 0 to 255 and a control effective address. Vasm lists `QI,CT`.
@@ -235,7 +235,7 @@ Each variant accepts no operand, an explicitly sized word immediate (for example
 
 **Three operands (registry supports up to four operands):**
 
-**`pack`/`unpk`**: Each instruction accepts `Dn,Dn,#adjustment` or `-(An),-(An),#adjustment`. Use `adm_drd`, `adm_apd`, and the unsized `adm_quick` syntax.
+**`pack`/`unpk`**: Each instruction accepts `Dn,Dn,#adjustment` or `-(An),-(An),#adjustment`. Use `adm_drd`, `adm_apd`, and the unsized `adm_quick` syntax. Share the operand sequence in a private helper and pin after the register pair so incomplete or invalid adjustments preserve the parsed pair.
 
 **`cas`**: Implemented as `CAS data_size_all? adm_drd COMMA adm_drd COMMA operand_alterable_memory`. The registry records its data-register, data-register, and alterable-memory operands, with byte, word, and long sizes.
 
@@ -267,20 +267,21 @@ The PRM specifies immediate or data-register offsets and widths. The parser can 
 
 # Delivery Steps
 
-###   Step 1: Group 1: Fixed instructions
+###   Step 1: Group 1: Completed instructions
 Complete. No further work is required for `extb`, `rtm`, or the 18 `trap*` instructions.
 
 ###   Step 2: Group 2: Existing parser syntax
-Partially completed: `divsl` and `divul` have optional `.L`, `Dr:Dq`, and deprecated `Dn` alias forms. `callm` uses an immediate argument count and a control effective address. CAS parser and registry support is complete.
-Add the remaining two instructions: `pack` and `unpk`.
+Complete. The parser and registry support `pack` and `unpk` with both verified operand forms. `cpu32_instructions` remains unchanged.
 
-- Add mnemonic tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`
-- Add lexer rules in `_M68kLexer.flex`
-- Add BNF rules with the verified sizes and operand forms
-- Add MC68020 forms to `m68020_instructions`
-- Keep `cpu32_instructions` unchanged; `chk2` and `cmp2` also support MC68020
-- Add parser tests for each instruction and operand form
-- Add the mnemonic words to `plugin-resources/dictionaries/m68k.dic`
+- [x] Add `PACK` and `UNPK` tokens to `M68kTokenTypes.java` and `M68kTokenGroups.INSTRUCTIONS`.
+- [x] Add lexer rules to `_M68kLexer.flex`.
+- [x] Add a shared, pinned BNF tail for `Dn,Dn,#adjustment` and `-(An),-(An),#adjustment`.
+- [x] Add both rules to `m68020_instructions` and keep `cpu32_instructions` unchanged.
+- [x] Add parser tests for valid forms, wrong operand forms, and missing or non-immediate adjustments.
+- [x] Add both mnemonic words to `plugin-resources/dictionaries/m68k.dic`.
+- [x] Add registry runtime entries and regenerate `M68kMnemonicRegistry.java`.
+- [x] Refresh `testData/sanity/AllInstructionsParsing.s` from the generated output.
+- [x] Add reference documentation and changelog entries.
 
 ###   Step 3: Group 3: Paired operand syntax
 Not started. Add `cas2` with its two colon-separated data-register pairs and its paired `(Rn1):(Rn2)` operand.

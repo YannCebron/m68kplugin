@@ -1074,6 +1074,10 @@ public class M68kVisitor extends PsiElementVisitor {
     visitDirective(o);
   }
 
+  public void visitPackInstruction(@NotNull M68kPackInstruction o) {
+    visitInstruction(o);
+  }
+
   public void visitPageDirective(@NotNull M68kPageDirective o) {
     visitDirective(o);
   }
@@ -1489,6 +1493,10 @@ public class M68kVisitor extends PsiElementVisitor {
   }
 
   public void visitUnlkInstruction(@NotNull M68kUnlkInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitUnpkInstruction(@NotNull M68kUnpkInstruction o) {
     visitInstruction(o);
   }
 

@@ -223,7 +223,7 @@ public final class M68kMnemonicRegistry {
   private M68kMnemonicRegistry() {
     MultiMap<IElementType, M68kMnemonic> mnemonics = MultiMap.createLinked();
 
-// Total mnemonics: 308
+// Total mnemonics: 312
 
 // ABCD ------------------------------------------------------------------------
 
@@ -1555,6 +1555,18 @@ public final class M68kMnemonicRegistry {
       .tested("?????")
       .build();
 
+// PACK ------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.PACK)
+      .first(DATA_REGISTER).second(DATA_REGISTER).third(QUICK_IMMEDIATE)
+      .cpus(GROUP_68020_UP)
+      .build();
+
+    create(mnemonics, M68kTokenTypes.PACK)
+      .first(ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT).second(ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT).third(QUICK_IMMEDIATE)
+      .cpus(GROUP_68020_UP)
+      .build();
+
 // PEA -------------------------------------------------------------------------
 
     create(mnemonics, M68kTokenTypes.PEA).dataSizes(GROUP_L)
@@ -2290,6 +2302,18 @@ public final class M68kMnemonicRegistry {
 
     create(mnemonics, M68kTokenTypes.UNLK)
       .first(ADDRESS_REGISTER)
+      .build();
+
+// UNPK ------------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.UNPK)
+      .first(DATA_REGISTER).second(DATA_REGISTER).third(QUICK_IMMEDIATE)
+      .cpus(GROUP_68020_UP)
+      .build();
+
+    create(mnemonics, M68kTokenTypes.UNPK)
+      .first(ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT).second(ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT).third(QUICK_IMMEDIATE)
+      .cpus(GROUP_68020_UP)
       .build();
 
     registry = freezeMnemonics(mnemonics);

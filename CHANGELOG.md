@@ -10,6 +10,7 @@
   - `CMP2`
   - `DIVSL`/`DIVUL`
   - `EXTB`
+  - `PACK`/`UNPK`
   - Conditional trap instructions (`TRAPcc` family)
 - MC68020 instructions:
   - `CALLM`

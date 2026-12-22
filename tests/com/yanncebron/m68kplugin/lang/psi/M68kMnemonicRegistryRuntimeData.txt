@@ -465,6 +465,11 @@ PRIVILEGED, TRAP,       OOOOO,  ?????
 "ori",      {IM,_SR},   W,      m68000up
 PRIVILEGED, TRAP,       OOOOO,  ?????
 
+"pack",     {D_,D_,QI}, UNS,    m68020up
+-,          -
+"pack",     {PA,PA,QI}, UNS,    m68020up
+-,          -
+
 "pea",      {CT},       L,      m68000up
 -,          -
 
@@ -724,4 +729,8 @@ PRIVILEGED, TRAP,       IIIII
 -,          -,          -**00
 
 "unlk",     {A_},       UNS,    m68000up
+-,          -
+"unpk",     {D_,D_,QI}, UNS,    m68020up
+-,          -
+"unpk",     {PA,PA,QI}, UNS,    m68020up
 -,          -

@@ -263,6 +263,7 @@ public interface M68kTypes {
   IElementType OR_EXPRESSION = new M68kCompositeElementType("OR_EXPRESSION");
   IElementType OR_INSTRUCTION = new M68kCompositeElementType("OR_INSTRUCTION");
   IElementType OUTPUT_DIRECTIVE = new M68kCompositeElementType("OUTPUT_DIRECTIVE");
+  IElementType PACK_INSTRUCTION = new M68kCompositeElementType("PACK_INSTRUCTION");
   IElementType PAGE_DIRECTIVE = new M68kCompositeElementType("PAGE_DIRECTIVE");
   IElementType PAREN_EXPRESSION = new M68kCompositeElementType("PAREN_EXPRESSION");
   IElementType PEA_INSTRUCTION = new M68kCompositeElementType("PEA_INSTRUCTION");
@@ -358,6 +359,7 @@ public interface M68kTypes {
   IElementType UNARY_NOT_EXPRESSION = new M68kCompositeElementType("UNARY_NOT_EXPRESSION");
   IElementType UNARY_PLUS_EXPRESSION = new M68kCompositeElementType("UNARY_PLUS_EXPRESSION");
   IElementType UNLK_INSTRUCTION = new M68kCompositeElementType("UNLK_INSTRUCTION");
+  IElementType UNPK_INSTRUCTION = new M68kCompositeElementType("UNPK_INSTRUCTION");
   IElementType XDEF_DIRECTIVE = new M68kCompositeElementType("XDEF_DIRECTIVE");
   IElementType XOR_EXPRESSION = new M68kCompositeElementType("XOR_EXPRESSION");
   IElementType XREF_DIRECTIVE = new M68kCompositeElementType("XREF_DIRECTIVE");
@@ -1076,6 +1078,9 @@ public interface M68kTypes {
       else if (type == OUTPUT_DIRECTIVE) {
         return new M68kOutputDirectiveImpl(node);
       }
+      else if (type == PACK_INSTRUCTION) {
+        return new M68kPackInstructionImpl(node);
+      }
       else if (type == PAGE_DIRECTIVE) {
         return new M68kPageDirectiveImpl(node);
       }
@@ -1360,6 +1365,9 @@ public interface M68kTypes {
       }
       else if (type == UNLK_INSTRUCTION) {
         return new M68kUnlkInstructionImpl(node);
+      }
+      else if (type == UNPK_INSTRUCTION) {
+        return new M68kUnpkInstructionImpl(node);
       }
       else if (type == XDEF_DIRECTIVE) {
         return new M68kXdefDirectiveImpl(node);

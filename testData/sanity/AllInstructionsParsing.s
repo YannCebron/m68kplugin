@@ -5609,6 +5609,15 @@ label54: dbvs        d0,label54
 
 ********************************************************************************
 
+* M68kMnemonic{pack, DATA_REGISTER, DATA_REGISTER, QUICK_IMMEDIATE, [UNSIZED], MC68020+}
+         pack      d0,d0,#1
+
+* M68kMnemonic{pack, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, QUICK_IMMEDIATE, [UNSIZED], MC68020+}
+         pack      -(a0),-(a0),#1
+
+
+********************************************************************************
+
 * M68kMnemonic{pea, CONTROL, NONE, [LONGWORD], MC68000 Family}
          pea         (a0)
          pea.l       (a0)
@@ -7307,6 +7316,15 @@ label54: dbvs        d0,label54
 
 * M68kMnemonic{unlk, ADDRESS_REGISTER, NONE, [UNSIZED], MC68000 Family}
          unlk      a0
-* Instructions count: 159
 
-* 0/6174
+
+********************************************************************************
+
+* M68kMnemonic{unpk, DATA_REGISTER, DATA_REGISTER, QUICK_IMMEDIATE, [UNSIZED], MC68020+}
+         unpk      d0,d0,#1
+
+* M68kMnemonic{unpk, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, QUICK_IMMEDIATE, [UNSIZED], MC68020+}
+         unpk      -(a0),-(a0),#1
+* Instructions count: 162
+
+* 0/6218

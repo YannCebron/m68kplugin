@@ -261,6 +261,7 @@ public final class M68kTokenTypes {
   public static final IElementType ORG = new M68kTokenType("org");
   public static final IElementType ORI = new M68kTokenType("ori");
   public static final IElementType OUTPUT = new M68kTokenType("output");
+  public static final IElementType PACK = new M68kTokenType("pack");
   public static final IElementType PAGE = new M68kTokenType("page");
   public static final IElementType PC = new M68kTokenType("pc");
   public static final IElementType PEA = new M68kTokenType("pea");
@@ -361,6 +362,7 @@ public final class M68kTokenTypes {
   public static final IElementType TST = new M68kTokenType("tst");
   public static final IElementType TTL = new M68kTokenType("ttl");
   public static final IElementType UNLK = new M68kTokenType("unlk");
+  public static final IElementType UNPK = new M68kTokenType("unpk");
   public static final IElementType USP = new M68kTokenType("usp");
   public static final IElementType VBR = new M68kTokenType("vbr");
   public static final IElementType XDEF = new M68kTokenType("xdef");

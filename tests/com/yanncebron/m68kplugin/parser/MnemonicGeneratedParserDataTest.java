@@ -161,8 +161,8 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
       }
     }
 
-    assertEquals(187375, total);
-    assertEquals(6885, skippedValidCount);
+    assertEquals(188339, total);
+    assertEquals(6889, skippedValidCount);
     assertEquals(1536, matchedByMnemonicCount);
     assertEmpty(failedVariants);
   }
@@ -190,7 +190,7 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
 
     dump("* Instructions count: " + M68kTokenGroups.INSTRUCTIONS.getTypes().length);
 
-    assertEquals(6214, total);
+    assertEquals(6218, total);
     assertEmpty(failedVariants);
   }
 

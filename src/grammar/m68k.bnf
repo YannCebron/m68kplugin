@@ -1209,6 +1209,7 @@ private m68020_instructions ::= callm_instruction |
                                 cmp2_instruction |
                                 divsl_instruction |
                                 divul_instruction |
+                                pack_instruction |
                                 rtm_instruction |
                                 trapcc_instruction |
                                 trapcs_instruction |
@@ -1227,7 +1228,8 @@ private m68020_instructions ::= callm_instruction |
                                 trappl_instruction |
                                 trapt_instruction |
                                 trapvc_instruction |
-                                trapvs_instruction
+                                trapvs_instruction |
+                                unpk_instruction
 
 callm_instruction ::= CALLM adm_quick COMMA operand_control
 
@@ -1255,6 +1257,34 @@ private divsl_divul_tail ::= data_size_long? operand_data COMMA (adm_double_drd 
 
 divsl_instruction ::= DIVSL divsl_divul_tail
 divul_instruction ::= DIVUL divsl_divul_tail
+
+private pack_unpk_tail ::= (adm_drd COMMA adm_drd | adm_apd COMMA adm_apd) COMMA adm_quick
+{
+  pin = 1
+}
+
+pack_instruction ::= PACK pack_unpk_tail
+{
+  methods = [
+    adm_drd = ""
+    sourceDataRegister = "adm_drd[0]"
+    destinationDataRegister = "adm_drd[1]"
+    adm_apd = ""
+    sourceMemory = "adm_apd[0]"
+    destinationMemory = "adm_apd[1]"
+  ]
+}
+unpk_instruction ::= UNPK pack_unpk_tail
+{
+  methods = [
+    adm_drd = ""
+    sourceDataRegister = "adm_drd[0]"
+    destinationDataRegister = "adm_drd[1]"
+    adm_apd = ""
+    sourceMemory = "adm_apd[0]"
+    destinationMemory = "adm_apd[1]"
+  ]
+}
 
 rtm_instruction ::= RTM adm_rrd
 

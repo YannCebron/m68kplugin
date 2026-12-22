@@ -174,6 +174,7 @@ public final class M68kTokenGroups {
     NOT,
     OR,
     ORI,
+    PACK,
     PEA,
     RESET,
     ROL,
@@ -215,7 +216,8 @@ public final class M68kTokenGroups {
     TRAPVC,
     TRAPVS,
     TST,
-    UNLK
+    UNLK,
+    UNPK
   ), BCC_INSTRUCTIONS, DBCC_INSTRUCTIONS, SCC_INSTRUCTIONS, CPU32_INSTRUCTIONS);
 
   public static final TokenSet DATA_SIZES = TokenSet.create(
