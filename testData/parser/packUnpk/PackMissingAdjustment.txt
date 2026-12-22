@@ -1,0 +1,12 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kPackInstructionImpl(PACK_INSTRUCTION)
+    PsiElement(pack)('pack')
+    PsiWhiteSpace(' ')
+    M68kAdmDrdImpl(ADM_DRD)
+      PsiElement(Dn)('d0')
+    PsiElement(,)(',')
+    M68kAdmDrdImpl(ADM_DRD)
+      PsiElement(Dn)('d1')
+    PsiErrorElement:',' expected
+      <empty list>

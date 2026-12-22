@@ -1,0 +1,13 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kPackInstructionImpl(PACK_INSTRUCTION)
+    PsiElement(pack)('pack')
+    PsiErrorElement:'-' or Dn expected, got 'a0'
+      <empty list>
+  PsiWhiteSpace(' ')
+  PsiElement(An)('a0')
+  PsiElement(,)(',')
+  PsiElement(An)('a1')
+  PsiElement(,)(',')
+  PsiElement(#)('#')
+  PsiElement(dec_number)('0')

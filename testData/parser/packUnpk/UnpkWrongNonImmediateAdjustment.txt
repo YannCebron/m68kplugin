@@ -1,0 +1,22 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kUnpkInstructionImpl(UNPK_INSTRUCTION)
+    PsiElement(unpk)('unpk')
+    PsiWhiteSpace(' ')
+    M68kAdmApdImpl(ADM_APD)
+      PsiElement(-)('-')
+      PsiElement(()('(')
+      M68kAdmArdImpl(ADM_ARD)
+        PsiElement(An)('a0')
+      PsiElement())(')')
+    PsiElement(,)(',')
+    M68kAdmApdImpl(ADM_APD)
+      PsiElement(-)('-')
+      PsiElement(()('(')
+      M68kAdmArdImpl(ADM_ARD)
+        PsiElement(An)('a1')
+      PsiElement())(')')
+    PsiElement(,)(',')
+    PsiErrorElement:<Quick #Imm> expected, got '1'
+      <empty list>
+  PsiElement(dec_number)('1')

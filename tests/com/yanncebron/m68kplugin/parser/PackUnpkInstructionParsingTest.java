@@ -25,25 +25,43 @@ public class PackUnpkInstructionParsingTest extends M68kParsingTestCase {
     super("packUnpk");
   }
 
-  public void testDataRegisterForms() throws Exception {
-    doCodeTest(" pack d0,d1,#0\n" +
-               " unpk d2,d3,#$3030");
+  public void testPackDataRegisters() throws Exception {
+    doCodeTest(" pack d0,d1,#0");
   }
 
-  public void testPredecrementForms() throws Exception {
-    doCodeTest(" pack -(a0),-(a1),#0\n" +
-               " unpk -(a2),-(a3),#$3030");
+  public void testUnpkDataRegisters() throws Exception {
+    doCodeTest(" unpk d2,d3,#$3030");
   }
 
-  public void testWrongOperandForms() throws Exception {
-    doCodeTest(" pack a0,a1,#0\n" +
-               " unpk (a0),(a1),#0\n" +
-               " pack d0,-(a1),#0\n" +
-               " unpk -(a0),d1,#0");
+  public void testPackPredecrement() throws Exception {
+    doCodeTest(" pack -(a0),-(a1),#0");
   }
 
-  public void testMissingOrNonImmediateAdjustment() throws Exception {
-    doCodeTest(" pack d0,d1\n" +
-               " unpk -(a0),-(a1),1");
+  public void testUnpkPredecrement() throws Exception {
+    doCodeTest(" unpk -(a2),-(a3),#$3030");
+  }
+
+  public void testPackWrongFirstOperand() throws Exception {
+    doCodeTest(" pack a0,a1,#0");
+  }
+
+  public void testUnpkWrongFirstOperand() throws Exception {
+    doCodeTest(" unpk (a0),(a1),#0");
+  }
+
+  public void testPackWrongMixedOperands() throws Exception {
+    doCodeTest(" pack d0,-(a1),#0");
+  }
+
+  public void testUnpkWrongMixedOperands() throws Exception {
+    doCodeTest(" unpk -(a0),d1,#0");
+  }
+
+  public void testPackMissingAdjustment() throws Exception {
+    doCodeTest(" pack d0,d1");
+  }
+
+  public void testUnpkWrongNonImmediateAdjustment() throws Exception {
+    doCodeTest(" unpk -(a0),-(a1),1");
   }
 }
