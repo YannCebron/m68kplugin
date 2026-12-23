@@ -191,6 +191,9 @@ PRIVILEGED, TRAP,       AAAAA,  ?????
 "cas",      {D_,D_,AM}, BWL,    m68020up
 -,          -,          -****
 
+"cas2",     {DD,DD,CS}, WL,     m68020up
+-,          -,          -****
+
 "chk",      {DA,D_},    W,      m68000up
 -,          TRAP,       -*UUU
 "chk",      {DA,D_},    L,      m68020up

@@ -1248,6 +1248,23 @@ label35: bvs.l       label34
 
 ********************************************************************************
 
+* M68kMnemonic{cas2, DOUBLE_DATA_REGISTER, DOUBLE_DATA_REGISTER, CAS2_ADDRESS_PAIR, [WORD, LONGWORD], MC68020+, -****}
+         cas2        d0:d1,d0:d1,(a0):(a1)
+         cas2.w      d0:d1,d0:d1,(a0):(a1)
+         cas2.l      d0:d1,d0:d1,(a0):(a1)
+         cas2        d0:d1,d0:d1,(d0):(d1)
+         cas2.w      d0:d1,d0:d1,(d0):(d1)
+         cas2.l      d0:d1,d0:d1,(d0):(d1)
+         cas2        d0:d1,d0:d1,(a0):(d1)
+         cas2.w      d0:d1,d0:d1,(a0):(d1)
+         cas2.l      d0:d1,d0:d1,(a0):(d1)
+         cas2        d0:d1,d0:d1,(d0):(a1)
+         cas2.w      d0:d1,d0:d1,(d0):(a1)
+         cas2.l      d0:d1,d0:d1,(d0):(a1)
+
+
+********************************************************************************
+
 * M68kMnemonic{chk, DATA, DATA_REGISTER, [WORD], MC68000 Family, TRAP, -*UUU}
          chk         d0,d0
          chk.w       d0,d0
@@ -7325,6 +7342,6 @@ label54: dbvs        d0,label54
 
 * M68kMnemonic{unpk, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, QUICK_IMMEDIATE, [UNSIZED], MC68020+}
          unpk      -(a0),-(a0),#1
-* Instructions count: 162
+* Instructions count: 163
 
-* 0/6218
+* 0/6230

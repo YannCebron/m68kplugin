@@ -1202,6 +1202,32 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // CAS2 data_size_word_long? adm_double_drd COMMA adm_double_drd COMMA adm_double_register_indirect
+  public static boolean cas2_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "cas2_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", CAS2)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, CAS_2_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, CAS2);
+    p = r; // pin = 1
+    r = r && report_error_(b, cas2_instruction_1(b, l + 1));
+    r = p && report_error_(b, adm_double_drd(b, l + 1)) && r;
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && report_error_(b, adm_double_drd(b, l + 1)) && r;
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && adm_double_register_indirect(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  // data_size_word_long?
+  private static boolean cas2_instruction_1(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "cas2_instruction_1")) return false;
+    data_size_word_long(b, l + 1);
+    return true;
+  }
+
+  /* ********************************************************** */
   // CAS data_size_all? adm_drd COMMA adm_drd COMMA operand_alterable_memory
   public static boolean cas_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "cas_instruction")) return false;
@@ -2343,6 +2369,7 @@ public class M68kMnemonicsParser {
   /* ********************************************************** */
   // callm_instruction |
   //                                 cas_instruction |
+  //                                 cas2_instruction |
   //                                 chk2_instruction |
   //                                 cmp2_instruction |
   //                                 divsl_instruction |
@@ -2373,6 +2400,7 @@ public class M68kMnemonicsParser {
     boolean r;
     r = callm_instruction(b, l + 1);
     if (!r) r = cas_instruction(b, l + 1);
+    if (!r) r = cas2_instruction(b, l + 1);
     if (!r) r = chk2_instruction(b, l + 1);
     if (!r) r = cmp2_instruction(b, l + 1);
     if (!r) r = divsl_instruction(b, l + 1);

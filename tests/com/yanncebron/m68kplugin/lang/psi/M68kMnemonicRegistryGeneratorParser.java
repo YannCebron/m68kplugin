@@ -53,6 +53,7 @@ final class M68kMnemonicRegistryGeneratorParser {
     entry("AY", M68kOperand.ALL),
     entry("D_", M68kOperand.DATA_REGISTER),
     entry("DD", M68kOperand.DOUBLE_DATA_REGISTER),
+    entry("CS", M68kOperand.CAS2_ADDRESS_PAIR),
     entry("A_", M68kOperand.ADDRESS_REGISTER),
     entry("R_", M68kOperand.DATA_OR_ADDRESS_REGISTER),
     entry("RL", M68kOperand.DATA_OR_ADDRESS_REGISTER_LIST),

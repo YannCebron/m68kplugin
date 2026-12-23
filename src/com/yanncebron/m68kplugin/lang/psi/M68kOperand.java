@@ -222,6 +222,11 @@ public enum M68kOperand {
   DOUBLE_DATA_REGISTER(M68kAddressMode.DOUBLE_DATA_REGISTER),
 
   /**
+   * vasm: {@code CS}
+   */
+  CAS2_ADDRESS_PAIR(M68kAddressMode.DOUBLE_REGISTER_INDIRECT),
+
+  /**
    * vasm: {@code A_}
    */
   ADDRESS_REGISTER(M68kAddressMode.ADDRESS_REGISTER),

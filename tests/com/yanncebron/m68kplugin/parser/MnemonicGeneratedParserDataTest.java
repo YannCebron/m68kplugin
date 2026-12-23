@@ -161,8 +161,8 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
       }
     }
 
-    assertEquals(188339, total);
-    assertEquals(6889, skippedValidCount);
+    assertEquals(208635, total);
+    assertEquals(7036, skippedValidCount);
     assertEquals(1536, matchedByMnemonicCount);
     assertEmpty(failedVariants);
   }
@@ -190,7 +190,7 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
 
     dump("* Instructions count: " + M68kTokenGroups.INSTRUCTIONS.getTypes().length);
 
-    assertEquals(6218, total);
+    assertEquals(6230, total);
     assertEmpty(failedVariants);
   }
 
@@ -361,6 +361,8 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
   private static final Map<M68kAddressMode, List<String>> ADDRESS_MODE_TEXT = Map.ofEntries(
     entry(M68kAddressMode.DATA_REGISTER, List.of("d0")),
     entry(M68kAddressMode.DOUBLE_DATA_REGISTER, List.of("d0:d1")),
+    entry(M68kAddressMode.DOUBLE_REGISTER_INDIRECT,
+      List.of("(a0):(a1)", "(d0):(d1)", "(a0):(d1)", "(d0):(a1)")),
     entry(M68kAddressMode.ADDRESS_REGISTER, List.of("a0")),
     entry(M68kAddressMode.ADDRESS_REGISTER_INDIRECT, List.of("(a0)")),
     entry(M68kAddressMode.ADDRESS_REGISTER_INDIRECT_POST_INCREMENT, List.of("(a0)+")),

@@ -309,6 +309,7 @@ DATA_SIZE_L=[.][lL]
   "bkpt"                                       { yybegin(IN_OPERAND); return BKPT; }
   "callm"                                      { yybegin(IN_OPERAND); return CALLM; }
   "cas" {DATA_SIZE}?                           { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return CAS; }
+  "cas2" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return CAS2; }
   "trapv"                                      { yybegin(AFTER_OPERAND); return TRAPV; }
   "link" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return LINK; }
   "unlk"                                       { yybegin(IN_OPERAND); return UNLK; }

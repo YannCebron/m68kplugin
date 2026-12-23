@@ -43,6 +43,7 @@ public interface M68kTypes {
   IElementType ADM_CCR = new M68kCompositeElementType("ADM_CCR");
   IElementType ADM_DFC = new M68kCompositeElementType("ADM_DFC");
   IElementType ADM_DOUBLE_DRD = new M68kCompositeElementType("ADM_DOUBLE_DRD");
+  IElementType ADM_DOUBLE_REGISTER_INDIRECT = new M68kCompositeElementType("ADM_DOUBLE_REGISTER_INDIRECT");
   IElementType ADM_DRD = new M68kCompositeElementType("ADM_DRD");
   IElementType ADM_IMM = new M68kCompositeElementType("ADM_IMM");
   IElementType ADM_PCD = new M68kCompositeElementType("ADM_PCD");
@@ -93,6 +94,7 @@ public interface M68kTypes {
   IElementType BVC_INSTRUCTION = new M68kCompositeElementType("BVC_INSTRUCTION");
   IElementType BVS_INSTRUCTION = new M68kCompositeElementType("BVS_INSTRUCTION");
   IElementType CALLM_INSTRUCTION = new M68kCompositeElementType("CALLM_INSTRUCTION");
+  IElementType CAS_2_INSTRUCTION = new M68kCompositeElementType("CAS_2_INSTRUCTION");
   IElementType CAS_INSTRUCTION = new M68kCompositeElementType("CAS_INSTRUCTION");
   IElementType CHK_2_INSTRUCTION = new M68kCompositeElementType("CHK_2_INSTRUCTION");
   IElementType CHK_INSTRUCTION = new M68kCompositeElementType("CHK_INSTRUCTION");
@@ -421,6 +423,9 @@ public interface M68kTypes {
       else if (type == ADM_DOUBLE_DRD) {
         return new M68kAdmDoubleDrdImpl(node);
       }
+      else if (type == ADM_DOUBLE_REGISTER_INDIRECT) {
+        return new M68kAdmDoubleRegisterIndirectImpl(node);
+      }
       else if (type == ADM_DRD) {
         return new M68kAdmDrdImpl(node);
       }
@@ -570,6 +575,9 @@ public interface M68kTypes {
       }
       else if (type == CALLM_INSTRUCTION) {
         return new M68kCallmInstructionImpl(node);
+      }
+      else if (type == CAS_2_INSTRUCTION) {
+        return new M68kCas2InstructionImpl(node);
       }
       else if (type == CAS_INSTRUCTION) {
         return new M68kCasInstructionImpl(node);

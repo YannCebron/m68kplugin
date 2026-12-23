@@ -46,6 +46,11 @@ public enum M68kAddressMode {
   DOUBLE_DATA_REGISTER("Dx:Dy", M68kAdmDoubleDrd.class),
 
   /**
+   * CAS2, Ref 4-66, {@link M68kAdmDoubleRegisterIndirect}
+   */
+  DOUBLE_REGISTER_INDIRECT("(Rn):(Rn)", M68kAdmDoubleRegisterIndirect.class),
+
+  /**
    * Ref 2.2.2, {@link M68kAdmArd}
    */
   ADDRESS_REGISTER("An", M68kAdmArd.class) {

@@ -104,6 +104,10 @@ public class M68kVisitor extends PsiElementVisitor {
     visitAdm(o);
   }
 
+  public void visitAdmDoubleRegisterIndirect(@NotNull M68kAdmDoubleRegisterIndirect o) {
+    visitAdm(o);
+  }
+
   public void visitAdmDrd(@NotNull M68kAdmDrd o) {
     visitAdmWithRegister(o);
   }
@@ -333,6 +337,11 @@ public class M68kVisitor extends PsiElementVisitor {
 
   public void visitCallmInstruction(@NotNull M68kCallmInstruction o) {
     visitInstruction(o);
+  }
+
+  public void visitCas2Instruction(@NotNull M68kCas2Instruction o) {
+    visitDataSized(o);
+    // visitInstruction(o);
   }
 
   public void visitCasInstruction(@NotNull M68kCasInstruction o) {

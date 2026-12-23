@@ -134,6 +134,7 @@ public final class M68kTokenGroups {
     BTST,
     CALLM,
     CAS,
+    CAS2,
     CHK,
     CHK2,
     CLR,
