@@ -613,6 +613,126 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
+  // BFCHG operand_bit_field_bd
+  public static boolean bfchg_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfchg_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFCHG)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFCHG_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFCHG);
+    p = r; // pin = 1
+    r = r && operand_bit_field_bd(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFCLR operand_bit_field_bd
+  public static boolean bfclr_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfclr_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFCLR)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFCLR_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFCLR);
+    p = r; // pin = 1
+    r = r && operand_bit_field_bd(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFEXTS operand_bit_field_bs COMMA adm_drd
+  public static boolean bfexts_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfexts_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFEXTS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFEXTS_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFEXTS);
+    p = r; // pin = 1
+    r = r && report_error_(b, operand_bit_field_bs(b, l + 1));
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && adm_drd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFEXTU operand_bit_field_bs COMMA adm_drd
+  public static boolean bfextu_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfextu_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFEXTU)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFEXTU_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFEXTU);
+    p = r; // pin = 1
+    r = r && report_error_(b, operand_bit_field_bs(b, l + 1));
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && adm_drd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFFFO operand_bit_field_bs COMMA adm_drd
+  public static boolean bfffo_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfffo_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFFFO)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFFFO_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFFFO);
+    p = r; // pin = 1
+    r = r && report_error_(b, operand_bit_field_bs(b, l + 1));
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && adm_drd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFINS adm_drd COMMA operand_bit_field_bd
+  public static boolean bfins_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfins_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFINS)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFINS_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFINS);
+    p = r; // pin = 1
+    r = r && report_error_(b, adm_drd(b, l + 1));
+    r = p && report_error_(b, consumeToken(b, COMMA)) && r;
+    r = p && operand_bit_field_bd(b, l + 1) && r;
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFSET operand_bit_field_bd
+  public static boolean bfset_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bfset_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFSET)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFSET_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFSET);
+    p = r; // pin = 1
+    r = r && operand_bit_field_bd(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
+  // BFTST operand_bit_field_bs
+  public static boolean bftst_instruction(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bftst_instruction")) return false;
+    if (!nextTokenIs(b, "<instruction>", BFTST)) return false;
+    boolean r, p;
+    Marker m = enter_section_(b, l, _NONE_, BFTST_INSTRUCTION, "<instruction>");
+    r = consumeToken(b, BFTST);
+    p = r; // pin = 1
+    r = r && operand_bit_field_bs(b, l + 1);
+    exit_section_(b, l, m, r, p, null);
+    return r || p;
+  }
+
+  /* ********************************************************** */
   // BGE bCC_tail
   public static boolean bge_instruction(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "bge_instruction")) return false;
@@ -678,6 +798,34 @@ public class M68kMnemonicsParser {
     r = r && bCC_tail(b, l + 1);
     exit_section_(b, l, m, r, p, null);
     return r || p;
+  }
+
+  /* ********************************************************** */
+  // expression | adm_drd
+  public static boolean bit_field_component(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bit_field_component")) return false;
+    boolean r;
+    Marker m = enter_section_(b, l, _NONE_, BIT_FIELD_COMPONENT, "<bit field component>");
+    r = M68kExpressionParser.expression(b, l + 1, -1);
+    if (!r) r = adm_drd(b, l + 1);
+    exit_section_(b, l, m, r, false, null);
+    return r;
+  }
+
+  /* ********************************************************** */
+  // L_BRACE bit_field_component COLON bit_field_component R_BRACE
+  public static boolean bit_field_specifier(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "bit_field_specifier")) return false;
+    if (!nextTokenIs(b, L_BRACE)) return false;
+    boolean r;
+    Marker m = enter_section_(b);
+    r = consumeToken(b, L_BRACE);
+    r = r && bit_field_component(b, l + 1);
+    r = r && consumeToken(b, COLON);
+    r = r && bit_field_component(b, l + 1);
+    r = r && consumeToken(b, R_BRACE);
+    exit_section_(b, m, BIT_FIELD_SPECIFIER, r);
+    return r;
   }
 
   /* ********************************************************** */
@@ -2367,7 +2515,15 @@ public class M68kMnemonicsParser {
   }
 
   /* ********************************************************** */
-  // callm_instruction |
+  // bfchg_instruction |
+  //                                 bfclr_instruction |
+  //                                 bfexts_instruction |
+  //                                 bfextu_instruction |
+  //                                 bfffo_instruction |
+  //                                 bfins_instruction |
+  //                                 bfset_instruction |
+  //                                 bftst_instruction |
+  //                                 callm_instruction |
   //                                 cas_instruction |
   //                                 cas2_instruction |
   //                                 chk2_instruction |
@@ -2398,7 +2554,15 @@ public class M68kMnemonicsParser {
   static boolean m68020_instructions(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "m68020_instructions")) return false;
     boolean r;
-    r = callm_instruction(b, l + 1);
+    r = bfchg_instruction(b, l + 1);
+    if (!r) r = bfclr_instruction(b, l + 1);
+    if (!r) r = bfexts_instruction(b, l + 1);
+    if (!r) r = bfextu_instruction(b, l + 1);
+    if (!r) r = bfffo_instruction(b, l + 1);
+    if (!r) r = bfins_instruction(b, l + 1);
+    if (!r) r = bfset_instruction(b, l + 1);
+    if (!r) r = bftst_instruction(b, l + 1);
+    if (!r) r = callm_instruction(b, l + 1);
     if (!r) r = cas_instruction(b, l + 1);
     if (!r) r = cas2_instruction(b, l + 1);
     if (!r) r = chk2_instruction(b, l + 1);
@@ -3255,6 +3419,48 @@ public class M68kMnemonicsParser {
     r = r && tail_data_size_all___alterable_data(b, l + 1);
     exit_section_(b, l, m, r, p, null);
     return r || p;
+  }
+
+  /* ********************************************************** */
+  // (adm_drd | operand_alterable_control) bit_field_specifier
+  static boolean operand_bit_field_bd(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "operand_bit_field_bd")) return false;
+    boolean r;
+    Marker m = enter_section_(b, l, _NONE_, null, "<BIT_FIELD>");
+    r = operand_bit_field_bd_0(b, l + 1);
+    r = r && bit_field_specifier(b, l + 1);
+    exit_section_(b, l, m, r, false, null);
+    return r;
+  }
+
+  // adm_drd | operand_alterable_control
+  private static boolean operand_bit_field_bd_0(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "operand_bit_field_bd_0")) return false;
+    boolean r;
+    r = adm_drd(b, l + 1);
+    if (!r) r = operand_alterable_control(b, l + 1);
+    return r;
+  }
+
+  /* ********************************************************** */
+  // (adm_drd | operand_control) bit_field_specifier
+  static boolean operand_bit_field_bs(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "operand_bit_field_bs")) return false;
+    boolean r;
+    Marker m = enter_section_(b, l, _NONE_, null, "<BIT_FIELD>");
+    r = operand_bit_field_bs_0(b, l + 1);
+    r = r && bit_field_specifier(b, l + 1);
+    exit_section_(b, l, m, r, false, null);
+    return r;
+  }
+
+  // adm_drd | operand_control
+  private static boolean operand_bit_field_bs_0(PsiBuilder b, int l) {
+    if (!recursion_guard_(b, l, "operand_bit_field_bs_0")) return false;
+    boolean r;
+    r = adm_drd(b, l + 1);
+    if (!r) r = operand_control(b, l + 1);
+    return r;
   }
 
   /* ********************************************************** */

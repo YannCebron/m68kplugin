@@ -36,9 +36,11 @@ public class M68kTokenTest extends TestCase {
     M68kTokenTypes.HASH,
     M68kTokenTypes.ID,
     M68kTokenTypes.LINEFEED,
+    M68kTokenTypes.L_BRACE,
     M68kTokenTypes.L_BRACKET,
     M68kTokenTypes.L_PAREN,
     M68kTokenTypes.MACRO_CALL_ID,
+    M68kTokenTypes.R_BRACE,
     M68kTokenTypes.R_BRACKET,
     M68kTokenTypes.R_PAREN
   );

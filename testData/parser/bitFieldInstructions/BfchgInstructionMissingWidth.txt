@@ -1,0 +1,11 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kBfchgInstructionImpl(BFCHG_INSTRUCTION)
+    PsiElement(bfchg)('bfchg')
+  PsiWhiteSpace(' ')
+  PsiElement(Dn)('d0')
+  PsiElement({)('{')
+  PsiElement(dec_number)('0')
+  PsiElement(:)(':')
+  PsiErrorElement:<bit field component> expected, got '}'
+    PsiElement(})('}')

@@ -1216,7 +1216,15 @@ fake trap_condition_instruction_base ::= {
   extends = data_sized
 }
 
-private m68020_instructions ::= callm_instruction |
+private m68020_instructions ::= bfchg_instruction |
+                                bfclr_instruction |
+                                bfexts_instruction |
+                                bfextu_instruction |
+                                bfffo_instruction |
+                                bfins_instruction |
+                                bfset_instruction |
+                                bftst_instruction |
+                                callm_instruction |
                                 cas_instruction |
                                 cas2_instruction |
                                 chk2_instruction |
@@ -1244,6 +1252,33 @@ private m68020_instructions ::= callm_instruction |
                                 trapvc_instruction |
                                 trapvs_instruction |
                                 unpk_instruction
+
+bit_field_component ::= expression | adm_drd
+bit_field_specifier ::= L_BRACE bit_field_component COLON bit_field_component R_BRACE
+{
+  methods = [
+    bit_field_component = ""
+    offset = "bit_field_component[0]"
+    width = "bit_field_component[1]"
+  ]
+}
+private operand_bit_field_bd ::= (adm_drd | operand_alterable_control) bit_field_specifier
+{
+  name = "BIT_FIELD"
+}
+private operand_bit_field_bs ::= (adm_drd | operand_control) bit_field_specifier
+{
+  name = "BIT_FIELD"
+}
+
+bfchg_instruction ::= BFCHG operand_bit_field_bd
+bfclr_instruction ::= BFCLR operand_bit_field_bd
+bfexts_instruction ::= BFEXTS operand_bit_field_bs COMMA adm_drd
+bfextu_instruction ::= BFEXTU operand_bit_field_bs COMMA adm_drd
+bfffo_instruction ::= BFFFO operand_bit_field_bs COMMA adm_drd
+bfins_instruction ::= BFINS adm_drd COMMA operand_bit_field_bd
+bfset_instruction ::= BFSET operand_bit_field_bd
+bftst_instruction ::= BFTST operand_bit_field_bs
 
 callm_instruction ::= CALLM adm_quick COMMA operand_control
 

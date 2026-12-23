@@ -223,7 +223,7 @@ public final class M68kMnemonicRegistry {
   private M68kMnemonicRegistry() {
     MultiMap<IElementType, M68kMnemonic> mnemonics = MultiMap.createLinked();
 
-// Total mnemonics: 313
+// Total mnemonics: 321
 
 // ABCD ------------------------------------------------------------------------
 
@@ -753,6 +753,70 @@ public final class M68kMnemonicRegistry {
     create(mnemonics, M68kTokenTypes.BTST).dataSizes(GROUP_B)
       .first(QUICK_IMMEDIATE).second(MEMORY_WITHOUT_IMMEDIATE)
       .affected("--*--")
+      .build();
+
+// BFCHG -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFCHG)
+      .first(BIT_FIELD_ALTERABLE)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFCLR -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFCLR)
+      .first(BIT_FIELD_ALTERABLE)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFEXTS ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFEXTS)
+      .first(BIT_FIELD_SOURCE).second(DATA_REGISTER)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFEXTU ----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFEXTU)
+      .first(BIT_FIELD_SOURCE).second(DATA_REGISTER)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFFFO -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFFFO)
+      .first(BIT_FIELD_SOURCE).second(DATA_REGISTER)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFINS -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFINS)
+      .first(DATA_REGISTER).second(BIT_FIELD_ALTERABLE)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFSET -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFSET)
+      .first(BIT_FIELD_ALTERABLE)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
+      .build();
+
+// BFTST -----------------------------------------------------------------------
+
+    create(mnemonics, M68kTokenTypes.BFTST)
+      .first(BIT_FIELD_SOURCE)
+      .cpus(GROUP_68020_UP)
+      .affected("-**00")
       .build();
 
 // BGND ------------------------------------------------------------------------

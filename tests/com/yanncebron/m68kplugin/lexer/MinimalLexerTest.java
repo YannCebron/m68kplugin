@@ -32,6 +32,20 @@ public class MinimalLexerTest extends M68kLexerTestCase {
         WHITE_SPACE (' ')""");
   }
 
+  public void testBraces() {
+    doTest(" bfchg d0{0:8}",
+      """
+        WHITE_SPACE (' ')
+        bfchg ('bfchg')
+        WHITE_SPACE (' ')
+        Dn ('d0')
+        { ('{')
+        dec_number ('0')
+        : (':')
+        dec_number ('8')
+        } ('}')""");
+  }
+
   // —— Registers with data size suffix ——
   // The `pushbackDataSize()` logic splits register + data size into two separate tokens.
 

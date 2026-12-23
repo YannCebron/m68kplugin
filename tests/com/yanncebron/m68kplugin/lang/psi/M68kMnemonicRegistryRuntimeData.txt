@@ -179,6 +179,30 @@ PRIVILEGED, TRAP,       AAAAA,  ?????
 "btst",     {QI,MI},    B,      m68000up
 -,          -,          --*--
 
+"bfchg",    {BD},       UNS,    m68020up
+-,          -,          -**00
+
+"bfclr",    {BD},       UNS,    m68020up
+-,          -,          -**00
+
+"bfexts",   {BS,D_},    UNS,    m68020up
+-,          -,          -**00
+
+"bfextu",   {BS,D_},    UNS,    m68020up
+-,          -,          -**00
+
+"bfffo",    {BS,D_},    UNS,    m68020up
+-,          -,          -**00
+
+"bfins",    {D_,BD},    UNS,    m68020up
+-,          -,          -**00
+
+"bfset",    {BD},       UNS,    m68020up
+-,          -,          -**00
+
+"bftst",    {BS},       UNS,    m68020up
+-,          -,          -**00
+
 "bgnd",     {0},        UNS,    cpu32
 -,          -
 

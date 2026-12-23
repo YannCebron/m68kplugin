@@ -101,16 +101,21 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
         for (M68kAddressMode firstAddressMode : M68kAddressMode.values()) {
           // enough to test against first notation variant
           String firstText = ADDRESS_MODE_TEXT.get(firstAddressMode).getFirst();
+          if (hasBitFieldSpecifier(instructionType, 0)) {
+            firstText += "{0:1}";
+          }
           String variant = "  " + instructionType + dataSizeText + " " + firstText;
 
           for (M68kAddressMode secondAddressMode : M68kAddressMode.values()) {
             if (hasSecondOperand) {
               String secondText = ADDRESS_MODE_TEXT.get(secondAddressMode).getFirst();
+              if (hasBitFieldSpecifier(instructionType, 1)) {
+                secondText += "{0:1}";
+              }
               variant = "  " + instructionType + dataSizeText + " " + firstText + "," + secondText;
             } else if (!generatedVariants.add(variant)) {
               continue; // skip duplicates from unnecessary loop (hasSecondOperand=false)
             }
-
             boolean foundValid = false;
             for (M68kMnemonic known : allMnemonics) {
               if (known.dataSizes().contains(dataSize) ||
@@ -161,15 +166,26 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
       }
     }
 
-    assertEquals(208635, total);
-    assertEquals(7036, skippedValidCount);
-    assertEquals(1536, matchedByMnemonicCount);
+    assertEquals(210787, total);
+    assertEquals(7092, skippedValidCount);
+    assertEquals(1544, matchedByMnemonicCount);
     assertEmpty(failedVariants);
   }
 
   private static @NotNull String getVariantOutput(String variant, M68kAddressMode firstAddressMode, boolean hasSecondOperand, M68kAddressMode secondAddressMode) {
     int pad = Math.max(1, 30 - variant.length());
     return variant + " ".repeat(pad) + " ; " + firstAddressMode + (hasSecondOperand ? "," + secondAddressMode : "") + " ";
+  }
+
+  private static boolean hasBitFieldSpecifier(IElementType instructionType, int operandIndex) {
+    if (instructionType == M68kTokenTypes.BFINS) return operandIndex == 1;
+    return operandIndex == 0 && (instructionType == M68kTokenTypes.BFCHG ||
+      instructionType == M68kTokenTypes.BFCLR ||
+      instructionType == M68kTokenTypes.BFEXTS ||
+      instructionType == M68kTokenTypes.BFEXTU ||
+      instructionType == M68kTokenTypes.BFFFO ||
+      instructionType == M68kTokenTypes.BFSET ||
+      instructionType == M68kTokenTypes.BFTST);
   }
 
   /**
@@ -190,7 +206,7 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
 
     dump("* Instructions count: " + M68kTokenGroups.INSTRUCTIONS.getTypes().length);
 
-    assertEquals(6230, total);
+    assertEquals(6322, total);
     assertEmpty(failedVariants);
   }
 
@@ -344,6 +360,7 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
                                  List<String> operandTexts, String dataSizeText) {
     StringBuilder fullText = new StringBuilder(labelOrIndent).append(mnemonicText).append(dataSizeText);
     boolean firstOperand = true;
+    int operandIndex = 0;
     for (String operandText : operandTexts) {
       if (operandText == null) continue;
       if (firstOperand) {
@@ -352,10 +369,25 @@ public class MnemonicGeneratedParserDataTest extends M68kParsingTestCase {
         fullText.append(',');
       }
       fullText.append(operandText);
+      if (hasBitFieldSpecifier(mnemonicText, operandIndex)) {
+        fullText.append("{0:1}");
+      }
       firstOperand = false;
+      operandIndex++;
     }
 
     generated.add(fullText.toString());
+  }
+
+  private static boolean hasBitFieldSpecifier(String mnemonicText, int operandIndex) {
+    if ("bfins".equals(mnemonicText)) return operandIndex == 1;
+    return operandIndex == 0 && ("bfchg".equals(mnemonicText) ||
+      "bfclr".equals(mnemonicText) ||
+      "bfexts".equals(mnemonicText) ||
+      "bfextu".equals(mnemonicText) ||
+      "bfffo".equals(mnemonicText) ||
+      "bfset".equals(mnemonicText) ||
+      "bftst".equals(mnemonicText));
   }
 
   private static final Map<M68kAddressMode, List<String>> ADDRESS_MODE_TEXT = Map.ofEntries(

@@ -223,6 +223,8 @@ DATA_SIZE_L=[.][lL]
   "~"                                          { return TILDE; }
   "("                                          { return L_PAREN; }
   ")"                                          { return R_PAREN; }
+  "{"                                          { return L_BRACE; }
+  "}"                                          { return R_BRACE; }
   "["                                          { return L_BRACKET; }
   "]"                                          { return R_BRACKET; }
   "!="                                         { return EXCLAMATION_EQ; }
@@ -386,6 +388,14 @@ DATA_SIZE_L=[.][lL]
 
   "bchg" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return BCHG; }
   "bclr" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return BCLR; }
+  "bfchg"                                      { yybegin(IN_OPERAND); return BFCHG; }
+  "bfclr"                                      { yybegin(IN_OPERAND); return BFCLR; }
+  "bfexts"                                     { yybegin(IN_OPERAND); return BFEXTS; }
+  "bfextu"                                     { yybegin(IN_OPERAND); return BFEXTU; }
+  "bfffo"                                      { yybegin(IN_OPERAND); return BFFFO; }
+  "bfins"                                      { yybegin(IN_OPERAND); return BFINS; }
+  "bfset"                                      { yybegin(IN_OPERAND); return BFSET; }
+  "bftst"                                      { yybegin(IN_OPERAND); return BFTST; }
   "bset" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return BSET; }
   "btst" {DATA_SIZE}?                          { yybegin(AFTER_INSTRUCTION); pushbackDataSizeIfPresent(); return BTST; }
 

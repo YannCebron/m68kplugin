@@ -226,6 +226,38 @@ public class M68kVisitor extends PsiElementVisitor {
     visitBccInstructionBase(o);
   }
 
+  public void visitBfchgInstruction(@NotNull M68kBfchgInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBfclrInstruction(@NotNull M68kBfclrInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBfextsInstruction(@NotNull M68kBfextsInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBfextuInstruction(@NotNull M68kBfextuInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBfffoInstruction(@NotNull M68kBfffoInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBfinsInstruction(@NotNull M68kBfinsInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBfsetInstruction(@NotNull M68kBfsetInstruction o) {
+    visitInstruction(o);
+  }
+
+  public void visitBftstInstruction(@NotNull M68kBftstInstruction o) {
+    visitInstruction(o);
+  }
+
   public void visitBgeInstruction(@NotNull M68kBgeInstruction o) {
     visitBccInstructionBase(o);
   }
@@ -248,6 +280,14 @@ public class M68kVisitor extends PsiElementVisitor {
 
   public void visitBinaryExpression(@NotNull M68kBinaryExpression o) {
     visitExpression(o);
+  }
+
+  public void visitBitFieldComponent(@NotNull M68kBitFieldComponent o) {
+    visitPsiElement(o);
+  }
+
+  public void visitBitFieldSpecifier(@NotNull M68kBitFieldSpecifier o) {
+    visitPsiElement(o);
   }
 
   public void visitBitManipulationInstructionBase(@NotNull M68kBitManipulationInstructionBase o) {

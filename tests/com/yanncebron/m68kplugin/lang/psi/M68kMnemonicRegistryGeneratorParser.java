@@ -49,6 +49,8 @@ final class M68kMnemonicRegistryGeneratorParser {
     entry("CFAM", M68kOperand.ALTERABLE_MEMORY_CF),
     entry("CT", M68kOperand.CONTROL),
     entry("AC", M68kOperand.ALTERABLE_CONTROL),
+    entry("BD", M68kOperand.BIT_FIELD_ALTERABLE),
+    entry("BS", M68kOperand.BIT_FIELD_SOURCE),
     entry("AL", M68kOperand.ALTERABLE),
     entry("AY", M68kOperand.ALL),
     entry("D_", M68kOperand.DATA_REGISTER),

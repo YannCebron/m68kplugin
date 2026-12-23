@@ -1,0 +1,17 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kBfextuInstructionImpl(BFEXTU_INSTRUCTION)
+    PsiElement(bfextu)('bfextu')
+  PsiWhiteSpace(' ')
+  PsiElement(()('(')
+  PsiElement(An)('a0')
+  PsiElement())(')')
+  PsiErrorElement:'{' expected, got '+'
+    PsiElement(+)('+')
+  PsiElement({)('{')
+  PsiElement(dec_number)('0')
+  PsiElement(:)(':')
+  PsiElement(dec_number)('8')
+  PsiElement(})('}')
+  PsiElement(,)(',')
+  PsiElement(Dn)('d0')

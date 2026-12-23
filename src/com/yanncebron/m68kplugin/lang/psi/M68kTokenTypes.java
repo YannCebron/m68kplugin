@@ -53,6 +53,14 @@ public final class M68kTokenTypes {
   public static final IElementType BCLR = new M68kTokenType("bclr");
   public static final IElementType BCS = new M68kTokenType("bcs");
   public static final IElementType BEQ = new M68kTokenType("beq");
+  public static final IElementType BFCHG = new M68kTokenType("bfchg");
+  public static final IElementType BFCLR = new M68kTokenType("bfclr");
+  public static final IElementType BFEXTS = new M68kTokenType("bfexts");
+  public static final IElementType BFEXTU = new M68kTokenType("bfextu");
+  public static final IElementType BFFFO = new M68kTokenType("bfffo");
+  public static final IElementType BFINS = new M68kTokenType("bfins");
+  public static final IElementType BFSET = new M68kTokenType("bfset");
+  public static final IElementType BFTST = new M68kTokenType("bftst");
   public static final IElementType BGE = new M68kTokenType("bge");
   public static final IElementType BGND = new M68kTokenType("bgnd");
   public static final IElementType BGT = new M68kTokenType("bgt");
@@ -220,6 +228,7 @@ public final class M68kTokenTypes {
   public static final IElementType LT_EQ = new M68kTokenType("<=");
   public static final IElementType LT_GT = new M68kTokenType("<>");
   public static final IElementType LT_LT = new M68kTokenType("<<");
+  public static final IElementType L_BRACE = new M68kTokenType("{");
   public static final IElementType L_BRACKET = new M68kTokenType("[");
   public static final IElementType L_PAREN = new M68kTokenType("(");
   public static final IElementType MACHINE = new M68kTokenType("machine");
@@ -293,6 +302,7 @@ public final class M68kTokenTypes {
   public static final IElementType RTM = new M68kTokenType("rtm");
   public static final IElementType RTR = new M68kTokenType("rtr");
   public static final IElementType RTS = new M68kTokenType("rts");
+  public static final IElementType R_BRACE = new M68kTokenType("}");
   public static final IElementType R_BRACKET = new M68kTokenType("]");
   public static final IElementType R_PAREN = new M68kTokenType(")");
   public static final IElementType SBCD = new M68kTokenType("sbcd");

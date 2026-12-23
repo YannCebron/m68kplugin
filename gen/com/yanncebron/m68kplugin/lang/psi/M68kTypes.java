@@ -70,11 +70,21 @@ public interface M68kTypes {
   IElementType BCLR_INSTRUCTION = new M68kCompositeElementType("BCLR_INSTRUCTION");
   IElementType BCS_INSTRUCTION = new M68kCompositeElementType("BCS_INSTRUCTION");
   IElementType BEQ_INSTRUCTION = new M68kCompositeElementType("BEQ_INSTRUCTION");
+  IElementType BFCHG_INSTRUCTION = new M68kCompositeElementType("BFCHG_INSTRUCTION");
+  IElementType BFCLR_INSTRUCTION = new M68kCompositeElementType("BFCLR_INSTRUCTION");
+  IElementType BFEXTS_INSTRUCTION = new M68kCompositeElementType("BFEXTS_INSTRUCTION");
+  IElementType BFEXTU_INSTRUCTION = new M68kCompositeElementType("BFEXTU_INSTRUCTION");
+  IElementType BFFFO_INSTRUCTION = new M68kCompositeElementType("BFFFO_INSTRUCTION");
+  IElementType BFINS_INSTRUCTION = new M68kCompositeElementType("BFINS_INSTRUCTION");
+  IElementType BFSET_INSTRUCTION = new M68kCompositeElementType("BFSET_INSTRUCTION");
+  IElementType BFTST_INSTRUCTION = new M68kCompositeElementType("BFTST_INSTRUCTION");
   IElementType BGE_INSTRUCTION = new M68kCompositeElementType("BGE_INSTRUCTION");
   IElementType BGND_INSTRUCTION = new M68kCompositeElementType("BGND_INSTRUCTION");
   IElementType BGT_INSTRUCTION = new M68kCompositeElementType("BGT_INSTRUCTION");
   IElementType BHI_INSTRUCTION = new M68kCompositeElementType("BHI_INSTRUCTION");
   IElementType BHS_INSTRUCTION = new M68kCompositeElementType("BHS_INSTRUCTION");
+  IElementType BIT_FIELD_COMPONENT = new M68kCompositeElementType("BIT_FIELD_COMPONENT");
+  IElementType BIT_FIELD_SPECIFIER = new M68kCompositeElementType("BIT_FIELD_SPECIFIER");
   IElementType BKPT_INSTRUCTION = new M68kCompositeElementType("BKPT_INSTRUCTION");
   IElementType BLE_INSTRUCTION = new M68kCompositeElementType("BLE_INSTRUCTION");
   IElementType BLK_DIRECTIVE = new M68kCompositeElementType("BLK_DIRECTIVE");
@@ -504,6 +514,30 @@ public interface M68kTypes {
       else if (type == BEQ_INSTRUCTION) {
         return new M68kBeqInstructionImpl(node);
       }
+      else if (type == BFCHG_INSTRUCTION) {
+        return new M68kBfchgInstructionImpl(node);
+      }
+      else if (type == BFCLR_INSTRUCTION) {
+        return new M68kBfclrInstructionImpl(node);
+      }
+      else if (type == BFEXTS_INSTRUCTION) {
+        return new M68kBfextsInstructionImpl(node);
+      }
+      else if (type == BFEXTU_INSTRUCTION) {
+        return new M68kBfextuInstructionImpl(node);
+      }
+      else if (type == BFFFO_INSTRUCTION) {
+        return new M68kBfffoInstructionImpl(node);
+      }
+      else if (type == BFINS_INSTRUCTION) {
+        return new M68kBfinsInstructionImpl(node);
+      }
+      else if (type == BFSET_INSTRUCTION) {
+        return new M68kBfsetInstructionImpl(node);
+      }
+      else if (type == BFTST_INSTRUCTION) {
+        return new M68kBftstInstructionImpl(node);
+      }
       else if (type == BGE_INSTRUCTION) {
         return new M68kBgeInstructionImpl(node);
       }
@@ -518,6 +552,12 @@ public interface M68kTypes {
       }
       else if (type == BHS_INSTRUCTION) {
         return new M68kBhsInstructionImpl(node);
+      }
+      else if (type == BIT_FIELD_COMPONENT) {
+        return new M68kBitFieldComponentImpl(node);
+      }
+      else if (type == BIT_FIELD_SPECIFIER) {
+        return new M68kBitFieldSpecifierImpl(node);
       }
       else if (type == BKPT_INSTRUCTION) {
         return new M68kBkptInstructionImpl(node);

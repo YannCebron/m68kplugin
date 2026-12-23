@@ -35,6 +35,7 @@ public final class M68kBraceMatcher implements PairedBraceMatcher {
     new BracePair[]{
       new BracePair(M68kTokenTypes.L_PAREN, M68kTokenTypes.R_PAREN, false),
       new BracePair(M68kTokenTypes.L_BRACKET, M68kTokenTypes.R_BRACKET, false),
+      new BracePair(M68kTokenTypes.L_BRACE, M68kTokenTypes.R_BRACE, false),
 
       new BracePair(M68kTokenTypes.MACRO, M68kTokenTypes.ENDM, true),
       new BracePair(M68kTokenTypes.INLINE, M68kTokenTypes.EINLINE, true),

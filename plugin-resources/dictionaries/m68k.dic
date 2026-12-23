@@ -13,6 +13,14 @@ bchg
 bclr
 bcs
 beq
+bfchg
+bfclr
+bfexts
+bfextu
+bfffo
+bfins
+bfset
+bftst
 bge
 bgnd
 bgt

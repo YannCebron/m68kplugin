@@ -1,0 +1,10 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kBfinsInstructionImpl(BFINS_INSTRUCTION)
+    PsiElement(bfins)('bfins')
+    PsiWhiteSpace(' ')
+    M68kAdmDrdImpl(ADM_DRD)
+      PsiElement(Dn)('d1')
+    PsiElement(,)(',')
+    PsiErrorElement:<BIT_FIELD> expected
+      <empty list>

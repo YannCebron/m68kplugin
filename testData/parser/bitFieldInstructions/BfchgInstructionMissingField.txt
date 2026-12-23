@@ -1,0 +1,8 @@
+M68k.FILE
+  PsiWhiteSpace(' ')
+  M68kBfchgInstructionImpl(BFCHG_INSTRUCTION)
+    PsiElement(bfchg)('bfchg')
+  PsiWhiteSpace(' ')
+  PsiElement(Dn)('d0')
+  PsiErrorElement:'{' expected
+    <empty list>

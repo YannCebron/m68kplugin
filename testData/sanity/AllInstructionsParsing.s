@@ -1,4 +1,5 @@
 
+
 ********************************************************************************
 
 * M68kMnemonic{abcd, DATA_REGISTER, DATA_REGISTER, [BYTE], MC68000 Family, CUAU*, ?-?--}
@@ -857,6 +858,138 @@ label04: beq         label04
 
 * M68kMnemonic{beq, BRANCH_DESTINATION, NONE, [LONGWORD], MC68020+/CPU32, BRANCH, --?--}
 label05: beq.l       label04
+
+
+********************************************************************************
+
+* M68kMnemonic{bfchg, BIT_FIELD_ALTERABLE, NONE, [UNSIZED], MC68020+, -**00}
+         bfchg     d0{0:1}
+         bfchg     (a0){0:1}
+         bfchg     42(a0){0:1}
+         bfchg     (-42,a0){0:1}
+         bfchg     12(a0,d0){0:1}
+         bfchg     (12,a0,a0){0:1}
+         bfchg     $4000{0:1}
+         bfchg     $4000.W{0:1}
+         bfchg     $4000.L{0:1}
+
+
+********************************************************************************
+
+* M68kMnemonic{bfclr, BIT_FIELD_ALTERABLE, NONE, [UNSIZED], MC68020+, -**00}
+         bfclr     d0{0:1}
+         bfclr     (a0){0:1}
+         bfclr     42(a0){0:1}
+         bfclr     (-42,a0){0:1}
+         bfclr     12(a0,d0){0:1}
+         bfclr     (12,a0,a0){0:1}
+         bfclr     $4000{0:1}
+         bfclr     $4000.W{0:1}
+         bfclr     $4000.L{0:1}
+
+
+********************************************************************************
+
+* M68kMnemonic{bfexts, BIT_FIELD_SOURCE, DATA_REGISTER, [UNSIZED], MC68020+, -**00}
+         bfexts    d0{0:1},d0
+         bfexts    (a0){0:1},d0
+         bfexts    42(a0){0:1},d0
+         bfexts    (-42,a0){0:1},d0
+         bfexts    12(a0,d0){0:1},d0
+         bfexts    (12,a0,a0){0:1},d0
+         bfexts    $4000{0:1},d0
+         bfexts    $4000.W{0:1},d0
+         bfexts    $4000.L{0:1},d0
+         bfexts    (PC){0:1},d0
+         bfexts    66(PC){0:1},d0
+         bfexts    (-66,PC){0:1},d0
+         bfexts    66(PC,d0){0:1},d0
+         bfexts    (66,PC,a0){0:1},d0
+
+
+********************************************************************************
+
+* M68kMnemonic{bfextu, BIT_FIELD_SOURCE, DATA_REGISTER, [UNSIZED], MC68020+, -**00}
+         bfextu    d0{0:1},d0
+         bfextu    (a0){0:1},d0
+         bfextu    42(a0){0:1},d0
+         bfextu    (-42,a0){0:1},d0
+         bfextu    12(a0,d0){0:1},d0
+         bfextu    (12,a0,a0){0:1},d0
+         bfextu    $4000{0:1},d0
+         bfextu    $4000.W{0:1},d0
+         bfextu    $4000.L{0:1},d0
+         bfextu    (PC){0:1},d0
+         bfextu    66(PC){0:1},d0
+         bfextu    (-66,PC){0:1},d0
+         bfextu    66(PC,d0){0:1},d0
+         bfextu    (66,PC,a0){0:1},d0
+
+
+********************************************************************************
+
+* M68kMnemonic{bfffo, BIT_FIELD_SOURCE, DATA_REGISTER, [UNSIZED], MC68020+, -**00}
+         bfffo     d0{0:1},d0
+         bfffo     (a0){0:1},d0
+         bfffo     42(a0){0:1},d0
+         bfffo     (-42,a0){0:1},d0
+         bfffo     12(a0,d0){0:1},d0
+         bfffo     (12,a0,a0){0:1},d0
+         bfffo     $4000{0:1},d0
+         bfffo     $4000.W{0:1},d0
+         bfffo     $4000.L{0:1},d0
+         bfffo     (PC){0:1},d0
+         bfffo     66(PC){0:1},d0
+         bfffo     (-66,PC){0:1},d0
+         bfffo     66(PC,d0){0:1},d0
+         bfffo     (66,PC,a0){0:1},d0
+
+
+********************************************************************************
+
+* M68kMnemonic{bfins, DATA_REGISTER, BIT_FIELD_ALTERABLE, [UNSIZED], MC68020+, -**00}
+         bfins     d0,d0{0:1}
+         bfins     d0,(a0){0:1}
+         bfins     d0,42(a0){0:1}
+         bfins     d0,(-42,a0){0:1}
+         bfins     d0,12(a0,d0){0:1}
+         bfins     d0,(12,a0,a0){0:1}
+         bfins     d0,$4000{0:1}
+         bfins     d0,$4000.W{0:1}
+         bfins     d0,$4000.L{0:1}
+
+
+********************************************************************************
+
+* M68kMnemonic{bfset, BIT_FIELD_ALTERABLE, NONE, [UNSIZED], MC68020+, -**00}
+         bfset     d0{0:1}
+         bfset     (a0){0:1}
+         bfset     42(a0){0:1}
+         bfset     (-42,a0){0:1}
+         bfset     12(a0,d0){0:1}
+         bfset     (12,a0,a0){0:1}
+         bfset     $4000{0:1}
+         bfset     $4000.W{0:1}
+         bfset     $4000.L{0:1}
+
+
+********************************************************************************
+
+* M68kMnemonic{bftst, BIT_FIELD_SOURCE, NONE, [UNSIZED], MC68020+, -**00}
+         bftst     d0{0:1}
+         bftst     (a0){0:1}
+         bftst     42(a0){0:1}
+         bftst     (-42,a0){0:1}
+         bftst     12(a0,d0){0:1}
+         bftst     (12,a0,a0){0:1}
+         bftst     $4000{0:1}
+         bftst     $4000.W{0:1}
+         bftst     $4000.L{0:1}
+         bftst     (PC){0:1}
+         bftst     66(PC){0:1}
+         bftst     (-66,PC){0:1}
+         bftst     66(PC,d0){0:1}
+         bftst     (66,PC,a0){0:1}
 
 
 ********************************************************************************
@@ -7342,6 +7475,6 @@ label54: dbvs        d0,label54
 
 * M68kMnemonic{unpk, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, ADDRESS_REGISTER_INDIRECT_PRE_DECREMENT, QUICK_IMMEDIATE, [UNSIZED], MC68020+}
          unpk      -(a0),-(a0),#1
-* Instructions count: 163
+* Instructions count: 171
 
-* 0/6230
+* 0/6322

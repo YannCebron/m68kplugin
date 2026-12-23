@@ -4,15 +4,17 @@
 
 ### Added
 
-- MC68020+/CPU32 instructions:
+- MC68020+ instructions:
+  - `BFCHG`, `BFCLR`, `BFSET`, `BFINS`, `BFTST`, `BFEXTS`, `BFEXTU`, `BFFFO`
   - `CAS`/`CAS2`
+  - `PACK`/`UNPK`
+- MC68020+/CPU32 instructions:
   - `CHK2`
   - `CMP2`
   - `DIVSL`/`DIVUL`
   - `EXTB`
-  - `PACK`/`UNPK`
   - Conditional trap instructions (`TRAPcc` family)
-- MC68020 instructions:
+- MC68020-only instructions:
   - `CALLM`
   - `RTM`
 
